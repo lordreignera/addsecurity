@@ -13,7 +13,7 @@ class PageController extends Controller
             'upload-list' => [
                 'title' => 'Upload School List',
                 'heading' => 'Shopping list upload is coming soon',
-                'copy' => 'This flow will let parents upload a photo, PDF or document and match it to the EduKit master catalogue before checkout.',
+                'copy' => 'This flow will let parents upload a photo, PDF or document and match it to the AddSecurity Systems master catalogue before checkout.',
             ],
             'track-order' => [
                 'title' => 'Track Order',

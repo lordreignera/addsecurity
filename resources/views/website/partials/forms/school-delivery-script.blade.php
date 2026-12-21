@@ -1,10 +1,10 @@
 <script>
     (() => {
-        if (window.EduKitSchoolDeliveryBound) {
+        if (window.AddSecurity SystemsSchoolDeliveryBound) {
             return;
         }
 
-        window.EduKitSchoolDeliveryBound = true;
+        window.AddSecurity SystemsSchoolDeliveryBound = true;
 
         const formatUgx = (amount) => `UGX ${Number(amount || 0).toLocaleString('en-US')}`;
 
@@ -56,7 +56,7 @@
 
                 if (schoolLocationText) {
                     const schoolHelp = schoolLocationText.dataset.schoolHelp || 'Select a school to show the convenience fee.';
-                    const pickupHelp = schoolLocationText.dataset.pickupHelp || 'Pickup from the EduKit warehouse has no convenience fee.';
+                    const pickupHelp = schoolLocationText.dataset.pickupHelp || 'Pickup from the AddSecurity Systems warehouse has no convenience fee.';
 
                     schoolLocationText.textContent = isSchoolDelivery
                         ? (selectedSchool?.value ? `Delivery to ${location || selectedSchool.textContent.trim()}.` : schoolHelp)

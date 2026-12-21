@@ -3,7 +3,7 @@
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
                 <p class="text-sm font-bold text-orange-700">Warehouse Control</p>
-                <h1 class="mt-1 text-2xl font-extrabold text-[#071d4f]">Inventory</h1>
+                <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Inventory</h1>
                 <p class="mt-1 text-sm text-slate-500">Record stock intake, move stock to the website and track sales profit.</p>
             </div>
             <div class="flex flex-wrap gap-2">

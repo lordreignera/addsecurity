@@ -55,6 +55,6 @@ class ShoppingListController extends Controller
 
         return redirect()
             ->route('website.quote.show', $shoppingList->reference)
-            ->with('status', 'Your school list has been uploaded. EduKit will review it and prepare your invoice.');
+            ->with('status', 'Your school list has been uploaded. AddSecurity Systems will review it and prepare your invoice.');
     }
 }

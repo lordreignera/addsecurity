@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col gap-1">
             <h2 class="text-xl font-semibold leading-tight text-gray-800">Orders &amp; Fulfilment</h2>
-            <p class="text-sm text-gray-500">Manage cart orders and uploaded school lists from payment through driver assignment and confirmed delivery.</p>
+            <p class="text-sm text-gray-500">Manage customer orders from payment through driver assignment and confirmed home delivery.</p>
         </div>
     </x-slot>
 
@@ -27,7 +27,7 @@
                 </a>
             </div>
             <form method="GET" action="{{ route('admin.invoices.index') }}" class="filter-bar mb-6">
-                <input name="q" value="{{ $search }}" placeholder="Search order, phone, name or school" class="rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+                <input name="q" value="{{ $search }}" placeholder="Search order, phone, customer or delivery address" class="rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
                 <select name="status" class="rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
                     <option value="">Any order status</option>
                     @foreach ($statuses as $value => $label)
@@ -55,7 +55,7 @@
                 <select name="source" class="rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
                     <option value="">Any source</option>
                     <option value="cart" @selected($selectedSource === 'cart')>Cart</option>
-                    <option value="upload" @selected($selectedSource === 'upload')>Upload</option>
+                    <option value="upload" @selected($selectedSource === 'upload')>Manual request</option>
                 </select>
                 <label class="flex items-center gap-2 text-xs font-bold text-red-700"><input type="checkbox" name="issues" value="1" @checked($issuesOnly) class="rounded border-red-300">Payment issues</label>
                 <div class="grid gap-2 sm:grid-cols-2 xl:col-span-4 xl:grid-cols-4">
@@ -75,7 +75,7 @@
                     </label>
                     <div class="flex items-end justify-between gap-3">
                         <label class="flex items-center gap-2 pb-2 text-xs font-semibold text-slate-600"><input type="checkbox" name="exclude_demo" value="1" @checked($excludeDemo) class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">Exclude demo payments</label>
-                        <button class="rounded-md bg-[#07215f] px-5 py-2 text-sm font-bold text-white hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">Filter</button>
+                        <button class="rounded-md bg-[#111111] px-5 py-2 text-sm font-bold text-white hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">Filter</button>
                     </div>
                 </div>
             </form>
@@ -90,7 +90,7 @@
                                 <th class="px-5 py-3">Driver</th>
                                 <th class="px-5 py-3">Statuses</th>
                                 <th class="px-5 py-3">Total</th>
-                                <th class="px-5 py-3">EduKit profit</th>
+                                <th class="px-5 py-3">Gross profit</th>
                                 <th class="px-5 py-3"></th>
                             </tr>
                         </thead>
@@ -99,13 +99,13 @@
                                 <tr>
                                     <td class="px-5 py-4">
                                         <p class="font-semibold text-gray-950">{{ $invoice->reference }}</p>
-                                        <p class="text-xs text-gray-500">{{ $invoice->source === 'cart' ? 'Cart request' : 'Uploaded list' }}</p>
+                                        <p class="text-xs text-gray-500">{{ $invoice->source === 'cart' ? 'Cart request' : 'Security product request' }}</p>
                                         @if ($invoice->payment_exception)<p class="mt-1 text-xs font-bold text-red-700">Payment needs review</p>@endif
                                     </td>
                                     <td class="px-5 py-4">
                                         <p class="font-semibold text-gray-950">{{ $invoice->parent_name }}</p>
                                         <p class="text-xs text-gray-500">MoMo: {{ $invoice->phone }}</p>
-                                        <p class="mt-1 text-xs text-gray-500">{{ $invoice->school?->name ?? $invoice->school_name ?? 'School pending' }}</p>
+                                        <p class="mt-1 text-xs text-gray-500">{{ $invoice->district?->name ?? 'Delivery address pending' }}</p>
                                     </td>
                                     <td class="px-5 py-4 text-gray-600">{{ $invoice->assignedDriver?->name ?? '-' }}</td>
                                     <td class="px-5 py-4">

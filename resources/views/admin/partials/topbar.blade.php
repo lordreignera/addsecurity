@@ -1,12 +1,12 @@
 <header class="sticky top-0 z-30 flex min-h-[72px] flex-wrap items-center gap-3 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur print:hidden sm:px-6 lg:px-7">
-    <button type="button" class="grid size-10 shrink-0 place-items-center rounded-md border border-orange-200 text-[#071d4f] transition hover:border-orange-400 hover:bg-orange-50 lg:hidden" aria-label="Open navigation" @click="adminMenuOpen = true">
+    <button type="button" class="grid size-10 shrink-0 place-items-center rounded-md border border-orange-200 text-[#111111] transition hover:border-orange-400 hover:bg-orange-50 lg:hidden" aria-label="Open navigation" @click="adminMenuOpen = true">
         <x-ui.icon name="menu" />
     </button>
 
     <form method="GET" action="{{ route('admin.search') }}" x-data="{ searching: false }" @submit="searching = true" class="relative order-3 w-full sm:order-none sm:min-w-0 sm:max-w-xl sm:flex-1">
-        <label for="admin-search" class="sr-only">Search orders, products, schools, suppliers and drivers</label>
+        <label for="admin-search" class="sr-only">Search orders, products, suppliers and drivers</label>
         <x-ui.icon name="search" size="size-[18px]" class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-        <input id="admin-search" name="q" value="{{ request()->routeIs('admin.search') ? request('q') : '' }}" minlength="2" maxlength="100" required placeholder="Search orders, products, schools, suppliers, drivers…" class="h-10 w-full rounded-md border-slate-200 bg-slate-50 pl-10 pr-12 text-sm text-slate-800 placeholder:text-slate-400 focus:border-orange-600 focus:bg-white focus:ring-orange-600">
+        <input id="admin-search" name="q" value="{{ request()->routeIs('admin.search') ? request('q') : '' }}" minlength="2" maxlength="100" required placeholder="Search orders, products, suppliers or drivers…" class="h-10 w-full rounded-md border-slate-200 bg-slate-50 pl-10 pr-12 text-sm text-slate-800 placeholder:text-slate-400 focus:border-orange-600 focus:bg-white focus:ring-orange-600">
         <button type="submit" :disabled="searching" class="absolute right-1 top-1 grid size-8 place-items-center rounded text-orange-700 transition hover:bg-orange-50 focus:outline-none focus:ring-2 focus:ring-orange-500 disabled:opacity-60" aria-label="Search the platform" title="Search">
             <span x-show="!searching"><x-ui.icon name="search" size="size-4" /></span>
             <span x-cloak x-show="searching" class="text-[10px] font-bold">…</span>

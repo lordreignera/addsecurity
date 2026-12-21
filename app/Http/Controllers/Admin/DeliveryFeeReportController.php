@@ -40,7 +40,7 @@ class DeliveryFeeReportController extends Controller
             ->get();
 
         $orders = (clone $completedOrders)
-            ->with('assignedDriver', 'school')
+            ->with('assignedDriver')
             ->orderByRaw('COALESCE(customer_received_at, delivery_confirmed_at) DESC')
             ->paginate(20)
             ->withQueryString();
@@ -71,14 +71,14 @@ class DeliveryFeeReportController extends Controller
             && $request->boolean('include_demo');
 
         $orders = $this->completedOrdersQuery($from, $to, $includeDemo)
-            ->with('assignedDriver', 'school')
+            ->with('assignedDriver')
             ->orderBy('id');
 
         return response()->streamDownload(function () use ($orders): void {
             $output = fopen('php://output', 'wb');
             fwrite($output, "\xEF\xBB\xBF");
             fputcsv($output, [
-                'Completed at', 'Order reference', 'Customer', 'Phone', 'Email', 'School / destination',
+                'Completed at', 'Order reference', 'Customer', 'Phone', 'Email', 'Delivery location',
                 'Driver', 'Driver payment number', 'Delivery preference', 'Payment provider',
                 'Customer fee collected (UGX)',
             ]);
@@ -92,7 +92,7 @@ class DeliveryFeeReportController extends Controller
                         $this->safeCsvText($order->parent_name),
                         $this->safeCsvText($order->phone),
                         $this->safeCsvText($order->email),
-                        $this->safeCsvText($order->school?->name ?? $order->school_name ?? $order->delivery_location),
+                        $this->safeCsvText($order->delivery_location),
                         $this->safeCsvText($order->assignedDriver?->name),
                         $this->safeCsvText($order->assignedDriver?->payment_phone),
                         $this->safeCsvText($order->delivery_preference),
@@ -103,7 +103,7 @@ class DeliveryFeeReportController extends Controller
             });
 
             fclose($output);
-        }, 'edukit-completed-order-fees-'.now()->format('Ymd-His').'.csv', [
+        }, 'addsecurity-completed-delivery-fees-'.now()->format('Ymd-His').'.csv', [
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
     }

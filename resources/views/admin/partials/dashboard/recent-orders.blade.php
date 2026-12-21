@@ -2,8 +2,8 @@
     <section class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm" aria-labelledby="recent-orders-title">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
             <div>
-                <h2 id="recent-orders-title" class="text-base font-extrabold text-[#071d4f]">Recent orders</h2>
-                <p class="mt-0.5 text-xs text-slate-500">Latest customer orders and uploaded list requests.</p>
+                <h2 id="recent-orders-title" class="text-base font-extrabold text-[#111111]">Recent orders</h2>
+                <p class="mt-0.5 text-xs text-slate-500">Latest security product orders.</p>
             </div>
             <a href="{{ route('admin.invoices.index') }}" class="text-sm font-bold text-orange-700 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600">View all orders <span aria-hidden="true">→</span></a>
         </div>
@@ -15,7 +15,7 @@
                 <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wide text-slate-500">
                     <tr>
                         <th scope="col" class="px-4 py-3">Order</th>
-                        <th scope="col" class="px-4 py-3">Customer / school</th>
+                        <th scope="col" class="px-4 py-3">Customer</th>
                         <th scope="col" class="px-4 py-3">Items</th>
                         <th scope="col" class="px-4 py-3">Payment</th>
                         <th scope="col" class="px-4 py-3">Fulfilment</th>
@@ -28,12 +28,12 @@
                     @forelse ($latestOrders as $order)
                         <tr class="hover:bg-orange-50/30">
                             <td class="whitespace-nowrap px-4 py-3">
-                                <a href="{{ route('admin.invoices.show', $order) }}" class="font-bold text-[#071d4f] hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">{{ $order->reference }}</a>
-                                <span class="mt-0.5 block text-xs text-slate-500">{{ $order->source === \App\Models\ShoppingList::SOURCE_CART ? 'Cart order' : 'Uploaded list' }}</span>
+                                <a href="{{ route('admin.invoices.show', $order) }}" class="font-bold text-[#111111] hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">{{ $order->reference }}</a>
+                                <span class="mt-0.5 block text-xs text-slate-500">{{ $order->source === \App\Models\ShoppingList::SOURCE_CART ? 'Cart order' : 'Security product request' }}</span>
                             </td>
                             <td class="max-w-56 px-4 py-3">
                                 <span class="block truncate font-semibold text-slate-800">{{ $order->parent_name }}</span>
-                                <span class="block truncate text-xs text-slate-500">{{ $order->school?->name ?? $order->school_name ?? $order->phone }}</span>
+                                <span class="block truncate text-xs text-slate-500">{{ $order->phone }}</span>
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-slate-600">
                                 @if ($order->line_items_count > 0)
@@ -56,7 +56,7 @@
                             <td class="whitespace-nowrap px-4 py-3 text-right"><a href="{{ route('admin.invoices.show', $order) }}" class="rounded px-2 py-1 text-xs font-bold text-orange-700 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">Open<span class="sr-only"> {{ $order->reference }}</span></a></td>
                         </tr>
                     @empty
-                        <tr><td colspan="8" class="px-4 py-10 text-center"><p class="text-sm font-semibold text-slate-700">No orders yet</p><p class="mt-1 text-xs text-slate-500">New customer orders and uploaded school lists will appear here.</p></td></tr>
+                        <tr><td colspan="8" class="px-4 py-10 text-center"><p class="text-sm font-semibold text-slate-700">No orders yet</p><p class="mt-1 text-xs text-slate-500">New security product orders will appear here.</p></td></tr>
                     @endforelse
                 </tbody>
             </table>

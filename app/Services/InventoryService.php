@@ -771,7 +771,7 @@ class InventoryService
 
     private function nextBatchReference(Carbon $receivedAt): string
     {
-        $prefix = 'EDK-BATCH-'.$receivedAt->format('ymd');
+        $prefix = 'ADS-BATCH-'.$receivedAt->format('ymd');
         $latestSequence = InventoryBatch::where('batch_reference', 'like', "{$prefix}-%")
             ->pluck('batch_reference')
             ->map(function (?string $reference) use ($prefix): ?int {

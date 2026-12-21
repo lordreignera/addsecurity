@@ -11,7 +11,7 @@
     <div>
         <label class="text-sm font-medium text-gray-700" for="{{ $prefix }}-sku">Product code</label>
         <input id="{{ $prefix }}-sku" value="{{ $product->exists ? $product->sku : 'Generated after save' }}" disabled class="mt-1 w-full rounded border-gray-300 bg-gray-50 text-sm font-semibold text-gray-600">
-        <p class="mt-1 text-xs text-gray-500">Auto-generated as EduKit code, year/month and sequence.</p>
+        <p class="mt-1 text-xs text-gray-500">Auto-generated as AddSecurity Systems code, year/month and sequence.</p>
     </div>
 
     <div>
@@ -63,7 +63,7 @@
 
     @if (! $product->exists)
         <div class="sm:col-span-2 rounded-md border border-orange-100 bg-orange-50 p-4">
-            <h3 class="text-sm font-extrabold text-[#071d4f]">Opening stock</h3>
+            <h3 class="text-sm font-extrabold text-[#111111]">Opening stock</h3>
             <p class="mt-1 text-xs font-semibold text-slate-600">Record the starting balance and date. After saving, use Inventory for new intake, transfers, edits and deletions.</p>
             <div class="mt-4 grid gap-4 sm:grid-cols-3">
                 <div>
@@ -85,11 +85,11 @@
         </div>
     @else
         <div class="sm:col-span-2 rounded-md border border-blue-100 bg-blue-50 p-4">
-            <h3 class="text-sm font-extrabold text-[#071d4f]">Current stock balance</h3>
+            <h3 class="text-sm font-extrabold text-[#111111]">Current stock balance</h3>
             <div class="mt-3 grid gap-3 text-sm sm:grid-cols-3">
                 <p class="rounded border border-blue-100 bg-white px-3 py-2 font-bold text-slate-700">Display: <span class="text-slate-950">{{ number_format($product->stock_quantity) }}</span></p>
                 <p class="rounded border border-blue-100 bg-white px-3 py-2 font-bold text-slate-700">Warehouse: <span class="text-slate-950">{{ number_format($product->warehouse_stock_quantity) }}</span></p>
-                <a href="{{ route('admin.inventory.index', ['q' => $product->sku]) }}" class="grid rounded bg-[#07215f] px-3 py-2 text-center text-sm font-bold text-white hover:bg-[#0b2f7c]">Manage in Inventory</a>
+                <a href="{{ route('admin.inventory.index', ['q' => $product->sku]) }}" class="grid rounded bg-[#111111] px-3 py-2 text-center text-sm font-bold text-white hover:bg-[#a30013]">Manage in Inventory</a>
             </div>
         </div>
     @endif

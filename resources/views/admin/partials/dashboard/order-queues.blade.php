@@ -4,11 +4,11 @@
         ->values();
 @endphp
 
-@canany(['invoices.view', 'shopping-lists.view', 'suppliers.view', 'drivers.view', 'inventory.view'])
+@canany(['invoices.view', 'suppliers.view', 'drivers.view', 'inventory.view'])
     <section class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm" aria-labelledby="action-center-title">
         <div class="flex flex-col justify-between gap-3 border-b border-slate-100 px-4 py-3 sm:flex-row sm:items-center">
             <div>
-                <h2 id="action-center-title" class="text-base font-extrabold text-[#071d4f]">Action center</h2>
+                <h2 id="action-center-title" class="text-base font-extrabold text-[#111111]">Action center</h2>
                 <p class="mt-0.5 text-xs text-slate-500">Live queues that need review or a next step.</p>
             </div>
             @can('invoices.view')

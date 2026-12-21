@@ -44,10 +44,10 @@ class InvoiceController extends Controller
             fwrite($output, "\xEF\xBB\xBF");
             fputcsv($output, [
                 'Order reference', 'Received at', 'Paid at', 'Source', 'Customer', 'Phone', 'Email',
-                'School', 'Learner', 'Items', 'Order status', 'Payment status', 'Payment provider',
+                'Delivery district', 'Items', 'Order status', 'Payment status', 'Payment provider',
                 'Payment reference', 'Delivery status', 'Driver', 'Delivery preference', 'Delivery location',
                 'Order total (UGX)', 'Items subtotal (UGX)', 'Delivery / convenience fee (UGX)',
-                'EduKit gross profit (UGX)', 'Payment exception',
+                'AddSecurity Systems gross profit (UGX)', 'Payment exception',
             ]);
 
             $orders->chunkById(500, function ($chunk) use ($output): void {
@@ -56,12 +56,11 @@ class InvoiceController extends Controller
                         $this->safeCsvText($order->reference),
                         $order->created_at?->format('Y-m-d H:i:s'),
                         $order->paid_at?->format('Y-m-d H:i:s'),
-                        $order->source === ShoppingList::SOURCE_CART ? 'Cart' : 'Uploaded list',
+                        $order->source === ShoppingList::SOURCE_CART ? 'Website cart' : 'Customer request',
                         $this->safeCsvText($order->parent_name),
                         $this->safeCsvText($order->phone),
                         $this->safeCsvText($order->email),
-                        $this->safeCsvText($order->school?->name ?? $order->school_name),
-                        $this->safeCsvText($order->learner_name),
+                        $this->safeCsvText($order->district?->name),
                         (int) $order->item_count,
                         ShoppingList::statuses()[$order->status] ?? $order->status,
                         ShoppingList::paymentStatuses()[$order->payment_status] ?? $order->payment_status,
@@ -81,7 +80,7 @@ class InvoiceController extends Controller
             });
 
             fclose($output);
-        }, 'edukit-orders-fulfilment-'.now()->format('Ymd-His').'.csv', [
+        }, 'addsecurity-orders-fulfilment-'.now()->format('Ymd-His').'.csv', [
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
     }
@@ -89,7 +88,7 @@ class InvoiceController extends Controller
     public function show(ShoppingList $invoice): View
     {
         return view('admin.invoices.show', [
-            'invoice' => $invoice->load('assignedDriver', 'packedBy', 'manualRefundRecordedBy', 'deliveryConfirmer', 'driverStartedBy', 'driverReachedBy', 'school.district', 'lineItems.product', 'paymentAttempts'),
+            'invoice' => $invoice->load('assignedDriver', 'packedBy', 'manualRefundRecordedBy', 'deliveryConfirmer', 'driverStartedBy', 'driverReachedBy', 'district', 'lineItems.product', 'paymentAttempts'),
             'statuses' => ShoppingList::statuses(),
             'drivers' => Driver::query()
                 ->where('is_approved', true)
@@ -103,7 +102,7 @@ class InvoiceController extends Controller
     public function print(ShoppingList $invoice): View
     {
         return view('admin.invoices.print', [
-            'invoice' => $invoice->load('assignedDriver', 'school.district', 'lineItems.product'),
+            'invoice' => $invoice->load('assignedDriver', 'district', 'lineItems.product'),
         ]);
     }
 
@@ -139,7 +138,7 @@ class InvoiceController extends Controller
                     'title' => 'New delivery assigned',
                     'body' => "Order {$updatedInvoice->reference} is ready in your deliveries.",
                     'url' => route('driver.deliveries.index', ['status' => 'ready']),
-                    'tag' => 'edukit-driver-order-'.$updatedInvoice->id,
+                    'tag' => 'addsecurity-driver-order-'.$updatedInvoice->id,
                 ]);
             }
         }
@@ -193,7 +192,7 @@ class InvoiceController extends Controller
                     'title' => 'Packed order assigned',
                     'body' => "Order {$updatedInvoice->reference} is packed and ready in your deliveries.",
                     'url' => route('driver.deliveries.index', ['status' => 'ready']),
-                    'tag' => 'edukit-driver-order-'.$updatedInvoice->id,
+                    'tag' => 'addsecurity-driver-order-'.$updatedInvoice->id,
                 ]);
             }
         }
@@ -248,7 +247,7 @@ class InvoiceController extends Controller
         $excludeDemo = $request->boolean('exclude_demo');
 
         $query = ShoppingList::query()
-            ->with('assignedDriver', 'school.district')
+            ->with('assignedDriver', 'district')
             ->withSum('lineItems as realized_profit', 'profit_total')
             ->withCount('lineItems as item_count')
             ->when($search !== '', function ($query) use ($search) {
@@ -256,9 +255,7 @@ class InvoiceController extends Controller
                     $invoiceQuery->where('reference', 'like', "%{$search}%")
                         ->orWhere('parent_name', 'like', "%{$search}%")
                         ->orWhere('phone', 'like', "%{$search}%")
-                        ->orWhere('email', 'like', "%{$search}%")
-                        ->orWhere('school_name', 'like', "%{$search}%")
-                        ->orWhere('learner_name', 'like', "%{$search}%");
+                        ->orWhere('email', 'like', "%{$search}%");
                 });
             })
             ->when(array_key_exists($status, ShoppingList::statuses()), fn ($query) => $query->where('status', $status))

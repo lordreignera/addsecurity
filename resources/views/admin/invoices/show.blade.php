@@ -23,7 +23,7 @@
             <section class="mb-5 rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-5" aria-labelledby="customer-details-heading">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                        <p class="text-xs font-extrabold uppercase tracking-wide text-slate-500">{{ $invoice->source === 'cart' ? 'Cart order' : 'Uploaded shopping list' }} · {{ $invoice->reference }}</p>
+                        <p class="text-xs font-extrabold uppercase tracking-wide text-slate-500">{{ $invoice->source === 'cart' ? 'Cart order' : 'Security product request' }} · {{ $invoice->reference }}</p>
                         <h3 id="customer-details-heading" class="mt-1 text-lg font-black text-slate-950">{{ $invoice->parent_name }}</h3>
                     </div>
                     @include('admin.invoices.partials.status-badges', ['invoice' => $invoice])
@@ -31,9 +31,9 @@
                 <dl class="mt-4 grid gap-x-6 gap-y-3 border-t border-slate-100 pt-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
                     <div><dt class="text-xs font-semibold text-slate-500">Mobile Money phone</dt><dd class="mt-0.5 font-bold text-slate-900">{{ $invoice->phone }}</dd></div>
                     <div><dt class="text-xs font-semibold text-slate-500">Email</dt><dd class="mt-0.5 break-all font-medium text-slate-900">{{ $invoice->email ?: 'Not provided' }}</dd></div>
-                    <div><dt class="text-xs font-semibold text-slate-500">School</dt><dd class="mt-0.5 font-medium text-slate-900">{{ $invoice->school?->name ?? $invoice->school_name ?? 'Not specified' }}</dd></div>
-                    <div><dt class="text-xs font-semibold text-slate-500">Learner / class</dt><dd class="mt-0.5 font-medium text-slate-900">{{ $invoice->learner_name ?: '—' }}{{ $invoice->class_level ? ' · '.$invoice->class_level : '' }}</dd></div>
-                    <div class="sm:col-span-2"><dt class="text-xs font-semibold text-slate-500">Delivery destination</dt><dd class="mt-0.5 font-medium text-slate-900">{{ ucfirst($invoice->delivery_preference) }}{{ $invoice->delivery_location ? ' · '.$invoice->delivery_location : '' }}{{ $invoice->school?->district?->name ? ' · '.$invoice->school->district->name : '' }}</dd></div>
+                    <div><dt class="text-xs font-semibold text-slate-500">Delivery type</dt><dd class="mt-0.5 font-medium text-slate-900">{{ $invoice->delivery_preference === 'home' ? 'Home delivery' : ucfirst($invoice->delivery_preference) }}</dd></div>
+                    <div><dt class="text-xs font-semibold text-slate-500">District</dt><dd class="mt-0.5 font-medium text-slate-900">{{ $invoice->district?->name ?? 'Not specified' }}</dd></div>
+                    <div class="sm:col-span-2"><dt class="text-xs font-semibold text-slate-500">Home address</dt><dd class="mt-0.5 font-medium text-slate-900">{{ $invoice->delivery_location ?: 'Not specified' }}</dd></div>
                     <div class="sm:col-span-2"><dt class="text-xs font-semibold text-slate-500">Customer note</dt><dd class="mt-0.5 whitespace-pre-line font-medium text-slate-900">{{ $invoice->notes ?: 'No extra notes.' }}</dd></div>
                 </dl>
             </section>
@@ -44,7 +44,7 @@
             <section class="rounded border border-gray-200 bg-white p-6 shadow-sm">
                 <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                     <div>
-                        <p class="text-xs font-bold uppercase text-gray-500">{{ $invoice->source === 'cart' ? 'Cart request' : 'Uploaded shopping list' }}</p>
+                        <p class="text-xs font-bold uppercase text-gray-500">{{ $invoice->source === 'cart' ? 'Cart request' : 'Security product request' }}</p>
                         <h3 class="mt-1 text-lg font-bold text-gray-950">Payment and order details</h3>
                     </div>
                     @include('admin.invoices.partials.status-badges', ['invoice' => $invoice])
@@ -63,7 +63,7 @@
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div>
                                 <p class="text-xs font-extrabold uppercase tracking-wide {{ $invoice->payment_provider === 'demo' ? 'text-amber-800' : 'text-emerald-800' }}">
-                                    {{ $invoice->payment_provider === 'demo' ? 'Test profit — demo payment' : 'Realized EduKit profit' }}
+                                    {{ $invoice->payment_provider === 'demo' ? 'Test profit — demo payment' : 'Realized AddSecurity Systems gross profit' }}
                                 </p>
                                 <p class="mt-1 text-2xl font-black {{ $invoice->payment_provider === 'demo' ? 'text-amber-950' : 'text-emerald-950' }}">UGX {{ number_format($realizedProfit) }}</p>
                             </div>
@@ -93,14 +93,6 @@
                     </div>
                 @endif
 
-                @if ($invoice->file_path)
-                    <div class="mt-6 border-t border-gray-100 pt-5">
-                        <p class="text-sm font-semibold text-gray-500">Uploaded file</p>
-                        <a href="{{ route('admin.shopping-lists.download', $invoice) }}" class="mt-2 inline-flex rounded bg-[#07215f] px-4 py-2 text-sm font-bold text-white hover:bg-orange-700">
-                            Download {{ $invoice->original_filename }}
-                        </a>
-                    </div>
-                @endif
             </section>
 
             <section class="rounded border border-gray-200 bg-white p-6 shadow-sm">

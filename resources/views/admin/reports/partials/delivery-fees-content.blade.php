@@ -37,17 +37,17 @@
 <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Completed delivery fee totals">
     <article class="rounded-md border border-orange-200 bg-orange-50 p-5">
         <p class="text-xs font-bold uppercase tracking-wide text-orange-800">Customer fees collected</p>
-        <p class="mt-2 text-2xl font-extrabold text-[#071d4f]">UGX {{ number_format($totals['fees_collected']) }}</p>
+        <p class="mt-2 text-2xl font-extrabold text-[#111111]">UGX {{ number_format($totals['fees_collected']) }}</p>
         <p class="mt-1 text-xs text-slate-600">From paid, completed orders in this report</p>
     </article>
     <article class="rounded-md border border-slate-200 bg-white p-5">
         <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Completed paid orders</p>
-        <p class="mt-2 text-2xl font-extrabold text-[#071d4f]">{{ number_format($totals['completed_orders']) }}</p>
+        <p class="mt-2 text-2xl font-extrabold text-[#111111]">{{ number_format($totals['completed_orders']) }}</p>
         <p class="mt-1 text-xs text-slate-500">Completion is confirmed receipt or delivery confirmation</p>
     </article>
     <article class="rounded-md border border-slate-200 bg-white p-5">
         <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Orders without a driver</p>
-        <p class="mt-2 text-2xl font-extrabold text-[#071d4f]">{{ number_format($totals['orders_without_driver']) }}</p>
+        <p class="mt-2 text-2xl font-extrabold text-[#111111]">{{ number_format($totals['orders_without_driver']) }}</p>
         <p class="mt-1 text-xs text-slate-500">Includes pickup orders and records without an assigned driver</p>
     </article>
 </section>
@@ -58,7 +58,7 @@
 
 <section class="overflow-hidden rounded-md border border-slate-200 bg-white" aria-labelledby="driver-fees-title">
     <div class="border-b border-slate-100 px-5 py-4">
-        <h2 id="driver-fees-title" class="font-extrabold text-[#071d4f]">Fees by driver</h2>
+        <h2 id="driver-fees-title" class="font-extrabold text-[#111111]">Fees by driver</h2>
         <p class="mt-1 text-xs text-slate-500">Customer fees across completed orders attributed to each driver.</p>
     </div>
     <div class="overflow-x-auto">
@@ -86,12 +86,12 @@
 
 <section class="overflow-hidden rounded-md border border-slate-200 bg-white" aria-labelledby="completed-orders-title">
     <div class="border-b border-slate-100 px-5 py-4">
-        <h2 id="completed-orders-title" class="font-extrabold text-[#071d4f]">Completed orders</h2>
+        <h2 id="completed-orders-title" class="font-extrabold text-[#111111]">Completed orders</h2>
     </div>
     <div class="overflow-x-auto">
         <table class="min-w-full text-left text-sm">
             <thead class="bg-slate-50 text-xs uppercase text-slate-500">
-                <tr><th class="px-4 py-3">Completed</th><th class="px-4 py-3">Order</th><th class="px-4 py-3">School / destination</th><th class="px-4 py-3">Driver</th><th class="px-4 py-3">Customer fee collected</th></tr>
+                <tr><th class="px-4 py-3">Completed</th><th class="px-4 py-3">Order</th><th class="px-4 py-3">Home delivery destination</th><th class="px-4 py-3">Driver</th><th class="px-4 py-3">Customer fee collected</th></tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
                 @forelse ($orders as $order)
@@ -99,7 +99,7 @@
                     <tr>
                         <td class="whitespace-nowrap px-4 py-3">{{ $completedAt?->format('d M Y, H:i') ?? '—' }}</td>
                         <td class="px-4 py-3 font-semibold">{{ $order->reference }}@if ($order->payment_provider === 'demo')<span class="mt-1 block text-[10px] font-extrabold uppercase text-amber-700">Test payment</span>@endif</td>
-                        <td class="px-4 py-3">{{ $order->school?->name ?? $order->school_name ?? ucfirst($order->delivery_preference) }}</td>
+                        <td class="px-4 py-3">{{ $order->district?->name ?? $order->delivery_location ?? 'Home delivery' }}</td>
                         <td class="px-4 py-3">{{ $order->assignedDriver?->name ?? 'No driver assigned' }}</td>
                         <td class="whitespace-nowrap px-4 py-3 font-extrabold text-orange-700">{{ $order->delivery_fee === null ? 'Not recorded' : 'UGX '.number_format($order->delivery_fee) }}</td>
                     </tr>

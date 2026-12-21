@@ -14,41 +14,39 @@ use App\Http\Controllers\Admin\ProfitReportController as AdminProfitReportContro
 use App\Http\Controllers\Admin\PartnerPerformanceReportController;
 use App\Http\Controllers\Admin\PermissionController as AdminPermissionController;
 use App\Http\Controllers\Admin\RoleController as AdminRoleController;
-use App\Http\Controllers\Admin\SchoolController as AdminSchoolController;
-use App\Http\Controllers\Admin\ShoppingListController as AdminShoppingListController;
+use App\Http\Controllers\Admin\SecurityInquiryController as AdminSecurityInquiryController;
 use App\Http\Controllers\Admin\SupplierController as AdminSupplierController;
 use App\Http\Controllers\Admin\SupplierOfferController as AdminSupplierOfferController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Driver\DashboardController as DriverDashboardController;
 use App\Http\Controllers\Driver\DeliveryController as DriverDeliveryController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
-use App\Http\Controllers\Customer\RegistrationController as CustomerRegistrationController;
-use App\Http\Controllers\School\DashboardController as SchoolDashboardController;
 use App\Http\Controllers\Supplier\DashboardController as SupplierDashboardController;
 use App\Http\Controllers\Supplier\EarningsController as SupplierEarningsController;
 use App\Http\Controllers\Supplier\OfferController as SupplierOfferController;
 use App\Http\Controllers\Supplier\StockController as SupplierStockController;
 use App\Http\Controllers\Website\CartController as WebsiteCartController;
-use App\Http\Controllers\Website\DriverOnboardingController as WebsiteDriverOnboardingController;
 use App\Http\Controllers\Website\HomeController;
-use App\Http\Controllers\Website\PageController as WebsitePageController;
 use App\Http\Controllers\Website\ProductController as WebsiteProductController;
-use App\Http\Controllers\Website\ShoppingListController as WebsiteShoppingListController;
-use App\Http\Controllers\Website\SupplierOnboardingController as WebsiteSupplierOnboardingController;
+use App\Http\Controllers\Customer\RegistrationController as CustomerRegistrationController;
+use App\Http\Controllers\Website\SecurityInquiryController as WebsiteSecurityInquiryController;
 use App\Http\Controllers\Website\TrackOrderController as WebsiteTrackOrderController;
 use App\Http\Controllers\WorkspaceGuideController;
 use App\Support\WorkspaceRoute;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('website.home');
+Route::post('/security-assessment-requests', [WebsiteSecurityInquiryController::class, 'store'])
+    ->middleware('throttle:5,1')->name('website.security-inquiries.store');
 Route::post('/session/heartbeat', fn () => response()->noContent())
     ->middleware('throttle:30,1')
     ->name('session.heartbeat');
+Route::redirect('/solutions', '/#solutions')->name('website.solutions.index');
 Route::get('/products', [WebsiteProductController::class, 'index'])->name('website.products.index');
-Route::get('/products/suggest', [WebsiteProductController::class, 'suggest'])->middleware('throttle:120,1')->name('website.products.suggest');
+Route::get('/products/suggest', [WebsiteProductController::class, 'suggest'])->name('website.products.suggest');
 Route::get('/products/{product:slug}', [WebsiteProductController::class, 'show'])->name('website.products.show');
 Route::get('/cart', [WebsiteCartController::class, 'index'])->name('website.cart.index');
-Route::post('/cart/submit', [WebsiteCartController::class, 'submit'])->middleware('throttle:10,1')->name('website.cart.submit');
+Route::post('/cart/submit', [WebsiteCartController::class, 'submit'])->name('website.cart.submit');
 Route::post('/cart/{product:slug}', [WebsiteCartController::class, 'store'])->name('website.cart.store');
 Route::patch('/cart/{product:slug}', [WebsiteCartController::class, 'update'])->name('website.cart.update');
 Route::delete('/cart/{product:slug}', [WebsiteCartController::class, 'destroy'])->name('website.cart.destroy');
@@ -56,19 +54,18 @@ Route::get('/quote/{reference}', [WebsiteCartController::class, 'quote'])->name(
 Route::post('/quote/{reference}/pay', [WebsiteCartController::class, 'pay'])->middleware('throttle:5,1')->name('website.quote.pay');
 Route::post('/quote/{reference}/received', [WebsiteTrackOrderController::class, 'acknowledgeReceipt'])->middleware('throttle:10,1')->name('website.quote.received');
 Route::get('/payments/flutterwave/callback', [WebsiteCartController::class, 'flutterwaveCallback'])->middleware('throttle:60,1')->name('website.payments.flutterwave.callback');
-Route::get('/upload-list', [WebsiteShoppingListController::class, 'create'])->name('website.upload-list');
-Route::post('/upload-list', [WebsiteShoppingListController::class, 'store'])->middleware('throttle:5,1')->name('website.upload-list.store');
+Route::redirect('/upload-list', '/#contact')->name('website.upload-list');
+Route::post('/upload-list', fn () => redirect('/#contact')->with('status', 'Please send a security assessment request using the form below.'))->middleware('throttle:5,1')->name('website.upload-list.store');
 Route::get('/track-order', [WebsiteTrackOrderController::class, 'index'])->name('website.track-order');
 Route::get('/customer/register', [CustomerRegistrationController::class, 'create'])->middleware('guest')->name('customer.register');
 Route::post('/customer/register', [CustomerRegistrationController::class, 'store'])->middleware(['guest', 'throttle:5,1'])->name('customer.register.store');
-Route::get('/for-suppliers', [WebsiteSupplierOnboardingController::class, 'create'])->name('website.suppliers');
-Route::post('/for-suppliers', [WebsiteSupplierOnboardingController::class, 'store'])->middleware('throttle:5,1')->name('website.suppliers.store');
-Route::get('/for-drivers', [WebsiteDriverOnboardingController::class, 'create'])->name('website.drivers');
-Route::post('/for-drivers', [WebsiteDriverOnboardingController::class, 'store'])->middleware('throttle:5,1')->name('website.drivers.store');
+Route::redirect('/for-suppliers', '/#contact')->name('website.suppliers');
+Route::post('/for-suppliers', fn () => redirect('/#contact'))->middleware('throttle:5,1')->name('website.suppliers.store');
+Route::redirect('/for-drivers', '/#contact')->name('website.drivers');
+Route::post('/for-drivers', fn () => redirect('/#contact'))->middleware('throttle:5,1')->name('website.drivers.store');
 Route::view('/join', 'website.join')->name('website.join');
 Route::get('/register', fn () => redirect()->route('website.join'));
-Route::get('/for-schools', [WebsitePageController::class, 'show'])->defaults('page', 'schools')->name('website.schools');
-Route::get('/help', [WebsitePageController::class, 'show'])->defaults('page', 'help')->name('website.help');
+Route::redirect('/help', '/#contact')->name('website.help');
 
 Route::middleware([
     'auth:sanctum',
@@ -129,11 +126,9 @@ Route::middleware([
         Route::get('delivery-fees/export', [AdminDeliveryFeeReportController::class, 'export'])->middleware('permission:reports.profit.view')->name('delivery-fees.export');
     });
 
-    Route::middleware('role:school-admin|school-receiver')->prefix('school')->name('school.')->group(function () {
-        Route::get('/', SchoolDashboardController::class)->name('dashboard');
-    });
-
     Route::middleware('role_or_permission:super-admin|admin|admin.access')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('security-inquiries', [AdminSecurityInquiryController::class, 'index'])->name('security-inquiries.index');
+        Route::patch('security-inquiries/{securityInquiry}', [AdminSecurityInquiryController::class, 'update'])->name('security-inquiries.update');
         Route::get('/', AdminDashboardController::class)->middleware('permission:admin.dashboard.view')->name('dashboard');
         Route::get('search', [App\Http\Controllers\Admin\SearchController::class, '__invoke'])->name('search');
 
@@ -192,15 +187,6 @@ Route::middleware([
         Route::patch('product-categories/{product_category}', [AdminProductCategoryController::class, 'update'])->middleware('permission:categories.update')->name('product-categories.update.patch');
         Route::delete('product-categories/{product_category}', [AdminProductCategoryController::class, 'destroy'])->middleware('permission:categories.delete')->name('product-categories.destroy');
 
-        Route::get('schools', [AdminSchoolController::class, 'index'])->middleware('permission:schools.view')->name('schools.index');
-        Route::get('schools/create', [AdminSchoolController::class, 'create'])->middleware('permission:schools.create')->name('schools.create');
-        Route::post('schools', [AdminSchoolController::class, 'store'])->middleware('permission:schools.create')->name('schools.store');
-        Route::get('schools/{school}', [AdminSchoolController::class, 'show'])->middleware('permission:schools.view')->name('schools.show');
-        Route::get('schools/{school}/edit', [AdminSchoolController::class, 'edit'])->middleware('permission:schools.update')->name('schools.edit');
-        Route::put('schools/{school}', [AdminSchoolController::class, 'update'])->middleware('permission:schools.update')->name('schools.update');
-        Route::patch('schools/{school}', [AdminSchoolController::class, 'update'])->middleware('permission:schools.update')->name('schools.update.patch');
-        Route::delete('schools/{school}', [AdminSchoolController::class, 'destroy'])->middleware('permission:schools.delete')->name('schools.destroy');
-
         Route::get('suppliers', [AdminSupplierController::class, 'index'])->middleware('permission:suppliers.view')->name('suppliers.index');
         Route::get('suppliers/create', [AdminSupplierController::class, 'create'])->middleware('permission:suppliers.create')->name('suppliers.create');
         Route::post('suppliers', [AdminSupplierController::class, 'store'])->middleware('permission:suppliers.create')->name('suppliers.store');
@@ -213,10 +199,6 @@ Route::middleware([
         Route::get('supplier-products', [AdminSupplierOfferController::class, 'index'])->middleware('permission:supplier-products.view')->name('supplier-offers.index');
         Route::patch('supplier-products/{offer}/approve', [AdminSupplierOfferController::class, 'approve'])->middleware('permission:supplier-products.approve')->name('supplier-offers.approve');
         Route::patch('supplier-products/{offer}/reject', [AdminSupplierOfferController::class, 'reject'])->middleware('permission:supplier-products.reject')->name('supplier-offers.reject');
-
-        Route::get('shopping-lists', [AdminShoppingListController::class, 'index'])->middleware('permission:shopping-lists.view')->name('shopping-lists.index');
-        Route::get('shopping-lists/{shoppingList}', [AdminShoppingListController::class, 'show'])->middleware('permission:shopping-lists.view')->name('shopping-lists.show');
-        Route::get('shopping-lists/{shoppingList}/download', [AdminShoppingListController::class, 'download'])->middleware('permission:shopping-lists.download')->name('shopping-lists.download');
 
         Route::get('drivers', [AdminDriverController::class, 'index'])->middleware('permission:drivers.view')->name('drivers.index');
         Route::get('drivers/create', [AdminDriverController::class, 'create'])->middleware('permission:drivers.create')->name('drivers.create');

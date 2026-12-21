@@ -2,8 +2,7 @@
     $cards = [
         ['label' => 'Total Products', 'value' => $stats['products'], 'note' => number_format($stats['active_products']).' active on website', 'icon' => 'products', 'tone' => 'border-blue-100 bg-blue-50 text-blue-700'],
         ['label' => 'Display Stock', 'value' => $stats['display_stock'], 'note' => number_format($stats['warehouse_stock']).' warehouse, '.number_format($stats['low_display_stock']).' low', 'icon' => 'warehouse', 'tone' => 'border-sky-100 bg-sky-50 text-sky-700'],
-        ['label' => 'Schools', 'value' => $stats['schools'], 'note' => number_format($stats['active_schools']).' visible at checkout', 'icon' => 'school', 'tone' => 'border-cyan-100 bg-cyan-50 text-cyan-700'],
-        ['label' => 'Orders & Lists', 'value' => $stats['shopping_lists'], 'note' => number_format($stats['pending_shopping_lists']).' uploaded lists awaiting review', 'icon' => 'invoice', 'tone' => 'border-orange-100 bg-orange-50 text-orange-700'],
+        ['label' => 'Customer Orders', 'value' => $stats['shopping_lists'], 'note' => number_format($stats['pending_shopping_lists']).' awaiting review', 'icon' => 'invoice', 'tone' => 'border-orange-100 bg-orange-50 text-orange-700'],
         ['label' => 'Approved Suppliers', 'value' => $stats['approved_suppliers'], 'note' => number_format($stats['pending_suppliers']).' pending approval', 'icon' => 'suppliers', 'tone' => 'border-orange-100 bg-orange-50 text-orange-700'],
         ['label' => 'Approved Drivers', 'value' => $stats['approved_drivers'], 'note' => number_format($stats['pending_drivers']).' pending approval', 'icon' => 'drivers', 'tone' => 'border-amber-100 bg-amber-50 text-amber-700'],
     ];

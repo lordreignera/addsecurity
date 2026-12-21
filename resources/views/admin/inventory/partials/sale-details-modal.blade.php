@@ -17,7 +17,7 @@
             </div>
             <div class="min-w-0">
                 <p class="text-xs font-bold uppercase tracking-wide text-orange-700">{{ $saleProduct?->category?->name ?? 'Product sale' }}</p>
-                <h3 class="mt-1 text-lg font-extrabold leading-tight text-[#071d4f]">{{ $movement->product_name ?? $saleProduct?->name ?? 'Deleted product' }}</h3>
+                <h3 class="mt-1 text-lg font-extrabold leading-tight text-[#111111]">{{ $movement->product_name ?? $saleProduct?->name ?? 'Deleted product' }}</h3>
                 <p class="mt-1 text-sm text-slate-600">SKU: {{ $movement->sku ?? $saleProduct?->sku ?? 'Not recorded' }}</p>
             </div>
         </section>

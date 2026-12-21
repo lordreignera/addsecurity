@@ -4,7 +4,7 @@
         <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
                 <p class="text-xs font-extrabold uppercase tracking-wide text-orange-700">Monitoring &amp; analytics</p>
-                <h1 class="mt-1 text-2xl font-extrabold text-[#071d4f]">Supplier performance</h1>
+                <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Supplier performance</h1>
                 <p class="mt-1 text-sm text-slate-500">Paid supplier-fulfilled order results and settlement status for the selected payment period.</p>
             </div>
             <a href="{{ route('admin.reports.supplier-performance.export', array_filter(['from' => $from?->toDateString(), 'to' => $to?->toDateString(), 'include_demo' => $includeDemo ? 1 : null], fn ($value) => $value !== null && $value !== '')) }}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-orange-300 bg-orange-50 px-4 py-2 text-sm font-bold text-orange-900 hover:bg-orange-100"><x-ui.icon name="download" size="size-4" /> Export CSV</a>
@@ -28,17 +28,17 @@
             @endif
 
             <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Supplier performance totals">
-                <article class="rounded-lg border border-slate-200 bg-white p-5"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">Paid orders</p><p class="mt-2 text-2xl font-extrabold text-[#071d4f]">{{ number_format($totals->paid_orders ?? 0) }}</p><p class="mt-1 text-xs text-slate-500">Orders with supplier-fulfilled items</p></article>
-                <article class="rounded-lg border border-slate-200 bg-white p-5"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">Units sold</p><p class="mt-2 text-2xl font-extrabold text-[#071d4f]">{{ number_format($totals->units_sold ?? 0) }}</p><p class="mt-1 text-xs text-slate-500">Across matching paid orders</p></article>
-                <article class="rounded-lg border border-orange-200 bg-orange-50 p-5"><p class="text-xs font-bold uppercase tracking-wide text-orange-800">Supplier payable</p><p class="mt-2 text-2xl font-extrabold text-[#071d4f]">UGX {{ number_format($totals->supplier_payable ?? 0) }}</p><p class="mt-1 text-xs text-slate-600">Reserved plus earned amounts</p></article>
-                <article class="rounded-lg border border-slate-200 bg-white p-5"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">EduKit margin</p><p class="mt-2 text-2xl font-extrabold text-[#071d4f]">UGX {{ number_format($totals->edukit_margin ?? 0) }}</p><p class="mt-1 text-xs text-slate-500">Gross margin on supplier items</p></article>
+                <article class="rounded-lg border border-slate-200 bg-white p-5"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">Paid orders</p><p class="mt-2 text-2xl font-extrabold text-[#111111]">{{ number_format($totals->paid_orders ?? 0) }}</p><p class="mt-1 text-xs text-slate-500">Orders with supplier-fulfilled items</p></article>
+                <article class="rounded-lg border border-slate-200 bg-white p-5"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">Units sold</p><p class="mt-2 text-2xl font-extrabold text-[#111111]">{{ number_format($totals->units_sold ?? 0) }}</p><p class="mt-1 text-xs text-slate-500">Across matching paid orders</p></article>
+                <article class="rounded-lg border border-orange-200 bg-orange-50 p-5"><p class="text-xs font-bold uppercase tracking-wide text-orange-800">Supplier payable</p><p class="mt-2 text-2xl font-extrabold text-[#111111]">UGX {{ number_format($totals->supplier_payable ?? 0) }}</p><p class="mt-1 text-xs text-slate-600">Reserved plus earned amounts</p></article>
+                <article class="rounded-lg border border-slate-200 bg-white p-5"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">AddSecurity Systems margin</p><p class="mt-2 text-2xl font-extrabold text-[#111111]">UGX {{ number_format($totals->edukit_margin ?? 0) }}</p><p class="mt-1 text-xs text-slate-500">Gross margin on supplier items</p></article>
             </section>
 
             <section class="overflow-hidden rounded-lg border border-slate-200 bg-white" aria-labelledby="supplier-performance-title">
-                <div class="border-b border-slate-100 px-5 py-4"><h2 id="supplier-performance-title" class="font-extrabold text-[#071d4f]">Results by supplier</h2><p class="mt-1 text-xs text-slate-500">“Earned” means the order has been confirmed delivered; it does not mean a supplier transfer has been recorded.</p></div>
+                <div class="border-b border-slate-100 px-5 py-4"><h2 id="supplier-performance-title" class="font-extrabold text-[#111111]">Results by supplier</h2><p class="mt-1 text-xs text-slate-500">“Earned” means the order has been confirmed delivered; it does not mean a supplier transfer has been recorded.</p></div>
                 <div class="overflow-x-auto">
                     <table class="min-w-full text-left text-sm">
-                        <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-500"><tr><th class="px-4 py-3">Supplier</th><th class="px-4 py-3">Paid orders</th><th class="px-4 py-3">Units</th><th class="px-4 py-3">Sales</th><th class="px-4 py-3">Supplier payable</th><th class="px-4 py-3">Earned</th><th class="px-4 py-3">Reserved</th><th class="px-4 py-3">EduKit margin</th></tr></thead>
+                        <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-500"><tr><th class="px-4 py-3">Supplier</th><th class="px-4 py-3">Paid orders</th><th class="px-4 py-3">Units</th><th class="px-4 py-3">Sales</th><th class="px-4 py-3">Supplier payable</th><th class="px-4 py-3">Earned</th><th class="px-4 py-3">Reserved</th><th class="px-4 py-3">AddSecurity Systems margin</th></tr></thead>
                         <tbody class="divide-y divide-slate-100">
                             @forelse ($rows as $row)
                                 <tr class="transition-colors hover:bg-orange-50/30">

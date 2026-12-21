@@ -56,7 +56,7 @@ class PushNotificationService
                 if ($report->isSubscriptionExpired()) {
                     $storedSubscription->delete();
                 } elseif (! $report->isSuccess()) {
-                    Log::warning('EduKit push notification was not accepted.', [
+                    Log::warning('AddSecurity Systems push notification was not accepted.', [
                         'subscription_id' => $storedSubscription->id,
                         'reason' => $report->getReason(),
                     ]);

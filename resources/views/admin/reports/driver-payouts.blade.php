@@ -4,7 +4,7 @@
         <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
                 <p class="text-xs font-extrabold uppercase tracking-wide text-orange-700">Monitoring &amp; analytics</p>
-                <h1 class="mt-1 text-2xl font-extrabold text-[#071d4f]">Driver payouts</h1>
+                <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Driver payouts</h1>
                 <p class="mt-1 text-sm text-slate-500">Record Mobile Money payments already sent for completed deliveries.</p>
             </div>
             <a href="{{ route('admin.reports.driver-payouts.export', array_filter(['from' => $from?->toDateString(), 'to' => $to?->toDateString(), 'driver_id' => $driverId], fn ($value) => $value !== null && $value !== '')) }}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-orange-300 bg-orange-50 px-4 py-2 text-sm font-bold text-orange-900 hover:bg-orange-100"><x-ui.icon name="download" size="size-4" /> Export payout register</a>
@@ -23,7 +23,7 @@
             @endif
 
             <div class="rounded-md border border-blue-200 bg-blue-50 px-4 py-3 text-sm leading-6 text-blue-950">
-                This page records a transfer after an administrator has sent it outside EduKit. EduKit does not initiate Mobile Money payments. Enter the exact amount sent and the provider transaction reference; customer delivery fees are not used as a wage formula.
+                This page records a transfer after an administrator has sent it outside AddSecurity Systems. AddSecurity Systems does not initiate Mobile Money payments. Enter the exact amount sent and the provider transaction reference; customer delivery fees are not used as a wage formula.
             </div>
 
             <form method="GET" class="filter-bar" aria-label="Filter driver payout records">
@@ -35,13 +35,13 @@
             </form>
 
             <section class="grid gap-4 sm:grid-cols-3" aria-label="Driver payout totals">
-                <article class="rounded-lg border border-orange-200 bg-orange-50 p-5"><p class="text-xs font-bold uppercase tracking-wide text-orange-800">Completed deliveries to review</p><p class="mt-2 text-2xl font-extrabold text-[#071d4f]">{{ number_format($totals['eligible']) }}</p><p class="mt-1 text-xs text-slate-600">Real paid orders with no payout record</p></article>
-                <article class="rounded-lg border border-slate-200 bg-white p-5"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">Payouts recorded</p><p class="mt-2 text-2xl font-extrabold text-[#071d4f]">{{ number_format($totals['recorded_count']) }}</p><p class="mt-1 text-xs text-slate-500">For deliveries completed in this filter</p></article>
-                <article class="rounded-lg border border-slate-200 bg-white p-5"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">Amount recorded</p><p class="mt-2 text-2xl font-extrabold text-[#071d4f]">UGX {{ number_format($totals['recorded_amount']) }}</p><p class="mt-1 text-xs text-slate-500">Manual payment entries; not an automatic wage calculation</p></article>
+                <article class="rounded-lg border border-orange-200 bg-orange-50 p-5"><p class="text-xs font-bold uppercase tracking-wide text-orange-800">Completed deliveries to review</p><p class="mt-2 text-2xl font-extrabold text-[#111111]">{{ number_format($totals['eligible']) }}</p><p class="mt-1 text-xs text-slate-600">Real paid orders with no payout record</p></article>
+                <article class="rounded-lg border border-slate-200 bg-white p-5"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">Payouts recorded</p><p class="mt-2 text-2xl font-extrabold text-[#111111]">{{ number_format($totals['recorded_count']) }}</p><p class="mt-1 text-xs text-slate-500">For deliveries completed in this filter</p></article>
+                <article class="rounded-lg border border-slate-200 bg-white p-5"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">Amount recorded</p><p class="mt-2 text-2xl font-extrabold text-[#111111]">UGX {{ number_format($totals['recorded_amount']) }}</p><p class="mt-1 text-xs text-slate-500">Manual payment entries; not an automatic wage calculation</p></article>
             </section>
 
             <section class="overflow-hidden rounded-lg border border-slate-200 bg-white" aria-labelledby="eligible-payouts-title">
-                <div class="border-b border-slate-100 px-5 py-4"><h2 id="eligible-payouts-title" class="font-extrabold text-[#071d4f]">Completed deliveries awaiting a payout record</h2><p class="mt-1 text-xs text-slate-500">Only non-demo, paid, completed orders without payment exceptions are eligible.</p></div>
+                <div class="border-b border-slate-100 px-5 py-4"><h2 id="eligible-payouts-title" class="font-extrabold text-[#111111]">Completed deliveries awaiting a payout record</h2><p class="mt-1 text-xs text-slate-500">Only non-demo, paid, completed orders without payment exceptions are eligible.</p></div>
                 <div class="overflow-x-auto">
                     <table class="min-w-full text-left text-sm">
                         <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-500"><tr><th class="px-4 py-3">Completed</th><th class="px-4 py-3">Order / customer</th><th class="px-4 py-3">Driver</th><th class="px-4 py-3">Payment number</th><th class="px-4 py-3">Customer fee</th><th class="px-4 py-3"><span class="sr-only">Action</span></th></tr></thead>
@@ -74,7 +74,7 @@
             </section>
 
             <section class="overflow-hidden rounded-lg border border-slate-200 bg-white" aria-labelledby="payout-history-title">
-                <div class="border-b border-slate-100 px-5 py-4"><h2 id="payout-history-title" class="font-extrabold text-[#071d4f]">Recorded payout history</h2><p class="mt-1 text-xs text-slate-500">Each delivery can only have one payout record. Entries retain the payment number, transaction reference and recording administrator.</p></div>
+                <div class="border-b border-slate-100 px-5 py-4"><h2 id="payout-history-title" class="font-extrabold text-[#111111]">Recorded payout history</h2><p class="mt-1 text-xs text-slate-500">Each delivery can only have one payout record. Entries retain the payment number, transaction reference and recording administrator.</p></div>
                 <div class="overflow-x-auto">
                     <table class="min-w-full text-left text-sm">
                         <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-500"><tr><th class="px-4 py-3">Paid at</th><th class="px-4 py-3">Order</th><th class="px-4 py-3">Driver</th><th class="px-4 py-3">Payment number</th><th class="px-4 py-3">Amount</th><th class="px-4 py-3">Transaction reference</th><th class="px-4 py-3">Recorded by</th></tr></thead>
@@ -98,7 +98,7 @@
             @if ($order->assignedDriver?->payment_phone)
                 <x-admin-modal name="record-driver-payout-{{ $order->id }}" title="Record driver payment" description="Confirm the external transfer has already been sent before recording it here.">
                     <div class="mb-4 rounded-md border border-slate-200 bg-slate-50 p-4 text-sm">
-                        <p class="font-bold text-[#071d4f]">{{ $order->reference }} · {{ $order->assignedDriver->name }}</p>
+                        <p class="font-bold text-[#111111]">{{ $order->reference }} · {{ $order->assignedDriver->name }}</p>
                         <p class="mt-1 text-slate-600">Mobile Money number: <strong>{{ $order->assignedDriver->payment_phone }}</strong></p>
                         <p class="mt-1 text-slate-600">Customer fee: UGX {{ number_format($order->delivery_fee ?? 0) }} <span class="text-slate-500">(informational only; not the payout amount)</span></p>
                     </div>

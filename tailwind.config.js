@@ -1,4 +1,5 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
+import colors from 'tailwindcss/colors';
 import forms from '@tailwindcss/forms';
 import typography from '@tailwindcss/typography';
 
@@ -13,6 +14,13 @@ export default {
 
     theme: {
         extend: {
+            // Keep legacy utility names working while bringing the interface
+            // onto the supplied AddTech red, black, and white brand palette.
+            colors: {
+                orange: colors.red,
+                teal: colors.red,
+                blue: colors.neutral,
+            },
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },

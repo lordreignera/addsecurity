@@ -28,8 +28,8 @@
                         <x-nav-link href="{{ route('admin.suppliers.index') }}" :active="request()->routeIs('admin.suppliers.*')">
                             {{ __('Suppliers') }}
                         </x-nav-link>
-                        <x-nav-link href="{{ route('admin.shopping-lists.index') }}" :active="request()->routeIs('admin.shopping-lists.*')">
-                            {{ __('Shopping Lists') }}
+                        <x-nav-link href="{{ route('admin.invoices.index') }}" :active="request()->routeIs('admin.invoices.*')">
+                            {{ __('Customer Orders') }}
                         </x-nav-link>
                         <x-nav-link href="{{ route('admin.drivers.index') }}" :active="request()->routeIs('admin.drivers.*')">
                             {{ __('Drivers') }}
@@ -175,8 +175,8 @@
                 <x-responsive-nav-link href="{{ route('admin.suppliers.index') }}" :active="request()->routeIs('admin.suppliers.*')">
                     {{ __('Suppliers') }}
                 </x-responsive-nav-link>
-                <x-responsive-nav-link href="{{ route('admin.shopping-lists.index') }}" :active="request()->routeIs('admin.shopping-lists.*')">
-                    {{ __('Shopping Lists') }}
+                <x-responsive-nav-link href="{{ route('admin.invoices.index') }}" :active="request()->routeIs('admin.invoices.*')">
+                    {{ __('Customer Orders') }}
                 </x-responsive-nav-link>
                 <x-responsive-nav-link href="{{ route('admin.drivers.index') }}" :active="request()->routeIs('admin.drivers.*')">
                     {{ __('Drivers') }}

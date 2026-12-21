@@ -9,7 +9,7 @@ class ProductCodeGenerator
 {
     public function next(): string
     {
-        $prefix = 'EDK'.now()->format('ym');
+        $prefix = 'ADS'.now()->format('ym');
         $latest = Product::where('sku', 'like', "{$prefix}%")->orderByDesc('sku')->value('sku');
         $next = $latest ? ((int) substr($latest, strlen($prefix))) + 1 : 1;
 

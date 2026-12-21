@@ -28,10 +28,6 @@ class WorkspaceRoute
             return 'finance.dashboard';
         }
 
-        if ($user->hasAnyRole(['school-admin', 'school-receiver'])) {
-            return 'school.dashboard';
-        }
-
         if ($user->hasRole('customer')) {
             return 'customer.dashboard';
         }

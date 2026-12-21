@@ -1,15 +1,15 @@
 @extends('website.layout')
 
-@section('title', 'Upload School List - EduKit')
+@section('title', 'Upload School List - AddSecurity Systems')
 
 @section('content')
     <section class="bg-white">
         <div class="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8 lg:py-14">
             <div class="self-start">
                 <p class="text-sm font-black uppercase tracking-wide text-orange-700">Upload school list</p>
-                <h1 class="mt-3 text-[32px] font-black leading-tight text-[#07215f] sm:text-5xl">Send the list. We prepare the basket.</h1>
+                <h1 class="mt-3 text-[32px] font-black leading-tight text-[#111111] sm:text-5xl">Send the list. We prepare the basket.</h1>
                 <p class="mt-4 max-w-xl text-base leading-7 text-slate-600">
-                    Upload a photo, PDF, Word document or spreadsheet of your child&apos;s school requirements. EduKit will review it against the master catalogue and prepare a quote for school or pickup delivery.
+                    Upload a photo, PDF, Word document or spreadsheet of your child&apos;s school requirements. AddSecurity Systems will review it against the master catalogue and prepare a quote for school or pickup delivery.
                 </p>
 
                 <div class="mt-8 grid gap-3 text-sm font-semibold text-slate-700 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
@@ -19,7 +19,7 @@
                     </div>
                     <div class="rounded border border-sky-100 bg-sky-50 p-4">
                         <p class="text-2xl font-black text-sky-700">2</p>
-                        <p class="mt-1">EduKit reviews</p>
+                        <p class="mt-1">AddSecurity Systems reviews</p>
                     </div>
                     <div class="rounded border border-amber-100 bg-amber-50 p-4">
                         <p class="text-2xl font-black text-amber-700">3</p>
@@ -28,7 +28,7 @@
                 </div>
             </div>
 
-            <form method="POST" action="{{ route('website.upload-list.store') }}" enctype="multipart/form-data" class="rounded border border-slate-200 bg-[#f8fbff] p-5 shadow-sm sm:p-7" data-school-delivery>
+            <form method="POST" action="{{ route('website.upload-list.store') }}" enctype="multipart/form-data" class="rounded border border-slate-200 bg-[#ffffff] p-5 shadow-sm sm:p-7" data-school-delivery>
                 @csrf
 
                 @if (session('status'))
@@ -64,8 +64,8 @@
                         input-class="mt-1 w-full rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600"
                         fee-card-class="rounded border border-orange-100 bg-orange-50 p-4 text-sm text-orange-950"
                         fee-label="Convenience fee"
-                        school-help="Select a school to show the convenience fee. EduKit will add item pricing after reviewing the uploaded list."
-                        pickup-help="Pickup from the EduKit warehouse has no convenience fee. EduKit will add item pricing after reviewing the uploaded list."
+                        school-help="Select a school to show the convenience fee. AddSecurity Systems will add item pricing after reviewing the uploaded list."
+                        pickup-help="Pickup from the AddSecurity Systems warehouse has no convenience fee. AddSecurity Systems will add item pricing after reviewing the uploaded list."
                     />
 
                     <div class="sm:col-span-2">

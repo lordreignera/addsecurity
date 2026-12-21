@@ -16,7 +16,7 @@ use Spatie\Permission\PermissionRegistrar;
 class RolesAndSuperAdminSeeder extends Seeder
 {
     /**
-     * Seed the optional shared accounts for each EduKit workspace.
+     * Seed the optional shared accounts for each AddSecurity Systems workspace.
      *
      * Online use requires an explicit environment opt-in. Users are reminded
      * to change their temporary password after login.
@@ -34,8 +34,6 @@ class RolesAndSuperAdminSeeder extends Seeder
             // use the delivery-person role required by the driver routes.
             'driver',
             'delivery-person',
-            'school-admin',
-            'school-receiver',
             'customer',
         ];
 
@@ -49,13 +47,13 @@ class RolesAndSuperAdminSeeder extends Seeder
         // requires EDUKIT_ALLOW_DEMO_ACCOUNTS_ONLINE=true.
         $accounts = DemoAccountAccess::shouldSeed() ? [
             [
-                'name' => 'EduKit Super Admin',
+                'name' => 'AddSecurity Systems Super Admin',
                 'email' => 'superadmin@edukit.test',
                 'password' => 'Edukit@Super2026!Secure',
                 'role' => 'super-admin',
             ],
             [
-                'name' => 'EduKit Administrator',
+                'name' => 'AddSecurity Systems Administrator',
                 'email' => 'admin@edukit.test',
                 'password' => 'Edukit@Admin2026!Secure',
                 'role' => 'admin',
@@ -67,31 +65,19 @@ class RolesAndSuperAdminSeeder extends Seeder
                 'role' => 'finance-admin',
             ],
             [
-                'name' => 'EduKit Supplier',
+                'name' => 'AddSecurity Systems Supplier',
                 'email' => 'supplier@edukit.test',
                 'password' => 'Edukit@Supplier2026!Secure',
                 'role' => 'supplier',
                 'profile' => 'supplier',
             ],
             [
-                'name' => 'EduKit Driver',
+                'name' => 'AddSecurity Systems Driver',
                 'email' => 'driver@edukit.test',
                 'password' => 'Edukit@Driver2026!Secure',
                 // This is the role used by routes/web.php for the driver workspace.
                 'role' => 'delivery-person',
                 'profile' => 'driver',
-            ],
-            [
-                'name' => 'School Administrator',
-                'email' => 'schooladmin@edukit.test',
-                'password' => 'Edukit@School2026!Secure',
-                'role' => 'school-admin',
-            ],
-            [
-                'name' => 'School Receiver',
-                'email' => 'receiver@edukit.test',
-                'password' => 'Edukit@Receiver2026!Secure',
-                'role' => 'school-receiver',
             ],
         ] : [];
         DB::transaction(function () use ($accounts): void {
@@ -131,7 +117,7 @@ class RolesAndSuperAdminSeeder extends Seeder
         });
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
-        $this->command?->info('EduKit roles and demo accounts seeded successfully.');
+        $this->command?->info('AddSecurity Systems roles and demo accounts seeded successfully.');
     }
 
     private function seedSupplierProfile(User $user): void
@@ -139,12 +125,12 @@ class RolesAndSuperAdminSeeder extends Seeder
         Supplier::updateOrCreate(
             ['user_id' => $user->id],
             [
-                'business_name' => 'EduKit Demo Supplier',
+                'business_name' => 'AddSecurity Systems Demo Supplier',
                 'contact_person' => $user->name,
                 'phone' => '0700000000',
                 'email' => $user->email,
                 'district' => 'Kampala',
-                'product_categories' => 'Books, stationery and school bags',
+                'product_categories' => 'CCTV, access control and perimeter security',
                 'supply_capacity' => 'Demo account',
                 'source' => 'seed',
                 'is_approved' => true,

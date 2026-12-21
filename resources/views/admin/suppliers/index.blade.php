@@ -22,7 +22,7 @@
                 <select name="source" class="h-10 rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
                     <option value="">All sources</option><option value="website" @selected($source === 'website')>Website</option><option value="admin" @selected($source === 'admin')>Admin</option>
                 </select>
-                <button class="h-10 rounded bg-[#07215f] px-5 text-sm font-bold text-white hover:bg-[#0b2f7c]">Filter</button>
+                <button class="h-10 rounded bg-[#111111] px-5 text-sm font-bold text-white hover:bg-[#a30013]">Filter</button>
                 <a href="{{ route('admin.suppliers.index') }}" class="grid h-10 place-items-center rounded border border-slate-300 px-4 text-sm font-bold text-slate-600 hover:bg-slate-50">Clear</a>
             </form>
             <section class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">

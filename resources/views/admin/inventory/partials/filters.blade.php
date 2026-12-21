@@ -19,6 +19,6 @@
         <input type="checkbox" name="include_demo" value="1" @checked($includeDemo) class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
         Include demo payments
     </label>
-    <button class="h-10 rounded bg-[#07215f] px-5 text-sm font-bold text-white hover:bg-[#0b2f7c]">Filter</button>
+    <button class="h-10 rounded bg-[#111111] px-5 text-sm font-bold text-white hover:bg-[#a30013]">Filter</button>
     <a href="{{ route('admin.inventory.index') }}" class="grid h-10 place-items-center rounded border border-slate-300 px-4 text-sm font-bold text-slate-600 hover:bg-slate-50">Clear</a>
 </form>

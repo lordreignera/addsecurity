@@ -76,7 +76,7 @@ class OfferController extends Controller
             'direct_fulfilment' => true,
         ]);
 
-        return redirect()->route('supplier.offers.index')->with('status', 'Product and stock submitted for EduKit approval.');
+        return redirect()->route('supplier.offers.index')->with('status', 'Product and stock submitted for AddSecurity Systems approval.');
     }
 
     public function restock(Request $request, SupplierOffer $offer): RedirectResponse

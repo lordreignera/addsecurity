@@ -9,10 +9,10 @@
 
 @php
     $palette = [
-        'sidebar' => 'bg-[#071d4f] border-r border-orange-500/30',
-        'sidebarFoot' => 'bg-[#05163d] border-t border-orange-500/30',
+        'sidebar' => 'bg-[#111111] border-r border-orange-500/30',
+        'sidebarFoot' => 'bg-[#111111] border-t border-orange-500/30',
         'soft' => 'bg-orange-100 text-orange-800 ring-1 ring-inset ring-orange-200',
-        'active' => 'text-[#071d4f]',
+        'active' => 'text-[#111111]',
     ];
 @endphp
 
@@ -23,8 +23,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="session-heartbeat-url" content="{{ route('session.heartbeat', absolute: false) }}">
-    <title>{{ $title ? $title.' | ' : '' }}{{ config('app.name', 'EduKit') }}</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/website/EDUKIT_STORE_logo2.png') }}">
+    <title>{{ $title ? $title.' | ' : '' }}{{ config('app.name', 'AddSecurity Systems') }}</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/log.jpeg') }}">
     <x-pwa-meta />
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" />

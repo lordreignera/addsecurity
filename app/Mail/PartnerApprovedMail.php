@@ -15,7 +15,7 @@ class PartnerApprovedMail extends Mailable
     public function envelope(): \Illuminate\Mail\Mailables\Envelope
     {
         return new \Illuminate\Mail\Mailables\Envelope(
-            subject: "Your EduKit {$this->partnerType} account is approved",
+            subject: "Your AddSecurity Systems {$this->partnerType} account is approved",
         );
     }
 

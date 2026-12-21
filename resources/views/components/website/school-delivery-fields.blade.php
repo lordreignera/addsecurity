@@ -1,10 +1,10 @@
 @props([
     'schools',
-    'inputClass' => 'mt-1 w-full rounded-md border-[#d7e4ef] text-sm focus:border-orange-600 focus:ring-orange-600',
+    'inputClass' => 'mt-1 w-full rounded-md border-[#e5e5e5] text-sm focus:border-orange-600 focus:ring-orange-600',
     'feeCardClass' => 'rounded-md border border-orange-100 bg-orange-50 p-4 text-sm text-orange-950',
     'feeLabel' => 'Convenience fee',
     'schoolHelp' => 'Select a school to show the convenience fee.',
-    'pickupHelp' => 'Pickup from the EduKit warehouse has no convenience fee.',
+    'pickupHelp' => 'Pickup from the AddSecurity Systems warehouse has no convenience fee.',
 ])
 
 <div>

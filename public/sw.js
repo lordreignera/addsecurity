@@ -1,10 +1,10 @@
-const CACHE_NAME = 'edukit-static-v2';
+const CACHE_NAME = 'addsecurity-static-v4';
 const OFFLINE_URL = '/offline.html';
 const PRECACHE_URLS = [
     OFFLINE_URL,
     '/manifest.webmanifest',
     '/favicon.ico',
-    '/images/website/EDUKIT_STORE_logo2.png',
+    '/images/log.jpeg',
 ];
 
 const PRIVATE_PATH_PREFIXES = [
@@ -47,7 +47,7 @@ self.addEventListener('activate', (event) => {
         caches.keys()
             .then((keys) => Promise.all(
                 keys
-                    .filter((key) => key.startsWith('edukit-static-') && key !== CACHE_NAME)
+                    .filter((key) => (key.startsWith('edukit-static-') || key.startsWith('addsecurity-static-')) && key !== CACHE_NAME)
                     .map((key) => caches.delete(key))
             ))
             .then(() => self.clients.claim())
@@ -59,14 +59,14 @@ self.addEventListener('push', (event) => {
     try {
         payload = event.data ? event.data.json() : {};
     } catch (error) {
-        payload = { body: event.data?.text() || 'Open EduKit to see the update.' };
+        payload = { body: event.data?.text() || 'Open AddSecurity Systems to see the update.' };
     }
 
-    event.waitUntil(self.registration.showNotification(payload.title || 'EduKit update', {
-        body: payload.body || 'There is a new update in your EduKit workspace.',
-        icon: '/images/website/EDUKIT_STORE_logo2.png',
-        badge: '/images/website/EDUKIT_STORE_logo2.png',
-        tag: payload.tag || 'edukit-update',
+    event.waitUntil(self.registration.showNotification(payload.title || 'AddSecurity Systems update', {
+        body: payload.body || 'There is a new update in your AddSecurity Systems workspace.',
+        icon: '/images/log.jpeg',
+        badge: '/images/log.jpeg',
+        tag: payload.tag || 'addsecurity-update',
         data: { url: payload.url || '/admin/notifications' },
     }));
 });

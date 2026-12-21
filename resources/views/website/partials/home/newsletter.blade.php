@@ -3,7 +3,7 @@
         <img src="/images/products/school_uniform.jpeg" alt="" class="h-44 w-full object-cover md:h-full">
         <div class="grid gap-5 p-6 md:grid-cols-[1fr_360px] md:items-center">
             <div>
-                <p class="text-2xl font-black leading-tight text-[#07215f]">Prepare school needs with EduKit.</p>
+                <p class="text-2xl font-black leading-tight text-[#111111]">Prepare school needs with AddSecurity Systems.</p>
                 <p class="mt-2 text-sm font-semibold text-slate-700">Get the latest offers, new products and school tips.</p>
             </div>
             <form class="grid gap-2 sm:flex">

@@ -37,7 +37,7 @@ class OrderNotificationService
             try {
                 $admin->notify(new NewOrderReceivedNotification($order));
                 app(PushNotificationService::class)->sendTo($admin, [
-                    'title' => 'New EduKit order',
+                    'title' => 'New AddSecurity Systems order',
                     'body' => "Order {$order->reference} is ready for review.",
                     'url' => route('admin.invoices.show', $order),
                     'tag' => 'edukit-order-'.$order->id,
@@ -79,7 +79,7 @@ class OrderNotificationService
                 $customer->notify(new ProductAvailableNotification($product));
                 app(PushNotificationService::class)->sendTo($customer, [
                     'title' => 'New product available',
-                    'body' => "{$product->name} is now available in the EduKit store.",
+                    'body' => "{$product->name} is now available in the AddSecurity Systems store.",
                     'url' => route('website.products.show', $product),
                     'tag' => "edukit-product-{$product->id}",
                 ]);
@@ -148,9 +148,9 @@ class OrderNotificationService
     {
         $order->loadMissing('customer');
         $message = $order->payment_provider === 'demo'
-            ? 'EduKit recorded the dry-run refund of UGX '.number_format((int) $order->manual_refund_amount)
+            ? 'AddSecurity Systems recorded the dry-run refund of UGX '.number_format((int) $order->manual_refund_amount)
                 .' for order '.$order->reference.'. No money was collected or returned. Test reference: '.$order->manual_refund_reference.'.'
-            : 'EduKit recorded your manual refund of UGX '.number_format((int) $order->manual_refund_amount)
+            : 'AddSecurity Systems recorded your manual refund of UGX '.number_format((int) $order->manual_refund_amount)
                 .' for order '.$order->reference.'. Reference: '.$order->manual_refund_reference.'.';
         $email = $order->email ?: $order->customer?->email;
 
@@ -205,7 +205,7 @@ class OrderNotificationService
         try {
             Mail::to($email)->send($mail);
         } catch (Throwable $exception) {
-            Log::error('EduKit transactional email could not be delivered.', $context + [
+            Log::error('AddSecurity Systems transactional email could not be delivered.', $context + [
                 'exception' => $exception::class,
             ]);
         }

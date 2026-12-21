@@ -22,8 +22,8 @@
         @include('admin.invoices.partials.summary', ['invoice' => $invoice])
 
         <div class="rounded border border-orange-100 bg-orange-50 p-4 text-sm text-orange-950">
-            <p class="font-bold">Convenience fee was calculated at checkout.</p>
-            <p class="mt-1 text-xs leading-5 text-orange-800">To change future fees, edit the school record. This invoice keeps the fee that was shown to the customer.</p>
+            <p class="font-bold">Confirm the home delivery fee before payment.</p>
+            <p class="mt-1 text-xs leading-5 text-orange-800">Update this order’s delivery fee after checking the customer’s address and delivery requirements.</p>
         </div>
     @else
         @if ($invoice->status !== \App\Models\ShoppingList::STATUS_QUOTED && $invoice->payment_status === \App\Models\ShoppingList::PAYMENT_UNPAID)
@@ -74,7 +74,7 @@
         @endif
 
         <div>
-            <label class="text-sm font-medium text-gray-700" for="delivery_fee">Convenience fee (UGX)</label>
+            <label class="text-sm font-medium text-gray-700" for="delivery_fee">Home delivery fee (UGX)</label>
             <input id="delivery_fee" name="delivery_fee" type="number" min="0" step="1" value="{{ old('delivery_fee', $invoice->delivery_fee) }}" class="mt-1 w-full rounded border-gray-300 text-sm focus:border-orange-600 focus:ring-orange-600">
             @error('delivery_fee') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
             <p class="mt-1 text-xs text-gray-500">The total includes this fee and the item subtotal.</p>

@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <x-authentication-card title="Welcome back" subtitle="Sign in to continue to your EduKit workspace.">
+    <x-authentication-card title="Welcome back" subtitle="Sign in to continue to your AddSecurity Systems workspace.">
         <x-slot name="logo"><x-authentication-card-logo /></x-slot>
 
         <x-validation-errors class="mb-5" />
@@ -23,7 +23,7 @@
                 <div class="flex items-center justify-between gap-4">
                     <x-label for="password" value="Password" />
                     @if (Route::has('password.request'))
-                        <a class="text-xs font-bold text-orange-700 hover:text-[#071d4f]" href="{{ route('password.request') }}">Forgot password?</a>
+                        <a class="text-xs font-bold text-orange-700 hover:text-[#111111]" href="{{ route('password.request') }}">Forgot password?</a>
                     @endif
                 </div>
                 <div class="relative mt-1.5">
@@ -44,7 +44,7 @@
             <x-button class="w-full">Sign in</x-button>
         </form>
 
-        <p class="mt-6 text-center text-sm text-slate-600">Shopping with EduKit? <a href="{{ route('customer.register') }}" class="font-bold text-orange-700 hover:text-[#071d4f]">Create a customer account</a></p>
-        <p class="mt-3 text-center text-xs text-slate-500">Want to supply or deliver with EduKit? <a href="{{ route('website.join') }}" class="font-bold text-orange-700 hover:text-[#071d4f]">Apply to join</a></p>
+        <p class="mt-6 text-center text-sm text-slate-600">Ordering security products? <a href="{{ route('customer.register') }}" class="font-bold text-orange-700 hover:text-[#111111]">Create a customer account</a></p>
+        <p class="mt-3 text-center text-xs text-slate-500">Join our delivery and supply network through <a href="{{ route('website.join') }}" class="font-bold text-orange-700 hover:text-[#111111]">partner applications</a>.</p>
     </x-authentication-card>
 </x-guest-layout>

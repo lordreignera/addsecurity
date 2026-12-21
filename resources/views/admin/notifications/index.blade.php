@@ -1,7 +1,7 @@
 <x-admin-layout>
     <x-slot name="header">
         <div>
-            <h1 class="text-2xl font-extrabold text-[#071d4f]">Notifications</h1>
+            <h1 class="text-2xl font-extrabold text-[#111111]">Notifications</h1>
             <p class="mt-1 text-sm text-slate-500">Order and low-stock alerts that still need your attention. Reviewed alerts leave this list.</p>
         </div>
     </x-slot>
@@ -19,11 +19,11 @@
             <form method="POST" action="{{ route('admin.notifications.open', $notification->id) }}" class="flex items-start justify-between gap-4 rounded-md border border-orange-300 bg-orange-50/60 p-4 shadow-sm">
                 @csrf
                 <div>
-                    <p class="font-bold text-[#071d4f]">{{ $data['title'] ?? 'EduKit notification' }}</p>
+                    <p class="font-bold text-[#111111]">{{ $data['title'] ?? 'AddSecurity Systems notification' }}</p>
                     <p class="mt-1 text-sm text-slate-600">{{ $data['body'] ?? '' }}</p>
                     <p class="mt-2 text-xs text-slate-400">{{ $notification->created_at->diffForHumans() }}</p>
                 </div>
-                <button class="shrink-0 rounded-md bg-[#07215f] px-3 py-2 text-xs font-bold text-white hover:bg-orange-700">Review</button>
+                <button class="shrink-0 rounded-md bg-[#111111] px-3 py-2 text-xs font-bold text-white hover:bg-orange-700">Review</button>
             </form>
         @empty
             <div class="rounded-md border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">You’re all caught up. Reviewed notifications are no longer shown here.</div>

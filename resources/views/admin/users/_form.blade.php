@@ -51,6 +51,6 @@
 </div>
 
 <div class="mt-7 flex flex-wrap items-center gap-3">
-    <button class="inline-flex min-h-11 items-center rounded-md bg-[#07215f] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#0b2f7c]">{{ $submitLabel }}</button>
+    <button class="inline-flex min-h-11 items-center rounded-md bg-[#111111] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#a30013]">{{ $submitLabel }}</button>
     <a href="{{ route('admin.users.index') }}" class="inline-flex min-h-11 items-center rounded-md border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">Cancel</a>
 </div>

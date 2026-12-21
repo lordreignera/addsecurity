@@ -8,7 +8,7 @@
 <x-portal-layout title="My Deliveries" portal-name="Delivery Partner" :navigation="$navigation" theme="orange" search-action="{{ route('driver.deliveries.index') }}" search-placeholder="Search reference, customer or phone...">
     <x-slot name="header">
         <div>
-            <h1 class="text-2xl font-extrabold text-[#071d4f]">My deliveries</h1>
+            <h1 class="text-2xl font-extrabold text-[#111111]">My deliveries</h1>
             <p class="mt-1 text-sm text-slate-500">Start each paid journey, mark arrival, then let the customer confirm receipt.</p>
         </div>
     </x-slot>
@@ -33,7 +33,7 @@
                     <option value="waiting" @selected($status === 'waiting')>Awaiting payment</option>
                     <option value="completed" @selected($status === 'completed')>Customer confirmed receipt</option>
                 </select>
-                <button class="rounded-md bg-[#c2410c] px-5 py-2.5 text-sm font-bold text-white">Filter</button>
+                <button class="rounded-md bg-[#a30013] px-5 py-2.5 text-sm font-bold text-white">Filter</button>
             </form>
 
             <div class="grid gap-4">
@@ -43,17 +43,16 @@
                         <div class="grid gap-5 lg:grid-cols-[1fr_300px]">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h2 class="font-extrabold text-[#071d4f]">{{ $delivery->reference }}</h2>
+                                    <h2 class="font-extrabold text-[#111111]">{{ $delivery->reference }}</h2>
                                     <span class="rounded bg-orange-50 px-2 py-1 text-xs font-bold text-orange-700">{{ \App\Models\ShoppingList::deliveryStatuses()[$journeyStatus] ?? ucfirst($journeyStatus) }}</span>
                                     <span class="rounded px-2 py-1 text-xs font-bold {{ $delivery->payment_status === \App\Models\ShoppingList::PAYMENT_PAID ? 'bg-orange-50 text-orange-700' : 'bg-amber-50 text-amber-700' }}">{{ ucfirst($delivery->payment_status) }}</span>
                                 </div>
                                 <dl class="mt-4 grid gap-3 text-sm sm:grid-cols-2 xl:grid-cols-3">
                                     <div><dt class="font-bold text-slate-500">Customer</dt><dd>{{ $delivery->parent_name }}</dd></div>
                                     <div><dt class="font-bold text-slate-500">Phone</dt><dd>{{ $delivery->phone }}</dd></div>
-                                    <div><dt class="font-bold text-slate-500">School</dt><dd>{{ $delivery->school?->name ?? $delivery->school_name ?? '-' }}</dd></div>
-                                    <div><dt class="font-bold text-slate-500">District</dt><dd>{{ $delivery->school?->district?->name ?? '-' }}</dd></div>
+                                    <div><dt class="font-bold text-slate-500">Delivery address</dt><dd>{{ $delivery->delivery_location ?: '-' }}</dd></div>
+                                    <div><dt class="font-bold text-slate-500">District</dt><dd>{{ $delivery->district?->name ?? '-' }}</dd></div>
                                     <div><dt class="font-bold text-slate-500">Total</dt><dd>UGX {{ number_format($delivery->estimated_total ?? 0) }}</dd></div>
-                                    <div><dt class="font-bold text-slate-500">Location</dt><dd>{{ $delivery->delivery_location ?: '-' }}</dd></div>
                                 </dl>
                                 <div class="mt-4 border-t border-slate-100 pt-3">
                                     <p class="text-xs font-extrabold uppercase tracking-wide text-slate-500">Packed items to deliver</p>
@@ -98,7 +97,7 @@
                                 @elseif ($journeyStatus === 'awaiting_customer_confirmation')
                                     <div class="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">You have marked arrival. Ask the customer to review the items and confirm receipt.</div>
                                 @elseif ($journeyStatus === 'ready_to_pack')
-                                    <div class="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">EduKit is checking and packing this order. You can start the trip once it is marked packed.</div>
+                                    <div class="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">AddSecurity Systems is checking and packing this order. You can start the trip once it is marked packed.</div>
                                 @elseif ($delivery->payment_exception)
                                     <div class="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-800">Payment received; order is under stock review.</div>
                                 @else

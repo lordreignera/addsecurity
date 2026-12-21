@@ -48,7 +48,7 @@
 <section aria-labelledby="performance-title" class="space-y-3">
     <div class="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm xl:flex-row xl:items-center xl:justify-between">
         <div class="min-w-0">
-            <h2 id="performance-title" class="text-sm font-extrabold text-[#071d4f]">Performance for selected period</h2>
+            <h2 id="performance-title" class="text-sm font-extrabold text-[#111111]">Performance for selected period</h2>
             <p class="mt-0.5 text-xs text-slate-500">Order counts use creation date; paid and profit figures use payment date. Platform cards below are current snapshots.</p>
         </div>
 
@@ -91,7 +91,7 @@
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <p class="text-xs font-bold uppercase tracking-wide text-slate-500">{{ $card['label'] }}</p>
-                            <p class="mt-2 truncate text-2xl font-extrabold text-[#071d4f]">{{ $card['value'] }}</p>
+                            <p class="mt-2 truncate text-2xl font-extrabold text-[#111111]">{{ $card['value'] }}</p>
                         </div>
                         <span class="grid size-9 shrink-0 place-items-center rounded-md bg-orange-50 text-orange-700"><x-ui.icon :name="$card['icon']" size="size-[18px]" /></span>
                     </div>

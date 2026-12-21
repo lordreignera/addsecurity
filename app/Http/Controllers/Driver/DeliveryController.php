@@ -21,7 +21,7 @@ class DeliveryController extends Controller
         $status = (string) $request->query('status');
 
         $deliveries = ShoppingList::query()
-            ->with('school.district', 'lineItems.product')
+            ->with('district', 'lineItems.product')
             ->where('assigned_driver_id', $driver->id)
             ->whereNotIn('status', [ShoppingList::STATUS_REJECTED, ShoppingList::STATUS_CANCELLED])
             ->when($search !== '', fn ($query) => $query->where(function ($deliveryQuery) use ($search) {
@@ -120,7 +120,7 @@ class DeliveryController extends Controller
         }
 
         if (! $shoppingList->packed_at) {
-            return 'The order must be packed and checked by EduKit before the delivery journey starts.';
+            return 'The order must be packed and checked by AddSecurity Systems before the delivery journey starts.';
         }
 
         if ($shoppingList->customer_received_at || $shoppingList->delivery_confirmed_at) {

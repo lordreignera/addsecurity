@@ -3,7 +3,7 @@
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
                 <p class="text-sm font-bold uppercase tracking-wide text-orange-700">Inventory / Warehouse</p>
-                <h1 class="mt-1 text-2xl font-extrabold text-[#071d4f]">Warehouse Stock</h1>
+                <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Warehouse Stock</h1>
                 <p class="mt-1 text-sm text-slate-500">Stock in storage. It is not available to customers until moved to display stock.</p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -40,7 +40,7 @@
             <form method="GET" action="{{ route('admin.inventory.warehouse') }}" class="filter-bar">
                 <input name="q" value="{{ $search }}" maxlength="100" aria-label="Search warehouse products" placeholder="Search product, SKU or brand" class="h-10 min-w-0 rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
                 <select name="category" class="h-10 min-w-0 rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600"><option value="">All categories</option>@foreach ($categories as $category)<option value="{{ $category->id }}" @selected($categoryId === (string) $category->id)>{{ $category->name }}</option>@endforeach</select>
-                <button class="h-10 rounded bg-[#07215f] px-5 text-sm font-bold text-white hover:bg-orange-700">Filter</button>
+                <button class="h-10 rounded bg-[#111111] px-5 text-sm font-bold text-white hover:bg-orange-700">Filter</button>
                 <a href="{{ route('admin.inventory.warehouse') }}" class="grid h-10 place-items-center rounded border border-slate-300 px-4 text-sm font-bold text-slate-600 hover:bg-slate-50">Clear</a>
             </form>
 

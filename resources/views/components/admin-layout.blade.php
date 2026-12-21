@@ -5,8 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="session-heartbeat-url" content="{{ route('session.heartbeat', absolute: false) }}">
-        <title>{{ isset($title) ? $title.' | ' : '' }}{{ config('app.name', 'EduKit') }}</title>
-        <link rel="icon" type="image/png" href="{{ asset('images/website/EDUKIT_STORE_logo2.png') }}">
+        <title>{{ isset($title) ? $title.' | ' : '' }}{{ config('app.name', 'AddSecurity Systems') }}</title>
+        <link rel="icon" type="image/jpeg" href="{{ asset('images/log.jpeg') }}">
         <x-pwa-meta />
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" />

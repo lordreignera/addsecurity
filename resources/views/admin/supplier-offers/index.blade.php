@@ -1,7 +1,7 @@
 <x-admin-layout>
     <x-slot name="title">Supplier Products</x-slot>
     <x-slot name="header">
-        <div><h1 class="text-2xl font-extrabold text-[#071d4f]">Supplier products and stock</h1><p class="mt-1 text-sm text-slate-500">Approve supplier-owned stock for direct website fulfilment.</p></div>
+        <div><h1 class="text-2xl font-extrabold text-[#111111]">Supplier products and stock</h1><p class="mt-1 text-sm text-slate-500">Approve supplier-owned stock for direct website fulfilment.</p></div>
     </x-slot>
     <div class="px-4 py-6 sm:px-6 lg:px-8"><div class="mx-auto max-w-[1500px] space-y-5">
         @if(session('status'))<div class="rounded-md border border-orange-200 bg-orange-50 p-3 text-sm font-semibold text-orange-800">{{ session('status') }}</div>@endif
@@ -15,7 +15,7 @@
             @forelse($offers as $offer)
                 <article class="rounded-md border border-slate-200 bg-white p-5 shadow-sm"><div class="grid gap-5 xl:grid-cols-[1fr_440px]">
                     <div>
-                        <div class="flex flex-wrap items-center gap-2"><h2 class="font-extrabold text-[#071d4f]">{{ $offer->submitted_name }}</h2><span class="rounded px-2 py-1 text-xs font-bold {{ $offer->status === 'approved' ? 'bg-orange-50 text-orange-700' : ($offer->status === 'rejected' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700') }}">{{ ucfirst($offer->status) }}</span><span class="rounded bg-slate-100 px-2 py-1 text-xs font-bold text-slate-600">{{ $offer->product_id ? 'Master catalogue item' : 'New product proposal' }}</span></div>
+                        <div class="flex flex-wrap items-center gap-2"><h2 class="font-extrabold text-[#111111]">{{ $offer->submitted_name }}</h2><span class="rounded px-2 py-1 text-xs font-bold {{ $offer->status === 'approved' ? 'bg-orange-50 text-orange-700' : ($offer->status === 'rejected' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700') }}">{{ ucfirst($offer->status) }}</span><span class="rounded bg-slate-100 px-2 py-1 text-xs font-bold text-slate-600">{{ $offer->product_id ? 'Master catalogue item' : 'New product proposal' }}</span></div>
                         <p class="mt-1 text-sm font-semibold text-slate-600">{{ $offer->supplier->business_name }}</p>
                         @if($offer->submitted_brand || $offer->submitted_color)
                             <p class="mt-1 text-xs font-semibold text-slate-500">{{ collect([$offer->submitted_brand, $offer->submitted_color])->filter()->join(' · ') }}</p>

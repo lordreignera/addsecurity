@@ -30,7 +30,7 @@ class DashboardController extends Controller
         ];
 
         $activeDeliveries = (clone $deliveries)
-            ->with('school.district')
+            ->with('district')
             ->whereNull('customer_received_at')
             ->whereNull('delivery_confirmed_at')
             ->orderByRaw("CASE WHEN payment_status = ? THEN 0 ELSE 1 END", [ShoppingList::PAYMENT_PAID])
@@ -39,7 +39,7 @@ class DashboardController extends Controller
             ->get();
 
         $recentCompleted = (clone $deliveries)
-            ->with('school')
+            ->with('district')
             ->where(function ($query) {
                 $query->whereNotNull('customer_received_at')->orWhereNotNull('delivery_confirmed_at');
             })

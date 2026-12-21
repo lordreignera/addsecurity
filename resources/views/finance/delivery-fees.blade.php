@@ -8,7 +8,7 @@
 <x-portal-layout title="Completed-order fees" portal-name="Finance Portal" :navigation="$navigation" theme="orange">
     <x-slot name="header">
         <div>
-            <h1 class="text-2xl font-extrabold text-[#071d4f]">Completed-order fees</h1>
+            <h1 class="text-2xl font-extrabold text-[#111111]">Completed-order fees</h1>
             <p class="mt-1 text-sm text-slate-500">Customer convenience/delivery fees collected on paid orders confirmed as received.</p>
         </div>
     </x-slot>

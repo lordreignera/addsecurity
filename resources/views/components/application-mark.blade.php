@@ -1,1 +1,1 @@
-<img src="{{ asset('images/website/EDUKIT_STORE_logo2.png') }}" alt="EduKit Store" {{ $attributes->merge(['class' => 'block h-9 w-9 rounded-full object-contain']) }}>
+<img src="{{ asset('images/log.jpeg') }}" alt="AddSecurity Systems" {{ $attributes->merge(['class' => 'block h-9 w-auto object-contain']) }}>

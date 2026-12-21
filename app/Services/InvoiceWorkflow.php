@@ -223,7 +223,7 @@ class InvoiceWorkflow
                     'unavailable_reason' => $unavailableQuantity > 0 ? $reason : null,
                     'unavailable_note' => $unavailableQuantity > 0 ? ($row['unavailable_note'] ?? null) : null,
                     'line_total' => $lineTotal,
-                    // Supplier payables are earned only for units actually delivered; EduKit-owned
+                    // Supplier payables are earned only for units actually delivered; AddSecurity Systems-owned
                     // stock costs remain recorded if those units were already consumed at payment.
                     ...($line->fulfilment_source === 'supplier' ? [
                         'cost_total' => $supplierCost,

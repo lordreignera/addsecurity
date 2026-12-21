@@ -22,7 +22,7 @@
                 <x-label for="password" value="Password" />
                 <div class="relative mt-1.5">
                     <x-input id="password" class="block w-full pr-12" type="password" name="password" required autocomplete="new-password" />
-                    <button type="button" data-password-toggle data-password-target="password" class="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-500 hover:text-[#07215f]" aria-label="Show password" aria-pressed="false">
+                    <button type="button" data-password-toggle data-password-target="password" class="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-500 hover:text-[#111111]" aria-label="Show password" aria-pressed="false">
                         <x-ui.icon name="eye" size="size-5" />
                     </button>
                 </div>
@@ -33,7 +33,7 @@
                 <x-label for="password_confirmation" value="Confirm password" />
                 <div class="relative mt-1.5">
                     <x-input id="password_confirmation" class="block w-full pr-12" type="password" name="password_confirmation" required autocomplete="new-password" />
-                    <button type="button" data-password-toggle data-password-target="password_confirmation" class="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-500 hover:text-[#07215f]" aria-label="Show password confirmation" aria-pressed="false">
+                    <button type="button" data-password-toggle data-password-target="password_confirmation" class="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-500 hover:text-[#111111]" aria-label="Show password confirmation" aria-pressed="false">
                         <x-ui.icon name="eye" size="size-5" />
                     </button>
                 </div>
@@ -42,6 +42,6 @@
             <x-button class="w-full">Create account</x-button>
         </form>
 
-        <p class="mt-6 text-center text-sm text-slate-600">Already have an account? <a class="font-bold text-orange-700 hover:text-[#071d4f]" href="{{ route('login') }}">Sign in</a></p>
+        <p class="mt-6 text-center text-sm text-slate-600">Already have an account? <a class="font-bold text-orange-700 hover:text-[#111111]" href="{{ route('login') }}">Sign in</a></p>
     </x-authentication-card>
 </x-guest-layout>

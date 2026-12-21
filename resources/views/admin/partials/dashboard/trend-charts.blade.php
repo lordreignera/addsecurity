@@ -16,7 +16,7 @@
     <article class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
         <div class="flex items-start justify-between gap-3">
             <div>
-                <h2 class="text-sm font-extrabold text-[#071d4f]">Orders received</h2>
+                <h2 class="text-sm font-extrabold text-[#111111]">Orders received</h2>
                 <p class="mt-0.5 text-xs text-slate-500">{{ ucfirst($intervalLabel) }} order creation · {{ $periodFrom }} – {{ $periodTo }}</p>
             </div>
             <span class="rounded-md bg-orange-50 px-2 py-1 text-[11px] font-bold text-orange-800">{{ number_format($performance['orders_received']) }} total</span>
@@ -58,7 +58,7 @@
     <article class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
         <div class="flex items-start justify-between gap-3">
             <div>
-                <h2 class="text-sm font-extrabold text-[#071d4f]">Paid item revenue</h2>
+                <h2 class="text-sm font-extrabold text-[#111111]">Paid item revenue</h2>
                 <p class="mt-0.5 text-xs text-slate-500">{{ ucfirst($intervalLabel) }} paid item sales · excludes delivery and convenience fees</p>
             </div>
             <span class="rounded-md bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-700">UGX {{ number_format($performance['item_revenue']) }}</span>
@@ -71,7 +71,7 @@
                     @foreach ($points as $point)
                         @php($barHeight = $point['revenue'] > 0 ? max(3, ($point['revenue'] / $maxRevenue) * 100) : 0)
                         <div class="flex h-full min-w-0 flex-1 flex-col justify-end">
-                            <div role="img" aria-label="{{ $point['label'] }}: UGX {{ number_format($point['revenue']) }} paid item revenue" title="{{ $point['label'] }}: UGX {{ number_format($point['revenue']) }}" class="w-full rounded-t-sm bg-[#18366f] transition hover:bg-orange-700" style="height: {{ $barHeight }}%"></div>
+                            <div role="img" aria-label="{{ $point['label'] }}: UGX {{ number_format($point['revenue']) }} paid item revenue" title="{{ $point['label'] }}: UGX {{ number_format($point['revenue']) }}" class="w-full rounded-t-sm bg-[#111111] transition hover:bg-orange-700" style="height: {{ $barHeight }}%"></div>
                         </div>
                     @endforeach
                 </div>

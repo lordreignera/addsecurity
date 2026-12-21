@@ -11,26 +11,19 @@ class HomeController extends Controller
 {
     public function __invoke(): View
     {
-        $featuredProducts = Product::query()
+        $products = Product::query()
             ->active()
             ->with('category', 'approvedSupplierOffers.supplier')
-            ->orderByDesc('is_featured')
-            ->latest()
-            ->take(8)
+            ->orderBy('name')
             ->get();
 
         $categories = ProductCategory::query()
             ->where('is_active', true)
+            ->whereHas('products', fn ($query) => $query->active())
+            ->withCount(['products' => fn ($query) => $query->active()])
             ->orderBy('name')
             ->get();
 
-        $categoryImages = Product::query()
-            ->active()
-            ->whereNotNull('image_path')
-            ->get(['product_category_id', 'image_path'])
-            ->groupBy('product_category_id')
-            ->map(fn ($products) => $products->first()->image_url);
-
-        return view('website.home', compact('featuredProducts', 'categories', 'categoryImages'));
+        return view('website.home', compact('products', 'categories'));
     }
 }

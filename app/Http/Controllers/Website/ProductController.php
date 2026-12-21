@@ -59,7 +59,9 @@ class ProductController extends Controller
         return response()->json(['products' => $products->map(fn (Product $product) => [
             'name' => $product->name,
             'url' => route('website.products.show', $product),
-            'price' => 'UGX '.number_format($product->marketplace_price),
+            'price' => $product->marketplace_price > 0
+                ? 'UGX '.number_format($product->marketplace_price)
+                : 'Price on request',
         ])]);
     }
 

@@ -15,7 +15,7 @@
         @disabled(! $pushConfigured)
         aria-label="{{ $pushConfigured ? ($pushEnabled ? 'Manage notifications on this device' : 'Enable notifications on this device') : 'Notification setup is required' }}"
         title="{{ $pushConfigured ? ($pushEnabled ? 'Manage notifications on this device' : 'Enable notifications on this device') : 'Phone alerts need VAPID keys configured' }}"
-        class="inline-flex min-h-10 items-center gap-2 rounded-md border border-orange-200 px-2.5 text-xs font-bold text-[#071d4f] hover:border-orange-400 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-60 sm:px-3">
+        class="inline-flex min-h-10 items-center gap-2 rounded-md border border-orange-200 px-2.5 text-xs font-bold text-[#111111] hover:border-orange-400 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-60 sm:px-3">
         <x-ui.icon name="bell" size="size-4" />
         <span data-push-notifications-label>{{ ! $pushConfigured ? 'Setup needed' : ($pushEnabled ? 'Notifications on' : 'Enable notifications') }}</span>
     </button>

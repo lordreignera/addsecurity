@@ -23,7 +23,7 @@
         <div x-show="open" x-transition class="w-full {{ $maxWidth }} overflow-hidden rounded-lg bg-white shadow-2xl">
             <header class="flex items-start justify-between gap-5 border-b border-slate-200 px-5 py-4 sm:px-6">
                 <div>
-                    <h2 id="{{ $name }}-title" class="text-lg font-extrabold text-[#071d4f]">{{ $title }}</h2>
+                    <h2 id="{{ $name }}-title" class="text-lg font-extrabold text-[#111111]">{{ $title }}</h2>
                     @if ($description)<p class="mt-1 text-sm text-slate-500">{{ $description }}</p>@endif
                 </div>
                 <button type="button" class="grid size-9 shrink-0 place-items-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900" @click="open = false" aria-label="Close">

@@ -1,6 +1,6 @@
 <dl class="mt-5 grid gap-4 text-sm sm:grid-cols-2">
     <div>
-        <dt class="font-semibold text-gray-500">Parent</dt>
+        <dt class="font-semibold text-gray-500">Customer</dt>
         <dd class="mt-1 text-gray-950">{{ $invoice->parent_name }}</dd>
     </div>
     <div>
@@ -12,24 +12,12 @@
         <dd class="mt-1 text-gray-950">{{ $invoice->email ?? '-' }}</dd>
     </div>
     <div>
-        <dt class="font-semibold text-gray-500">School</dt>
-        <dd class="mt-1 text-gray-950">{{ $invoice->school?->name ?? $invoice->school_name ?? '-' }}</dd>
+        <dt class="font-semibold text-gray-500">Delivery type</dt>
+        <dd class="mt-1 text-gray-950">{{ $invoice->delivery_preference === 'home' ? 'Home delivery' : ucfirst($invoice->delivery_preference) }}</dd>
     </div>
     <div>
         <dt class="font-semibold text-gray-500">District</dt>
-        <dd class="mt-1 text-gray-950">{{ $invoice->school?->district?->name ?? $invoice->district?->name ?? '-' }}</dd>
-    </div>
-    <div>
-        <dt class="font-semibold text-gray-500">Learner</dt>
-        <dd class="mt-1 text-gray-950">{{ $invoice->learner_name ?? '-' }}</dd>
-    </div>
-    <div>
-        <dt class="font-semibold text-gray-500">Class</dt>
-        <dd class="mt-1 text-gray-950">{{ $invoice->class_level ?? '-' }}</dd>
-    </div>
-    <div>
-        <dt class="font-semibold text-gray-500">Delivery</dt>
-        <dd class="mt-1 text-gray-950">{{ ucfirst($invoice->delivery_preference) }}</dd>
+        <dd class="mt-1 text-gray-950">{{ $invoice->district?->name ?? '-' }}</dd>
     </div>
     <div>
         <dt class="font-semibold text-gray-500">Location</dt>

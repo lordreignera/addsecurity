@@ -3,7 +3,7 @@
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
                 <p class="text-sm font-bold text-orange-700">Delivery Setup</p>
-                <h1 class="mt-1 text-2xl font-extrabold text-[#071d4f]">Schools</h1>
+                <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Schools</h1>
                 <p class="mt-1 text-sm text-slate-500">Set school locations, contacts, warehouse distance and convenience fees used at checkout.</p>
             </div>
             <a href="{{ route('admin.schools.create') }}" class="inline-flex items-center gap-2 rounded bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800">
@@ -27,7 +27,7 @@
                     <option value="active" @selected($status === 'active')>Active</option>
                     <option value="hidden" @selected($status === 'hidden')>Hidden</option>
                 </select>
-                <button class="h-10 rounded bg-[#07215f] px-4 text-sm font-bold text-white hover:bg-[#0b2f7c]">Filter</button>
+                <button class="h-10 rounded bg-[#111111] px-4 text-sm font-bold text-white hover:bg-[#a30013]">Filter</button>
                 <a href="{{ route('admin.schools.index') }}" class="grid h-10 place-items-center rounded border border-slate-300 px-4 text-sm font-bold text-slate-600 hover:bg-slate-50">Clear</a>
             </form>
 

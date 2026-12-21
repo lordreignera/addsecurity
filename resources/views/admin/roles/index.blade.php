@@ -1,8 +1,8 @@
 <x-admin-layout>
     <x-slot name="header">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div><p class="text-sm font-bold text-orange-700">User management</p><h1 class="mt-1 text-2xl font-extrabold text-[#071d4f]">Roles</h1><p class="mt-1 text-sm text-slate-500">Create roles and decide which EduKit capabilities each role receives.</p></div>
-            @can('roles.create')<a href="{{ route('admin.roles.create') }}" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#07215f] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-orange-700"><x-ui.icon name="plus" size="size-4" /> Add role</a>@endcan
+            <div><p class="text-sm font-bold text-orange-700">User management</p><h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Roles</h1><p class="mt-1 text-sm text-slate-500">Create roles and decide which AddSecurity Systems capabilities each role receives.</p></div>
+            @can('roles.create')<a href="{{ route('admin.roles.create') }}" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#111111] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-orange-700"><x-ui.icon name="plus" size="size-4" /> Add role</a>@endcan
         </div>
     </x-slot>
 

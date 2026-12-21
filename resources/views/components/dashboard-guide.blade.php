@@ -20,7 +20,7 @@
             </span>
             <div>
                 <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">{{ $eyebrow }}</p>
-                <h2 id="dashboard-guide-title" class="mt-1 text-lg font-extrabold text-[#071d4f]">{{ $title }}</h2>
+                <h2 id="dashboard-guide-title" class="mt-1 text-lg font-extrabold text-[#111111]">{{ $title }}</h2>
                 @if ($intro)
                     <p class="mt-1 max-w-4xl text-sm leading-6 text-slate-600">{{ $intro }}</p>
                 @endif
@@ -32,9 +32,9 @@
         <div class="grid gap-3 p-5 sm:grid-cols-2 xl:grid-cols-3 sm:p-6">
             @foreach ($visibleSteps as $index => $step)
                 <article class="flex gap-3 rounded-md border border-slate-200 bg-white p-4">
-                    <span class="grid size-8 shrink-0 place-items-center rounded-full bg-[#071d4f] text-sm font-extrabold text-white">{{ $index + 1 }}</span>
+                    <span class="grid size-8 shrink-0 place-items-center rounded-full bg-[#111111] text-sm font-extrabold text-white">{{ $index + 1 }}</span>
                     <div class="min-w-0">
-                        <h3 class="font-extrabold text-[#071d4f]">{{ $step['title'] }}</h3>
+                        <h3 class="font-extrabold text-[#111111]">{{ $step['title'] }}</h3>
                         <p class="mt-1 text-sm leading-6 text-slate-600">{{ $step['description'] }}</p>
                         @if (!empty($step['route']))
                             <a href="{{ route($step['route']) }}" class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-orange-700 hover:text-orange-800">

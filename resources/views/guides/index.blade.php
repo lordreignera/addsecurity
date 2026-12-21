@@ -15,8 +15,8 @@
         <x-slot name="header">
             <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                    <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">EduKit help</p>
-                    <h1 class="mt-1 text-2xl font-extrabold text-[#071d4f]">User guide</h1>
+                    <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">AddSecurity Systems help</p>
+                    <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">User guide</h1>
                     <p class="mt-1 text-sm text-slate-500">Follow the workflow for your administrator workspace.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 print:hidden">
@@ -38,8 +38,8 @@
         <x-slot name="header">
             <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                    <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">EduKit help</p>
-                    <h1 class="mt-1 text-2xl font-extrabold text-[#071d4f]">User guide</h1>
+                    <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">AddSecurity Systems help</p>
+                    <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">User guide</h1>
                     <p class="mt-1 text-sm text-slate-500">Follow the workflow for your {{ strtolower($guide['portalName']) }}.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 print:hidden">

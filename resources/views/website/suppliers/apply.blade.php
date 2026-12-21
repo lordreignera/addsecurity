@@ -1,34 +1,34 @@
 @extends('website.layout')
 
-@section('title', 'Become a Supplier - EduKit')
+@section('title', 'Become a Supplier - AddSecurity Systems')
 
 @section('content')
     <section class="bg-white">
         <div class="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:py-14">
             <div>
                 <p class="text-sm font-black uppercase tracking-wide text-orange-700">For suppliers</p>
-                <h1 class="mt-3 text-4xl font-black leading-tight text-[#07215f] sm:text-5xl">Supply school essentials across Uganda.</h1>
+                <h1 class="mt-3 text-4xl font-black leading-tight text-[#111111] sm:text-5xl">Supply school essentials across Uganda.</h1>
                 <p class="mt-4 max-w-xl text-base leading-7 text-slate-600">
-                    Apply to join EduKit&apos;s verified supplier network. Approved suppliers can be matched to school-list orders based on location, product category, capacity and reliability.
+                    Apply to join AddSecurity Systems&apos;s verified supplier network. Approved suppliers can be matched to school-list orders based on location, product category, capacity and reliability.
                 </p>
 
                 <div class="mt-8 space-y-3 text-sm text-slate-700">
-                    <div class="rounded border border-slate-200 bg-[#f8fbff] p-4">
-                        <p class="font-black text-[#07215f]">Verified marketplace</p>
+                    <div class="rounded border border-slate-200 bg-[#ffffff] p-4">
+                        <p class="font-black text-[#111111]">Verified marketplace</p>
                         <p class="mt-1">Admins approve suppliers before fulfilment work starts.</p>
                     </div>
-                    <div class="rounded border border-slate-200 bg-[#f8fbff] p-4">
-                        <p class="font-black text-[#07215f]">Category matching</p>
+                    <div class="rounded border border-slate-200 bg-[#ffffff] p-4">
+                        <p class="font-black text-[#111111]">Category matching</p>
                         <p class="mt-1">Tell us whether you supply books, stationery, bags, toiletries, uniforms or other school items.</p>
                     </div>
-                    <div class="rounded border border-slate-200 bg-[#f8fbff] p-4">
-                        <p class="font-black text-[#07215f]">Fulfilment ready</p>
-                        <p class="mt-1">EduKit will later connect approved suppliers to order preparation and dispatch workflows.</p>
+                    <div class="rounded border border-slate-200 bg-[#ffffff] p-4">
+                        <p class="font-black text-[#111111]">Fulfilment ready</p>
+                        <p class="mt-1">AddSecurity Systems will later connect approved suppliers to order preparation and dispatch workflows.</p>
                     </div>
                 </div>
             </div>
 
-            <form method="POST" action="{{ route('website.suppliers.store') }}" enctype="multipart/form-data" class="rounded border border-slate-200 bg-[#f8fbff] p-5 shadow-sm sm:p-7">
+            <form method="POST" action="{{ route('website.suppliers.store') }}" enctype="multipart/form-data" class="rounded border border-slate-200 bg-[#ffffff] p-5 shadow-sm sm:p-7">
                 @csrf
                 @php
                     $selectedCategoryIds = collect(old('product_category_ids', []))->map(fn ($id) => (string) $id)->all();
@@ -74,7 +74,7 @@
                         <label class="text-sm font-bold text-slate-700" for="password">Create password</label>
                         <div class="relative mt-1">
                             <input id="password" name="password" type="password" required autocomplete="new-password" class="w-full rounded border-slate-300 pr-12 text-sm focus:border-orange-600 focus:ring-orange-600">
-                            <button type="button" data-password-toggle data-password-target="password" class="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-500 hover:text-[#07215f]" aria-label="Show password" aria-pressed="false">
+                            <button type="button" data-password-toggle data-password-target="password" class="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-500 hover:text-[#111111]" aria-label="Show password" aria-pressed="false">
                                 <x-ui.icon name="eye" size="size-5" />
                             </button>
                         </div>
@@ -85,7 +85,7 @@
                         <label class="text-sm font-bold text-slate-700" for="password_confirmation">Confirm password</label>
                         <div class="relative mt-1">
                             <input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password" class="w-full rounded border-slate-300 pr-12 text-sm focus:border-orange-600 focus:ring-orange-600">
-                            <button type="button" data-password-toggle data-password-target="password_confirmation" class="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-500 hover:text-[#07215f]" aria-label="Show password confirmation" aria-pressed="false">
+                            <button type="button" data-password-toggle data-password-target="password_confirmation" class="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-500 hover:text-[#111111]" aria-label="Show password confirmation" aria-pressed="false">
                                 <x-ui.icon name="eye" size="size-5" />
                             </button>
                         </div>
@@ -100,11 +100,11 @@
                     <div class="sm:col-span-2">
                         <fieldset>
                             <legend class="text-sm font-bold text-slate-700">Product categories supplied</legend>
-                            <p class="mt-1 text-xs font-semibold text-slate-500">Pick from EduKit&apos;s product catalogue. Use Other for items not listed yet.</p>
+                            <p class="mt-1 text-xs font-semibold text-slate-500">Pick from AddSecurity Systems&apos;s product catalogue. Use Other for items not listed yet.</p>
 
                             <div class="mt-3 grid gap-2 sm:grid-cols-2">
                                 @forelse ($productCategories as $category)
-                                    <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-[#07215f] transition hover:border-orange-500">
+                                    <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-[#111111] transition hover:border-orange-500">
                                         <input type="checkbox" name="product_category_ids[]" value="{{ $category->id }}" @checked(in_array((string) $category->id, $selectedCategoryIds, true)) class="rounded border-slate-300 text-orange-600 focus:ring-orange-600">
                                         <span>{{ $category->name }}</span>
                                     </label>
@@ -114,7 +114,7 @@
                                     </div>
                                 @endforelse
 
-                                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-[#07215f] transition hover:border-orange-500">
+                                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-[#111111] transition hover:border-orange-500">
                                     <input id="other_category_toggle" type="checkbox" @checked($showOtherCategories) class="rounded border-slate-300 text-orange-600 focus:ring-orange-600">
                                     <span>Other</span>
                                 </label>

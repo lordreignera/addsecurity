@@ -20,7 +20,7 @@
         <div class="flex flex-wrap items-start justify-between gap-3 border-b border-orange-100 bg-orange-50/60 px-5 py-4 sm:px-6">
             <div>
                 <p class="text-xs font-extrabold uppercase tracking-wide text-orange-800">Order fulfilment</p>
-                <h2 id="fulfilment-heading" class="mt-1 text-xl font-black text-[#07215f]">{{ $invoice->payment_status === \App\Models\ShoppingList::PAYMENT_PAID ? 'Check, pack and assign this order' : 'Products on this order' }}</h2>
+                <h2 id="fulfilment-heading" class="mt-1 text-xl font-black text-[#111111]">{{ $invoice->payment_status === \App\Models\ShoppingList::PAYMENT_PAID ? 'Check, pack and assign this order' : 'Products on this order' }}</h2>
                 <p class="mt-1 max-w-3xl text-sm text-slate-600">
                     @if ($invoice->payment_status === \App\Models\ShoppingList::PAYMENT_PAID)
                         Mark each item available or unavailable. Confirm available items are packed, then choose the driver — all from this screen.
@@ -78,8 +78,8 @@
                                 @endif
                                 <div class="min-w-0 flex-1">
                                     <h3 class="font-extrabold leading-5 text-slate-950">{{ $item->product_name }}</h3>
-                                    <p class="mt-1 text-xs text-slate-500">{{ $item->sku ?: 'No SKU' }} · {{ $item->fulfilment_source === 'supplier' ? 'Supplier' : 'EduKit stock' }}</p>
-                                    <p class="mt-1 text-sm font-bold text-[#07215f]">{{ $orderedQuantity }} ordered · UGX {{ number_format((float) $item->unit_price) }} each</p>
+                                    <p class="mt-1 text-xs text-slate-500">{{ $item->sku ?: 'No SKU' }} · {{ $item->fulfilment_source === 'supplier' ? 'Supplier' : 'AddSecurity Systems stock' }}</p>
+                                    <p class="mt-1 text-sm font-bold text-[#111111]">{{ $orderedQuantity }} ordered · UGX {{ number_format((float) $item->unit_price) }} each</p>
                                     <p class="mt-1 text-xs font-bold text-emerald-800" data-pack-quantity>Ready to pack: {{ $orderedQuantity - (int) $unavailableValue }}</p>
                                 </div>
                             </div>
@@ -193,7 +193,7 @@
                         @endif
                         <div class="min-w-0 flex-1">
                             <p class="font-bold text-slate-950">{{ $item->product_name }}</p>
-                            <p class="text-xs text-slate-500">{{ $item->sku ?: 'No SKU' }} · {{ $item->fulfilment_source === 'supplier' ? 'Supplier' : 'EduKit stock' }}</p>
+                            <p class="text-xs text-slate-500">{{ $item->sku ?: 'No SKU' }} · {{ $item->fulfilment_source === 'supplier' ? 'Supplier' : 'AddSecurity Systems stock' }}</p>
                         </div>
                         <p class="text-sm font-bold text-slate-800">{{ (int) $item->quantity }} / {{ (int) ($item->ordered_quantity ?: $item->quantity) }} to deliver</p>
                         @if ((int) $item->unavailable_quantity > 0)
@@ -220,7 +220,7 @@
                         @csrf
                         @method('PATCH')
                         <div>
-                            <h3 class="font-extrabold text-orange-950">Record refund made outside EduKit</h3>
+                            <h3 class="font-extrabold text-orange-950">Record refund made outside AddSecurity Systems</h3>
                             <p class="mt-1 text-sm text-orange-900">
                                 @if ($invoice->payment_provider === 'demo')
                                     Dry-run refund record: <strong>UGX {{ number_format($invoice->manualRefundOutstanding()) }}</strong>. No money was collected or returned.
@@ -234,7 +234,7 @@
                             @error('manual_refund_reference') <p class="mt-1 text-xs font-bold text-red-700">{{ $message }}</p> @enderror
                             @error('refund') <p class="mt-1 text-xs font-bold text-red-700">{{ $message }}</p> @enderror
                         </div>
-                        <button class="rounded-md bg-[#07215f] px-5 py-3 text-sm font-extrabold text-white hover:bg-[#0b2b72]">{{ $invoice->payment_provider === 'demo' ? 'Record dry-run refund' : 'Confirm refund sent' }}</button>
+                        <button class="rounded-md bg-[#111111] px-5 py-3 text-sm font-extrabold text-white hover:bg-[#a30013]">{{ $invoice->payment_provider === 'demo' ? 'Record dry-run refund' : 'Confirm refund sent' }}</button>
                     </form>
                 @else
                     <p class="rounded-md border border-orange-200 bg-orange-50 p-3 text-sm text-orange-950">Once the packing quantities are saved, record the {{ $invoice->payment_provider === 'demo' ? 'dry-run refund' : 'manual refund' }} here. Current amount: <strong>UGX {{ number_format($invoice->manualRefundOutstanding()) }}</strong>.</p>

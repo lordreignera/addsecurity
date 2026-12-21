@@ -35,7 +35,7 @@
 
     <article class="rounded-md border border-slate-200 bg-white shadow-sm">
         <div class="border-b border-slate-100 px-5 py-4">
-            <h3 class="text-sm font-extrabold text-slate-950">Shopping List Workflow</h3>
+            <h3 class="text-sm font-extrabold text-slate-950">Customer Order Workflow</h3>
             <p class="mt-0.5 text-xs text-slate-500">Current requests grouped by fulfilment stage</p>
         </div>
         <div class="p-5">

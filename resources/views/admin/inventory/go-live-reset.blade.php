@@ -3,7 +3,7 @@
         <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
                 <p class="text-sm font-bold uppercase tracking-wide text-red-700">Inventory / Production setup</p>
-                <h1 class="mt-1 text-2xl font-extrabold text-[#071d4f]">Go-live reset</h1>
+                <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Go-live reset</h1>
                 <p class="mt-1 text-sm text-slate-600">One-time cleanup to prepare the existing product catalogue for verified production stock and prices.</p>
             </div>
             <a href="{{ route('admin.inventory.index') }}" class="inline-flex min-h-10 items-center justify-center rounded-md border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">Back to inventory</a>
@@ -34,20 +34,20 @@
             <section class="rounded-md border border-red-200 bg-white shadow-sm">
                 <div class="border-b border-red-100 bg-red-50 px-5 py-4">
                     <h2 class="font-extrabold text-red-950">What this action will do</h2>
-                    <p class="mt-1 text-sm leading-6 text-red-900">It deletes every order/list currently stored, its local payment attempts and order-linked notifications, all driver payout records, all inventory batches and movement history, and uploaded school-list documents. It does not contact a payment provider or reverse any external transaction.</p>
+                    <p class="mt-1 text-sm leading-6 text-red-900">It deletes every order currently stored, its local payment attempts and order-linked notifications, all driver payout records, and all inventory batches and movement history. It does not contact a payment provider or reverse any external transaction.</p>
                 </div>
                 <div class="grid gap-5 p-5 md:grid-cols-2">
                     <div>
                         <h3 class="text-sm font-bold text-slate-900">What stays</h3>
-                        <p class="mt-1 text-sm leading-6 text-slate-600">Product and category records, names, SKUs, descriptions, colors, brands, units, reorder levels, product images, featured flags, and supplier/user/school/driver accounts.</p>
+                        <p class="mt-1 text-sm leading-6 text-slate-600">Product and category records, names, SKUs, descriptions, colors, brands, units, reorder levels, product images, featured flags, and supplier/user/driver accounts.</p>
                     </div>
                     <div>
                         <h3 class="text-sm font-bold text-slate-900">Product safety after reset</h3>
-                        <p class="mt-1 text-sm leading-6 text-slate-600">EduKit product stock, cost, and selling price become zero. Products are deactivated until staff enter verified prices and opening stock, preventing zero-price checkout.</p>
+                        <p class="mt-1 text-sm leading-6 text-slate-600">AddSecurity Systems product stock, cost, and selling price become zero. Products are deactivated until staff enter verified prices and opening stock, preventing zero-price checkout.</p>
                     </div>
                     <div class="md:col-span-2">
                         <h3 class="text-sm font-bold text-slate-900">Important scope note</h3>
-                        <p class="mt-1 text-sm leading-6 text-slate-600">The current database does not tag every order and inventory movement as “test.” Therefore this action deletes <strong>all</strong> stored orders/lists, not only records whose payment provider is “demo.” Supplier-offer prices and stock are separate from EduKit warehouse/display inventory and are not changed by this tool.</p>
+                        <p class="mt-1 text-sm leading-6 text-slate-600">The current database does not tag every order and inventory movement as “test.” Therefore this action deletes <strong>all</strong> stored orders/lists, not only records whose payment provider is “demo.” Supplier-offer prices and stock are separate from AddSecurity Systems warehouse/display inventory and are not changed by this tool.</p>
                     </div>
                 </div>
             </section>

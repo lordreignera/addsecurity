@@ -124,7 +124,7 @@ class InventoryImportService
                 '',
                 'Exercise Books Dozen',
                 'Books',
-                'Ruled exercise books bought before EduKit launch.',
+                'Ruled exercise books bought before AddSecurity Systems launch.',
                 'Picfare',
                 'Blue',
                 'Dozen',

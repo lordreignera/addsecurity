@@ -70,7 +70,7 @@ class ProfitReportController extends Controller
                 'Revenue (UGX)',
                 'Cost (UGX)',
                 'Supplier payable (UGX)',
-                'EduKit gross profit (UGX)',
+                'AddSecurity Systems gross profit (UGX)',
                 'Settlement status',
             ]);
 
@@ -83,7 +83,7 @@ class ProfitReportController extends Controller
                         $this->safeCsvText($order?->payment_provider === 'demo' ? 'demo (test)' : $order?->payment_provider),
                         $this->safeCsvText($item->product_name),
                         $this->safeCsvText($item->sku),
-                        $item->fulfilment_source === 'supplier' ? 'Supplier direct' : 'EduKit warehouse',
+                        $item->fulfilment_source === 'supplier' ? 'Supplier direct' : 'AddSecurity Systems warehouse',
                         $this->safeCsvText($item->supplier?->business_name),
                         (int) $item->quantity,
                         $item->line_total,

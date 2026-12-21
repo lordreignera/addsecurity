@@ -1,7 +1,7 @@
 @props([
     'src' => null,
     'alt' => '',
-    'label' => 'EduKit Supply',
+    'label' => 'Product image',
     'imageClass' => 'h-full w-full object-contain p-3',
     'fallbackClass' => 'grid h-full w-full place-items-center px-3 text-center text-xs font-black uppercase tracking-wide text-slate-400',
 ])

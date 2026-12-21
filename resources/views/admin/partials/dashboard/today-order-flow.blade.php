@@ -52,7 +52,7 @@
     <section aria-labelledby="today-order-flow-title" class="space-y-3">
         <div class="flex flex-wrap items-end justify-between gap-2 px-1">
             <div>
-                <h2 id="today-order-flow-title" class="text-base font-extrabold text-[#071d4f]">Order flow today</h2>
+                <h2 id="today-order-flow-title" class="text-base font-extrabold text-[#111111]">Order flow today</h2>
                 <p class="mt-0.5 text-xs text-slate-500">Today's intake and completions, plus the current paid-order queues.</p>
             </div>
             <span class="text-xs font-semibold text-slate-500">{{ $todayFlow['date'] }}</span>
@@ -64,7 +64,7 @@
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <p class="text-xs font-bold uppercase tracking-wide text-slate-500">{{ $card['label'] }}</p>
-                            <p class="mt-2 text-2xl font-extrabold tabular-nums text-[#071d4f]">{{ number_format($card['value']) }}</p>
+                            <p class="mt-2 text-2xl font-extrabold tabular-nums text-[#111111]">{{ number_format($card['value']) }}</p>
                         </div>
                         <x-ui.icon name="chevron-right" size="size-4" class="mt-1 shrink-0 text-orange-700 transition group-hover:translate-x-0.5" />
                     </div>

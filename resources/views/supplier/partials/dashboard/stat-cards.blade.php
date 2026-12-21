@@ -6,7 +6,7 @@
         ['label' => 'Supplier earnings', 'value' => 'UGX '.number_format($stats['purchase_value']), 'icon' => 'invoice', 'style' => 'bg-orange-50 text-orange-700'],
     ] as $stat)
         <section class="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
-            <div class="flex items-start justify-between gap-3"><div><p class="text-xs font-bold text-slate-500">{{ $stat['label'] }}</p><p class="mt-2 text-xl font-extrabold text-[#071d4f]">{{ $stat['value'] }}</p></div><span class="grid size-10 place-items-center rounded-md {{ $stat['style'] }}"><x-ui.icon :name="$stat['icon']" size="size-5" /></span></div>
+            <div class="flex items-start justify-between gap-3"><div><p class="text-xs font-bold text-slate-500">{{ $stat['label'] }}</p><p class="mt-2 text-xl font-extrabold text-[#111111]">{{ $stat['value'] }}</p></div><span class="grid size-10 place-items-center rounded-md {{ $stat['style'] }}"><x-ui.icon :name="$stat['icon']" size="size-5" /></span></div>
         </section>
     @endforeach
 </div>

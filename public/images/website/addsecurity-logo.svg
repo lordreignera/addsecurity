@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="88" viewBox="0 0 450 88" role="img" aria-labelledby="title desc">
+  <title id="title">AddSecurity Systems</title>
+  <desc id="desc">AddSecurity Systems, protecting people, property and possibilities.</desc>
+  <path d="M44 5 78 18v22c0 21-14 34-34 44C24 74 10 61 10 40V18L44 5Z" fill="#0f766e"/>
+  <path d="M44 15 68 24v16c0 15-9 25-24 33C29 65 20 55 20 40V24l24-9Z" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
+  <path d="M29 42h30M44 27v30" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <text x="96" y="42" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="800" fill="#0f172a">ADDSECURITY</text>
+  <text x="98" y="67" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" letter-spacing="4" fill="#0f766e">SYSTEMS</text>
+</svg>

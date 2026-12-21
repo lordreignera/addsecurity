@@ -1,21 +1,21 @@
 {
-    "name": "EduKit Store",
-    "short_name": "EduKit",
+    "name": "AddSecurity Systems",
+    "short_name": "AddSecurity",
     "id": "/",
-    "description": "EduKit school supplies, delivery and partner workspace.",
+    "description": "Intelligent security and automation solutions from AddSecurity Systems.",
     "start_url": "/",
     "scope": "/",
     "display": "standalone",
-    "background_color": "#fff7ed",
-    "theme_color": "#f97316",
+    "background_color": "#ffffff",
+    "theme_color": "#c90018",
     "orientation": "portrait-primary",
-    "categories": ["shopping", "business", "education"],
+    "categories": ["business", "productivity"],
     "icons": [
         {
-            "src": "/images/website/EDUKIT_STORE_logo2.png",
-            "sizes": "192x192 512x512",
-            "type": "image/png",
-            "purpose": "any maskable"
+            "src": "/images/log.jpeg",
+            "sizes": "1280x400",
+            "type": "image/jpeg",
+            "purpose": "any"
         }
     ]
 }

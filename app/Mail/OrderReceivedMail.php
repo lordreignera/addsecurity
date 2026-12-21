@@ -16,7 +16,7 @@ class OrderReceivedMail extends Mailable
     public function envelope(): \Illuminate\Mail\Mailables\Envelope
     {
         return new \Illuminate\Mail\Mailables\Envelope(
-            subject: "EduKit received order {$this->order->reference}",
+            subject: "AddSecurity Systems received order {$this->order->reference}",
         );
     }
 

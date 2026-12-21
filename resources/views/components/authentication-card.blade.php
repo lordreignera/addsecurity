@@ -1,5 +1,5 @@
 @props([
-    'title' => 'Welcome to EduKit',
+    'title' => 'Welcome to AddSecurity Systems',
     'subtitle' => 'Use your account details to continue.',
 ])
 
@@ -10,8 +10,8 @@
         </div>
 
         <div class="text-center">
-            <p class="text-xs font-extrabold uppercase text-orange-700">EduKit account</p>
-            <h1 class="mt-2 text-3xl font-extrabold text-[#071d4f] sm:text-4xl">{{ $title }}</h1>
+            <p class="text-xs font-extrabold uppercase text-teal-700">AddSecurity Systems account</p>
+            <h1 class="mt-2 text-3xl font-extrabold text-[#111111] sm:text-4xl">{{ $title }}</h1>
             <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">{{ $subtitle }}</p>
         </div>
 
@@ -20,12 +20,12 @@
         </section>
 
         <div class="mt-6 flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:gap-5">
-            <a href="{{ route('website.home') }}" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#071d4f] hover:text-orange-700">
-                Back to shop
+            <a href="{{ route('website.home') }}" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#111111] hover:text-orange-700">
+                Back to AddSecurity Systems
                 <x-ui.icon name="arrow-right" size="size-4" />
             </a>
             <span class="hidden h-4 w-px bg-slate-300 sm:block"></span>
-            <p class="text-xs text-slate-500">Secure access to the EduKit platform</p>
+            <p class="text-xs text-slate-500">Secure staff access</p>
         </div>
     </div>
 </main>

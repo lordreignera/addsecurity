@@ -181,7 +181,7 @@ class PartnerPerformanceReportController extends Controller
         return response()->streamDownload(function () use ($rows): void {
             $output = fopen('php://output', 'wb');
             fwrite($output, "\xEF\xBB\xBF");
-            fputcsv($output, ['Supplier', 'Paid orders', 'Units sold', 'Sales (UGX)', 'Supplier payable (UGX)', 'Earned after delivery (UGX)', 'Reserved pending delivery (UGX)', 'EduKit margin (UGX)']);
+            fputcsv($output, ['Supplier', 'Paid orders', 'Units sold', 'Sales (UGX)', 'Supplier payable (UGX)', 'Earned after delivery (UGX)', 'Reserved pending delivery (UGX)', 'AddSecurity Systems margin (UGX)']);
 
             foreach ($rows as $row) {
                 fputcsv($output, [

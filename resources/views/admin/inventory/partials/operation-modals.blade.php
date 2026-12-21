@@ -91,7 +91,7 @@
                 <textarea id="transfer-notes-{{ $product->id }}" name="notes" rows="3" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">{{ old('_modal') === 'transfer-product-'.$product->id ? old('notes') : '' }}</textarea>
             </div>
             <div class="flex flex-wrap gap-3 sm:col-span-2">
-                <button class="rounded bg-[#07215f] px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-700">Move stock</button>
+                <button class="rounded bg-[#111111] px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-700">Move stock</button>
                 <button type="button" class="rounded border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50" @click="$dispatch('close-admin-modal')">Cancel</button>
             </div>
         </form>

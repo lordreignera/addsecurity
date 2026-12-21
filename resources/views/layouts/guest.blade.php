@@ -6,8 +6,8 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="session-heartbeat-url" content="{{ route('session.heartbeat', absolute: false) }}">
 
-        <title>{{ config('app.name', 'EduKit') }}</title>
-        <link rel="icon" type="image/png" href="{{ asset('images/website/EDUKIT_STORE_logo2.png') }}">
+        <title>{{ config('app.name', 'AddSecurity Systems') }}</title>
+        <link rel="icon" type="image/jpeg" href="{{ asset('images/log.jpeg') }}">
         <x-pwa-meta />
 
         <!-- Fonts -->

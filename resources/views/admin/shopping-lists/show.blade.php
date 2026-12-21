@@ -21,7 +21,7 @@
                 @if ($shoppingList->file_path)
                     <div class="mt-6 border-t border-gray-100 pt-5">
                         <p class="text-sm font-semibold text-gray-500">Uploaded file</p>
-                        <a href="{{ route('admin.shopping-lists.download', $shoppingList) }}" class="mt-2 inline-flex rounded bg-[#07215f] px-4 py-2 text-sm font-bold text-white hover:bg-orange-700">
+                        <a href="{{ route('admin.shopping-lists.download', $shoppingList) }}" class="mt-2 inline-flex rounded bg-[#111111] px-4 py-2 text-sm font-bold text-white hover:bg-orange-700">
                             Download {{ $shoppingList->original_filename }}
                         </a>
                     </div>
@@ -30,7 +30,7 @@
 
             <aside class="h-fit rounded border border-orange-100 bg-orange-50 p-5 shadow-sm">
                 <p class="text-xs font-bold uppercase text-orange-700">Next step</p>
-                <h3 class="mt-2 text-xl font-black text-[#071d4f]">Continue order fulfilment</h3>
+                <h3 class="mt-2 text-xl font-black text-[#111111]">Continue order fulfilment</h3>
                 <p class="mt-2 text-sm leading-6 text-orange-900">Use Orders &amp; Fulfilment to price the request, release its quote, monitor payment, assign an approved driver, then follow delivery to customer confirmation.</p>
                 <a href="{{ route('admin.invoices.show', $shoppingList) }}" class="mt-5 inline-flex rounded bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800">Continue to order</a>
             </aside>

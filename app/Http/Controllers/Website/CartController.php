@@ -11,7 +11,7 @@ use App\Services\DemoPaymentService;
 use App\Services\OrderNotificationService;
 use App\Services\InventoryService;
 use App\Services\MarketplaceSourceService;
-use App\Services\SchoolDeliveryService;
+use App\Services\HomeDeliveryService;
 use App\Services\SupplierSaleService;
 use App\Support\InvoiceAccess;
 use App\Support\PaymentMode;
@@ -26,7 +26,7 @@ use Illuminate\Validation\ValidationException;
 
 class CartController extends Controller
 {
-    public function index(SchoolDeliveryService $delivery, MarketplaceSourceService $sources): View
+    public function index(HomeDeliveryService $delivery, MarketplaceSourceService $sources): View
     {
         $cart = session('cart', []);
         $productIds = array_keys($cart);
@@ -62,7 +62,7 @@ class CartController extends Controller
         }
 
         $subtotal = $products->sum('cart_line_total');
-        $schools = $delivery->activeSchools();
+        $districts = $delivery->activeDistricts();
         $supplierFeeProfiles = $products->filter(fn ($product) => $product->cart_source['type'] === 'supplier')
             ->map(fn ($product) => $product->cart_source['offer']->supplier)
             ->unique('id')->values()->map(fn ($supplier) => [
@@ -70,10 +70,9 @@ class CartController extends Controller
                 'local_fee' => $supplier->local_delivery_fee,
                 'other_fee' => $supplier->other_district_delivery_fee,
             ]);
-        $hasEdukitItems = $products->contains(fn ($product) => $product->cart_source['type'] === 'edukit');
         $checkoutNow = (bool) session('checkout_now', false);
 
-        return view('website.cart.index', compact('products', 'subtotal', 'schools', 'supplierFeeProfiles', 'hasEdukitItems', 'cartNotice', 'checkoutNow'));
+        return view('website.cart.index', compact('products', 'subtotal', 'districts', 'supplierFeeProfiles', 'cartNotice', 'checkoutNow'));
     }
 
     public function store(Request $request, Product $product, MarketplaceSourceService $sources): RedirectResponse
@@ -122,10 +121,9 @@ class CartController extends Controller
         return back()->with('status', "{$product->name} quantity updated.");
     }
 
-    public function submit(Request $request, SchoolDeliveryService $delivery, DemoPaymentService $demoPayments, OrderNotificationService $notifications): RedirectResponse
+    public function submit(Request $request, HomeDeliveryService $delivery, OrderNotificationService $notifications): RedirectResponse
     {
         $cart = session('cart', []);
-        $checkoutNow = (bool) session('checkout_now', false);
 
         if (empty($cart)) {
             return back()->withErrors(['cart' => 'Add at least one product before submitting your cart.']);
@@ -189,11 +187,6 @@ class CartController extends Controller
             }
         }
 
-        if ($items->contains(fn ($item) => $item['fulfilment_source'] === 'supplier') && $data['delivery_preference'] !== 'school') {
-            return back()->withErrors(['delivery_preference' => 'Supplier-direct products must be delivered to a selected school.']);
-        }
-
-        $hasEdukitItems = $items->contains(fn ($item) => $item['fulfilment_source'] === 'edukit');
         $supplierIds = $items->where('fulfilment_source', 'supplier')->pluck('supplier_id')->unique();
         $destinationDistrict = \App\Models\District::find($data['district_id']);
         $supplierDeliveryFee = \App\Models\Supplier::whereIn('id', $supplierIds)->get()->sum(
@@ -201,7 +194,7 @@ class CartController extends Controller
                 ? $supplier->local_delivery_fee
                 : $supplier->other_district_delivery_fee
         );
-        $data['delivery_fee'] = ($hasEdukitItems ? (int) $data['delivery_fee'] : 0) + $supplierDeliveryFee;
+        $data['delivery_fee'] = (int) $data['delivery_fee'] + $supplierDeliveryFee;
 
         $itemsSubtotal = $items->sum('line_total');
 
@@ -214,7 +207,7 @@ class CartController extends Controller
                 'cart_items' => $items->all(),
                 'items_subtotal' => $itemsSubtotal,
                 'estimated_total' => $itemsSubtotal + $data['delivery_fee'],
-                'status' => ShoppingList::STATUS_QUOTED,
+                'status' => ShoppingList::STATUS_REVIEWING,
                 'payment_status' => ShoppingList::PAYMENT_UNPAID,
             ]);
 
@@ -242,17 +235,9 @@ class CartController extends Controller
         InvoiceAccess::grant($shoppingList);
         $notifications->orderReceived($shoppingList);
 
-        if ($checkoutNow && PaymentMode::demoEnabled()) {
-            $demoPayments->pay($shoppingList);
-
-            return redirect()
-                ->route('website.quote.show', $shoppingList->reference)
-                ->with('status', 'Demo payment completed automatically. No money was collected; stock and profit records were updated.');
-        }
-
         return redirect()
             ->route('website.quote.show', $shoppingList->reference)
-            ->with('status', 'Your invoice is ready. Review the items, convenience fee and total before paying.');
+            ->with('status', 'Your order was received. Our team will confirm the home delivery fee and prepare your invoice before payment.');
     }
 
     public function quote(string $reference): View
@@ -283,7 +268,7 @@ class CartController extends Controller
         }
 
         if (config('services.online_payment_provider', 'pesapal') !== 'flutterwave') {
-            return back()->withErrors(['payment' => 'Pesapal is EduKit’s planned payment provider, but online checkout is not available yet because merchant setup is still pending. Your order is saved and no payment was taken.']);
+            return back()->withErrors(['payment' => 'Online checkout is not available yet because merchant setup is still pending. Your order is saved and no payment was taken.']);
         }
 
         $inventory->ensureInvoiceHasDisplayStock($shoppingList);
@@ -316,8 +301,8 @@ class CartController extends Controller
                     'phonenumber' => $shoppingList->phone,
                 ],
                 'customizations' => [
-                    'title' => 'EduKit Invoice '.$shoppingList->reference,
-                    'description' => 'School supplies invoice including convenience fee.',
+                    'title' => 'AddSecurity Systems order '.$shoppingList->reference,
+                    'description' => 'Security products and home delivery.',
                 ],
                 'meta' => [
                     'shopping_list_id' => $shoppingList->id,
@@ -334,7 +319,7 @@ class CartController extends Controller
 
         if (! $response->successful() || ! $checkoutUrl) {
             $attempt->update(['status' => 'failed']);
-            return back()->withErrors(['payment' => 'Flutterwave could not start checkout. Please try again or contact EduKit support.']);
+            return back()->withErrors(['payment' => 'Flutterwave could not start checkout. Please try again or contact AddSecurity Systems.']);
         }
 
         $attempt->update(['checkout_url' => $checkoutUrl]);
@@ -368,14 +353,14 @@ class CartController extends Controller
         if (! $payments->verifyAndRecord($attempt, $transactionId)) {
             return redirect()
                 ->route('website.quote.show', $shoppingList->reference)
-                ->withErrors(['payment' => 'Flutterwave payment verification failed. Please contact EduKit support if money was deducted.']);
+                ->withErrors(['payment' => 'Flutterwave payment verification failed. Please contact AddSecurity Systems if money was deducted.']);
         }
 
         return redirect()
             ->route('website.quote.show', $shoppingList->reference)
             ->with('status', $shoppingList->fresh()->payment_exception
-                ? 'Your payment update needs review. Please check the invoice status or contact EduKit support.'
-                : 'Payment received. EduKit can now begin fulfilment.');
+                ? 'Your payment update needs review. Please check the order status or contact AddSecurity Systems.'
+                : 'Payment received. AddSecurity Systems can now begin fulfilment.');
     }
 
     public function destroy(Product $product): RedirectResponse
@@ -395,6 +380,6 @@ class CartController extends Controller
             return $shoppingList->email;
         }
 
-        return 'invoice-'.$shoppingList->id.'@edukit.local';
+        return 'order-'.$shoppingList->id.'@addsecurity.local';
     }
 }

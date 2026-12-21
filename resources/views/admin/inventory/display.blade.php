@@ -2,9 +2,9 @@
     <x-slot name="header">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-                <p class="text-sm font-bold uppercase tracking-wide text-orange-700">Inventory / EduKit display</p>
-                <h1 class="mt-1 text-2xl font-extrabold text-[#071d4f]">Display Stock</h1>
-                <p class="mt-1 text-sm text-slate-500">EduKit-owned units on display. Active catalogue products may also have separate supplier stock online.</p>
+                <p class="text-sm font-bold uppercase tracking-wide text-orange-700">Inventory / AddSecurity Systems display</p>
+                <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Display Stock</h1>
+                <p class="mt-1 text-sm text-slate-500">AddSecurity Systems-owned units on display. Active catalogue products may also have separate supplier stock online.</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <a href="{{ route('admin.inventory.warehouse') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">Open warehouse stock</a>
@@ -23,20 +23,20 @@
             @endif
 
             <section class="grid gap-4 sm:grid-cols-3" aria-label="Display stock summary">
-                <article class="rounded-md border border-emerald-200 bg-white p-4"><p class="text-xs font-bold uppercase text-emerald-800">EduKit display units</p><p class="mt-2 text-3xl font-extrabold text-slate-950">{{ number_format($stats['units']) }}</p><p class="mt-1 text-xs text-slate-500">All products; table filters do not change this total</p></article>
+                <article class="rounded-md border border-emerald-200 bg-white p-4"><p class="text-xs font-bold uppercase text-emerald-800">AddSecurity Systems display units</p><p class="mt-2 text-3xl font-extrabold text-slate-950">{{ number_format($stats['units']) }}</p><p class="mt-1 text-xs text-slate-500">All products; table filters do not change this total</p></article>
                 <article class="rounded-md border border-amber-200 bg-amber-50 p-4"><p class="text-xs font-bold uppercase text-amber-800">Product lines at/below reorder</p><p class="mt-2 text-3xl font-extrabold text-amber-950">{{ number_format($stats['low_products']) }}</p><p class="mt-1 text-xs text-amber-800">Current counts for the full catalogue</p></article>
-                <article class="rounded-md border border-red-200 bg-red-50 p-4"><p class="text-xs font-bold uppercase text-red-800">Zero display units</p><p class="mt-2 text-3xl font-extrabold text-red-950">{{ number_format($stats['empty_products']) }}</p><p class="mt-1 text-xs text-red-800">Product lines with zero EduKit display count</p></article>
+                <article class="rounded-md border border-red-200 bg-red-50 p-4"><p class="text-xs font-bold uppercase text-red-800">Zero display units</p><p class="mt-2 text-3xl font-extrabold text-red-950">{{ number_format($stats['empty_products']) }}</p><p class="mt-1 text-xs text-red-800">Product lines with zero AddSecurity Systems display count</p></article>
             </section>
 
             <form method="GET" action="{{ route('admin.inventory.display') }}" class="filter-bar">
                 <input name="q" value="{{ $search }}" maxlength="100" aria-label="Search display stock products" placeholder="Search product, SKU or brand" class="h-10 min-w-0 rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
                 <select name="category" class="h-10 min-w-0 rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600"><option value="">All categories</option>@foreach ($categories as $category)<option value="{{ $category->id }}" @selected($categoryId === (string) $category->id)>{{ $category->name }}</option>@endforeach</select>
-                <button class="h-10 rounded bg-[#07215f] px-5 text-sm font-bold text-white hover:bg-orange-700">Filter</button>
+                <button class="h-10 rounded bg-[#111111] px-5 text-sm font-bold text-white hover:bg-orange-700">Filter</button>
                 <a href="{{ route('admin.inventory.display') }}" class="grid h-10 place-items-center rounded border border-slate-300 px-4 text-sm font-bold text-slate-600 hover:bg-slate-50">Clear</a>
             </form>
 
             <section class="overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm">
-                <div class="border-b border-slate-100 px-5 py-4"><h2 class="text-sm font-extrabold text-slate-950">EduKit display stock by product</h2><p class="mt-1 text-xs text-slate-500">This is EduKit's stock ledger, not total marketplace availability. Hidden products are not listed in the catalogue.</p></div>
+                <div class="border-b border-slate-100 px-5 py-4"><h2 class="text-sm font-extrabold text-slate-950">AddSecurity Systems display stock by product</h2><p class="mt-1 text-xs text-slate-500">This is AddSecurity Systems's stock ledger, not total marketplace availability. Hidden products are not listed in the catalogue.</p></div>
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-sm">
                         <thead class="bg-slate-50 text-left text-[11px] font-bold uppercase text-slate-500"><tr><th class="px-5 py-3">Product</th><th class="px-5 py-3">Display stock</th><th class="px-5 py-3">Reorder level</th><th class="px-5 py-3">Warehouse</th><th class="px-5 py-3">Customer price</th><th class="px-5 py-3">Catalogue status</th><th class="px-5 py-3">Actions</th></tr></thead>

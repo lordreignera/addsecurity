@@ -8,7 +8,7 @@
         <span class="font-black text-slate-950">{{ $invoice->delivery_fee === null ? 'Pending' : 'UGX '.number_format($invoice->delivery_fee) }}</span>
     </div>
     <div class="mt-2 flex justify-between border-t border-slate-200 pt-2">
-        <span class="font-black text-[#07215f]">Invoice total</span>
-        <span class="font-black text-[#07215f]">{{ $invoice->estimated_total ? 'UGX '.number_format($invoice->estimated_total) : 'Pending' }}</span>
+        <span class="font-black text-[#111111]">Invoice total</span>
+        <span class="font-black text-[#111111]">{{ $invoice->estimated_total ? 'UGX '.number_format($invoice->estimated_total) : 'Pending' }}</span>
     </div>
 </div>

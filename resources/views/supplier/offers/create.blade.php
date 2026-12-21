@@ -1,15 +1,15 @@
 @php($navigation = config('portals.supplier_navigation'))
 <x-portal-layout title="Submit Product" portal-name="Supplier Portal" :navigation="$navigation">
-    <x-slot name="header"><div><h1 class="text-2xl font-extrabold text-[#071d4f]">Submit product and stock</h1><p class="mt-1 text-sm text-slate-500">Choose an EduKit product or propose a genuinely new item for review.</p></div></x-slot>
+    <x-slot name="header"><div><h1 class="text-2xl font-extrabold text-[#111111]">Submit product and stock</h1><p class="mt-1 text-sm text-slate-500">Choose an AddSecurity Systems product or propose a genuinely new item for review.</p></div></x-slot>
     <div class="px-4 py-6 sm:px-6 lg:px-8">
         <form method="POST" action="{{ route('supplier.offers.store') }}" enctype="multipart/form-data" class="mx-auto max-w-4xl rounded-md border border-slate-200 bg-white p-5 shadow-sm sm:p-7" data-product-offer-form>
             @csrf
             @if($errors->any())<div class="mb-5 rounded-md border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-700">{{ $errors->first() }}</div>@endif
 
             <fieldset>
-                <legend class="text-sm font-extrabold text-[#071d4f]">Product identity</legend>
+                <legend class="text-sm font-extrabold text-[#111111]">Product identity</legend>
                 <div class="mt-3 grid gap-3 sm:grid-cols-2">
-                    <label class="flex cursor-pointer gap-3 rounded-md border border-slate-200 p-4"><input type="radio" name="product_mode" value="existing" class="mt-1 text-orange-700" @checked(old('product_mode', 'existing') === 'existing')><span><strong class="block text-sm">Use master product</strong><span class="text-xs text-slate-500">Use EduKit's approved name, category and image.</span></span></label>
+                    <label class="flex cursor-pointer gap-3 rounded-md border border-slate-200 p-4"><input type="radio" name="product_mode" value="existing" class="mt-1 text-orange-700" @checked(old('product_mode', 'existing') === 'existing')><span><strong class="block text-sm">Use master product</strong><span class="text-xs text-slate-500">Use AddSecurity Systems's approved name, category and image.</span></span></label>
                     <label class="flex cursor-pointer gap-3 rounded-md border border-slate-200 p-4"><input type="radio" name="product_mode" value="new" class="mt-1 text-orange-700" @checked(old('product_mode') === 'new')><span><strong class="block text-sm">Propose new product</strong><span class="text-xs text-slate-500">For a genuinely different bag, shoe, brand or item.</span></span></label>
                 </div>
             </fieldset>

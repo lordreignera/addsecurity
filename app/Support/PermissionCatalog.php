@@ -7,7 +7,7 @@ use Illuminate\Support\Str;
 class PermissionCatalog
 {
     /**
-     * The permissions exposed by the EduKit workspaces.
+     * The permissions exposed by the AddSecurity Systems workspaces.
      *
      * The catalog gives administrators a stable list to assign to roles while
      * still allowing custom permissions to be added from the permissions screen.
@@ -58,11 +58,7 @@ class PermissionCatalog
                 'reports.driver-payouts.view' => 'View driver payout records and outstanding deliveries',
                 'reports.driver-payouts.record' => 'Record external driver payments',
             ],
-            'Schools and Operations' => [
-                'schools.view' => 'View schools',
-                'schools.create' => 'Create schools',
-                'schools.update' => 'Update schools and delivery fees',
-                'schools.delete' => 'Delete schools',
+            'Order Operations' => [
                 'shopping-lists.view' => 'View shopping lists',
                 'shopping-lists.review' => 'Review shopping lists',
                 'shopping-lists.download' => 'Download shopping list files',
@@ -96,7 +92,6 @@ class PermissionCatalog
                 'driver.dashboard.view' => 'Open the driver workspace',
                 'driver.deliveries.view' => 'View assigned deliveries',
                 'driver.deliveries.update' => 'Update delivery progress',
-                'school.dashboard.view' => 'Open the school workspace',
             ],
         ];
     }
@@ -162,8 +157,6 @@ class PermissionCatalog
                 'driver.deliveries.view',
                 'driver.deliveries.update',
             ],
-            'school-admin' => ['school.dashboard.view'],
-            'school-receiver' => ['school.dashboard.view'],
             'customer' => [],
         ];
     }

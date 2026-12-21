@@ -1,15 +1,15 @@
 <section class="grid gap-4 lg:grid-cols-3">
     <article class="overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm">
-        <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4"><h3 class="text-sm font-extrabold text-slate-950">Recent Shopping Lists</h3><a href="{{ route('admin.shopping-lists.index') }}" class="text-xs font-bold text-orange-700 hover:text-orange-800">Review</a></div>
+        <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4"><h3 class="text-sm font-extrabold text-slate-950">Recent Customer Orders</h3><a href="{{ route('admin.invoices.index') }}" class="text-xs font-bold text-orange-700 hover:text-orange-800">Review</a></div>
         <div class="divide-y divide-slate-100">
             @forelse ($latestShoppingLists->take(4) as $shoppingList)
-                <a href="{{ route('admin.shopping-lists.show', $shoppingList) }}" class="flex items-center gap-3 px-5 py-3.5 hover:bg-slate-50">
+                <a href="{{ route('admin.invoices.show', $shoppingList) }}" class="flex items-center gap-3 px-5 py-3.5 hover:bg-slate-50">
                     <span class="grid size-9 shrink-0 place-items-center rounded-full bg-orange-50 text-orange-700"><x-ui.icon name="list" size="size-4" /></span>
-                    <span class="min-w-0 flex-1"><span class="block truncate text-sm font-bold text-slate-900">{{ $shoppingList->parent_name }}</span><span class="block truncate text-xs text-slate-500">{{ $shoppingList->school_name ?? 'School pending' }}</span></span>
+                    <span class="min-w-0 flex-1"><span class="block truncate text-sm font-bold text-slate-900">{{ $shoppingList->parent_name }}</span><span class="block truncate text-xs text-slate-500">{{ $shoppingList->district?->name ?? $shoppingList->phone }}</span></span>
                     <span class="text-[11px] font-bold {{ $shoppingList->status === 'pending' ? 'text-amber-700' : 'text-orange-700' }}">{{ ucfirst($shoppingList->status) }}</span>
                 </a>
             @empty
-                <p class="px-5 py-8 text-sm text-slate-500">No shopping lists yet.</p>
+                <p class="px-5 py-8 text-sm text-slate-500">No customer orders yet.</p>
             @endforelse
         </div>
     </article>

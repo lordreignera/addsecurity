@@ -65,7 +65,7 @@ class DriverOnboardingController extends Controller
 
         return redirect()->route('website.drivers')->with(
             'status',
-            'Your application has been received. We sent a confirmation email, and we will email you again when EduKit approves your delivery account.'
+            'Your application has been received. We sent a confirmation email, and we will email you again when AddSecurity Systems approves your delivery account.'
         );
     }
 
