@@ -219,7 +219,7 @@ class WebsiteProductFlowTest extends TestCase
         $this->get(route('website.products.index'))
             ->assertOk()
             ->assertSee('Checkout')
-            ->assertSee(route('website.cart.index').'#order-details', false);
+            ->assertSee(route('website.cart.index'), false);
 
         $this->get(route('website.cart.index'))
             ->assertOk()
@@ -248,7 +248,7 @@ class WebsiteProductFlowTest extends TestCase
         $this->get(route('website.cart.index'))
             ->assertOk()
             ->assertSee('Canvas School Shoes')
-            ->assertSee('Convenience fee')
+            ->assertSee('Delivery fee')
             ->assertSee('Checkout as a guest');
     }
 

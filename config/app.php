@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'AddSecurity Systems'),
+    'name' => env('APP_NAME', 'AddTech'),
 
     /*
     |--------------------------------------------------------------------------
