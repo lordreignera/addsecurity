@@ -50,7 +50,7 @@
             @if ($product->description)
                 <p class="mt-6 leading-7 text-slate-700">{{ $product->description }}</p>
             @endif
-            @if ($product->marketplace_stock_quantity > 0)
+            @if ($product->marketplace_stock_quantity > 0 && $product->marketplace_price > 0)
                 <div class="mt-8 space-y-3"><h2 class="text-sm font-extrabold text-[#111111]">Choose fulfilment source</h2>
                     @if ($product->stock_quantity > 0)
                         <form method="POST" action="{{ route('website.cart.store', $product) }}" class="grid gap-3 rounded-md border border-slate-200 bg-white p-4 sm:grid-cols-[1fr_100px_auto] sm:items-center">

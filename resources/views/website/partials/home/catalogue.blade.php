@@ -6,10 +6,13 @@
                 <h2 class="mt-2 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Security products for your home or site.</h2>
                 <p class="mt-3 leading-7 text-slate-600">Browse our current range of surveillance, access control, perimeter security and smart building products. Ask us for pricing or availability where a product is not ready for online checkout.</p>
             </div>
-            <label class="block w-full md:max-w-sm">
-                <span class="sr-only">Search security products</span>
-                <input type="search" data-catalog-search placeholder="Search products and categories…" class="min-h-12 w-full rounded-lg border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
-            </label>
+            <form method="GET" action="{{ route('website.products.index') }}" class="flex w-full flex-col gap-2 sm:flex-row md:max-w-xl md:flex-col xl:flex-row">
+                <label class="block min-w-0 flex-1">
+                    <span class="sr-only">Search security products</span>
+                    <input type="search" name="search" data-catalog-search placeholder="Search products, brands, SKUs…" class="min-h-12 w-full rounded-lg border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                </label>
+                <button type="button" data-catalog-clear class="min-h-12 shrink-0 rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-700 hover:border-red-500 hover:text-red-700">Clear filters</button>
+            </form>
         </div>
 
         <div class="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-2" aria-label="Filter products by category">
@@ -19,17 +22,33 @@
             @endforeach
         </div>
 
+        <div class="mt-2 flex flex-col gap-2 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+            <label class="inline-flex min-h-9 items-center gap-2 font-semibold">
+                <input type="checkbox" data-catalog-available class="rounded border-slate-300 text-red-700 focus:ring-red-600">
+                Show products ready to order
+            </label>
+            <p data-catalog-count aria-live="polite">Showing {{ $products->count() }} products</p>
+        </div>
+
         <div class="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" data-catalog-grid>
             @forelse ($products as $product)
                 @php
                     $categorySlug = $product->category?->slug ?? 'other';
-                    $searchText = strtolower($product->name.' '.$product->description.' '.$product->category?->name);
+                    $searchText = mb_strtolower(implode(' ', array_filter([
+                        $product->name,
+                        $product->sku,
+                        $product->brand,
+                        $product->color,
+                        $product->description,
+                        $product->category?->name,
+                    ])));
                     $hasPrice = $product->marketplace_price > 0;
                     $canOrder = $product->marketplace_stock_quantity > 0 && $hasPrice;
                 @endphp
-                <article data-product-card data-category="{{ $categorySlug }}" data-search="{{ $searchText }}" class="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-red-200 hover:shadow-md">
+                <article data-product-card data-category="{{ $categorySlug }}" data-search="{{ $searchText }}" data-orderable="{{ $canOrder ? '1' : '0' }}" class="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-red-200 hover:shadow-md">
                     <a href="{{ route('website.products.show', $product) }}" class="relative block aspect-square overflow-hidden bg-slate-50" aria-label="View {{ $product->name }}">
-                        <span class="absolute left-2 top-2 z-10 rounded-md bg-white/95 px-2 py-1 text-[10px] font-extrabold uppercase text-red-700 shadow-sm">{{ $product->category?->name ?? 'Security product' }}</span>
+                        <span class="absolute left-2 top-2 z-10 max-w-[54%] truncate rounded-md bg-white/95 px-1.5 py-1 text-[9px] font-extrabold uppercase text-red-700 shadow-sm sm:px-2 sm:text-[10px]">{{ $product->category?->name ?? 'Security product' }}</span>
+                        <span class="absolute right-2 top-2 z-10 max-w-[38%] truncate whitespace-nowrap rounded-md {{ $canOrder ? 'bg-red-700 text-white' : 'bg-slate-900/90 text-white' }} px-1.5 py-1 text-[9px] font-extrabold sm:px-2 sm:text-[10px]">{{ $canOrder ? 'In stock' : 'Ask us' }}</span>
                         <x-ui.responsive-image :src="$product->image_url" :alt="$product->name" :label="$product->category?->name ?? 'AddSecurity Systems'" fallback-class="grid h-full w-full place-items-center px-4 text-center text-xs font-black uppercase tracking-wide text-slate-500" />
                     </a>
                     <div class="flex flex-1 flex-col p-3 sm:p-4">
@@ -69,6 +88,9 @@
             const cards = [...grid.querySelectorAll('[data-product-card]')];
             const filters = [...document.querySelectorAll('[data-catalog-filter]')];
             const search = document.querySelector('[data-catalog-search]');
+            const availableOnly = document.querySelector('[data-catalog-available]');
+            const clear = document.querySelector('[data-catalog-clear]');
+            const count = document.querySelector('[data-catalog-count]');
             const empty = document.querySelector('[data-catalog-empty]');
             let selectedCategory = 'all';
 
@@ -77,11 +99,13 @@
                 let visible = 0;
                 cards.forEach((card) => {
                     const matches = (selectedCategory === 'all' || card.dataset.category === selectedCategory)
-                        && (!term || card.dataset.search.includes(term));
+                        && (!term || card.dataset.search.includes(term))
+                        && (!availableOnly?.checked || card.dataset.orderable === '1');
                     card.hidden = !matches;
                     visible += matches ? 1 : 0;
                 });
                 if (empty) empty.hidden = visible > 0;
+                if (count) count.textContent = `Showing ${visible} of ${cards.length} products`;
             };
 
             filters.forEach((button) => button.addEventListener('click', () => {
@@ -100,6 +124,23 @@
             }));
 
             search?.addEventListener('input', update);
+            availableOnly?.addEventListener('change', update);
+            clear?.addEventListener('click', () => {
+                selectedCategory = 'all';
+                if (search) search.value = '';
+                if (availableOnly) availableOnly.checked = false;
+                filters.forEach((item, index) => {
+                    const selected = index === 0;
+                    item.setAttribute('aria-pressed', selected ? 'true' : 'false');
+                    item.classList.toggle('border-red-700', selected);
+                    item.classList.toggle('bg-red-700', selected);
+                    item.classList.toggle('text-white', selected);
+                    item.classList.toggle('border-slate-300', !selected);
+                    item.classList.toggle('bg-white', !selected);
+                    item.classList.toggle('text-slate-700', !selected);
+                });
+                update();
+            });
         })();
     </script>
 @endpush

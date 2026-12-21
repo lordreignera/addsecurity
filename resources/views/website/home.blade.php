@@ -3,6 +3,8 @@
 @section('title', 'AddSecurity Systems | Protecting People, Property and Possibilities')
 
 @section('content')
+    @include('website.partials.home.catalogue')
+
     <section id="home" class="relative isolate scroll-mt-24 overflow-hidden bg-slate-950 text-white">
         <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_20%,rgba(201,0,24,.24),transparent_45%),linear-gradient(120deg,#111111,#111111_58%,#111111)]"></div>
         <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
@@ -25,8 +27,6 @@
             </div>
         </div>
     </section>
-
-    @include('website.partials.home.catalogue')
 
     <section id="cart" class="scroll-mt-24 border-y border-slate-200 bg-slate-100 py-12 sm:py-16">
         <div class="mx-auto flex max-w-7xl flex-col gap-5 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">

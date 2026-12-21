@@ -9,7 +9,7 @@
             <h1 class="mt-2 text-[28px] font-extrabold leading-tight text-[#111111] sm:text-[34px]">Security products and systems</h1>
 
             <form id="product-filter-form" method="GET" action="{{ route('website.products.index') }}" class="filter-bar mt-5">
-                <input name="search" value="{{ $search }}" maxlength="100" autocomplete="off" placeholder="Search products, brand or colour" class="col-span-2 min-h-11 min-w-0 rounded-md border-[#e5e5e5] text-sm font-medium focus:border-orange-600 focus:ring-orange-600 md:col-span-1">
+                <input name="search" value="{{ $search }}" maxlength="100" autocomplete="off" placeholder="Search products, brand, SKU or description" class="col-span-2 min-h-11 min-w-0 rounded-md border-[#e5e5e5] text-sm font-medium focus:border-orange-600 focus:ring-orange-600 md:col-span-1">
                 <select name="category" class="min-h-11 min-w-0 rounded-md border-[#e5e5e5] text-sm font-medium focus:border-orange-600 focus:ring-orange-600">
                     <option value="">All categories</option>
                     @foreach ($categories as $category)
@@ -79,7 +79,7 @@
                             @endif
                             <p class="mt-2 text-[14px] font-black text-slate-950 sm:mt-3 sm:text-[16px]">{{ $product->marketplace_price > 0 ? 'UGX '.number_format($product->marketplace_price) : 'Price on request' }}</p>
                             <div class="mt-4">
-                                @if ($product->marketplace_stock_quantity > 0)
+                                @if ($product->marketplace_stock_quantity > 0 && $product->marketplace_price > 0)
                                     <form method="POST" action="{{ route('website.cart.store', $product) }}" class="grid grid-cols-2 gap-2">
                                         @csrf
                                         <label class="sr-only" for="product-quantity-{{ $product->id }}">Quantity</label>

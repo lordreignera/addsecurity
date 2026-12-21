@@ -81,6 +81,7 @@ class ProductController extends Controller
                 ->orWhere('sku', 'like', "%{$search}%")
                 ->orWhere('brand', 'like', "%{$search}%")
                 ->orWhere('color', 'like', "%{$search}%")
+                ->orWhere('description', 'like', "%{$search}%")
                 ->orWhereHas('category', fn (Builder $category) => $category->where('name', 'like', "%{$search}%"));
         });
     }
