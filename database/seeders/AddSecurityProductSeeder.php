@@ -27,12 +27,12 @@ class AddSecurityProductSeeder extends Seeder
         $image = 'images/website/addsecurity-products.png';
 
         foreach ($items as [$categoryName, $name, $description]) {
-            $category = ProductCategory::updateOrCreate(
+            $category = ProductCategory::firstOrCreate(
                 ['slug' => Str::slug($categoryName)],
                 ['name' => $categoryName, 'is_active' => true],
             );
 
-            Product::updateOrCreate(
+            Product::firstOrCreate(
                 ['slug' => Str::slug($name)],
                 [
                     'product_category_id' => $category->id,

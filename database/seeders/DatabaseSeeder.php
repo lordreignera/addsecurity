@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             RolesAndSuperAdminSeeder::class,
+            InitialAdminSeeder::class,
             UgandaDistrictSeeder::class,
             AddSecurityProductSeeder::class,
         ]);

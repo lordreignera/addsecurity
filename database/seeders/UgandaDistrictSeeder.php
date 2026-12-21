@@ -160,7 +160,7 @@ class UgandaDistrictSeeder extends Seeder
         ];
 
         foreach ($districts as $district) {
-            District::updateOrCreate(
+            District::firstOrCreate(
                 ['name' => $district],
                 [
                     'slug' => Str::slug($district),

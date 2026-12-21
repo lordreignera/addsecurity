@@ -6,7 +6,7 @@ Use this checklist for every production environment and after every infrastructu
 
 - Select PHP 8.5.12 or newer (or PHP 8.4.27 or newer) in Laravel Cloud. Do not deploy on PHP 8.2.18 or another pre-8.2.35 runtime; PHP 8.2 is also approaching end of security support.
 - Build with `composer install --no-dev --prefer-dist --optimize-autoloader && npm ci && npm run build`.
-- Deploy with `php artisan migrate --force && php artisan optimize`.
+- Deploy with `php artisan migrate --force && php artisan db:seed --force && php artisan optimize`.
 - Keep `/up` configured as the health check endpoint.
 - Run `composer audit --locked` and `npm audit --omit=dev` in CI before deployment.
 
@@ -31,6 +31,11 @@ EDUKIT_PAYMENT_MODE=flutterwave
 # Keep false in production; enable only for a controlled dry run with demo payment mode.
 EDUKIT_ALLOW_DEMO_PAYMENTS_ONLINE=false
 
+# Set for the first seed only, then remove and rebuild the config cache.
+ADDSECURITY_BOOTSTRAP_ADMIN_EMAIL=owner@example.com
+ADDSECURITY_BOOTSTRAP_ADMIN_PASSWORD=your-unique-long-password
+EDUKIT_SEED_DEMO_ACCOUNTS=false
+
 FLUTTERWAVE_PUBLIC_KEY=...
 FLUTTERWAVE_SECRET_KEY=...
 FLUTTERWAVE_SECRET_HASH=...
@@ -38,7 +43,7 @@ FLUTTERWAVE_SECRET_HASH=...
 
 Laravel Cloud should generate and retain `APP_KEY`. Rotate it only with a planned key-rotation procedure using `APP_PREVIOUS_KEYS`, because changing it invalidates encrypted data and sessions.
 
-The demo account seeder and online demo payments are disabled in production by default. For a controlled dry run only, explicitly set `EDUKIT_PAYMENT_MODE=demo` and `EDUKIT_ALLOW_DEMO_PAYMENTS_ONLINE=true`, use test stock, and switch both settings back before real operations. Provision a production super administrator separately before launch, using a unique password, then enable two-factor authentication or a passkey.
+The demo account seeder and online demo payments are disabled in production by default. For a controlled dry run only, explicitly set `EDUKIT_PAYMENT_MODE=demo` and `EDUKIT_ALLOW_DEMO_PAYMENTS_ONLINE=true`, use test stock, and switch both settings back before real operations. The first seed provisions the production super administrator from the two private bootstrap secrets. Remove those secrets after success, change the temporary password at first sign in, and enable two-factor authentication or a passkey.
 
 Use private object storage for uploaded shopping lists and partner documents. Set `DOCUMENTS_DISK` to the private Cloud storage disk. Product images may use the public disk.
 
