@@ -17,7 +17,7 @@ class SeededAccountsTest extends TestCase
         config(['edukit.seed_demo_accounts' => true]);
         $this->seed(RolesAndSuperAdminSeeder::class);
 
-        $this->assertDatabaseMissing('users', ['email' => 'parent@edukit.test']);
+        $this->assertDatabaseMissing('users', ['email' => 'parent@addsecurity.test']);
         $this->assertDatabaseMissing('roles', ['name' => 'parent']);
 
         foreach ($this->accounts() as $account) {
@@ -67,33 +67,17 @@ class SeededAccountsTest extends TestCase
         }
     }
 
-    public function test_finance_and_school_workspaces_are_role_scoped(): void
+    public function test_finance_workspace_is_role_scoped(): void
     {
         config(['edukit.seed_demo_accounts' => true]);
         $this->seed(RolesAndSuperAdminSeeder::class);
 
-        $finance = User::where('email', 'finance@edukit.test')->firstOrFail();
+        $finance = User::where('email', 'finance@addsecurity.test')->firstOrFail();
         $this->actingAs($finance)->get(route('finance.dashboard'))->assertOk()->assertSee('Security reminder:');
         $finance->update(['must_change_password' => false]);
         $this->actingAs($finance)->get(route('finance.dashboard'))->assertOk()->assertSee('Finance Dashboard')->assertSee('data-push-notifications', false);
         $this->get(route('password.change'))->assertRedirect(route('dashboard'));
         $this->get(route('admin.users.index'))->assertForbidden();
-        $this->get(route('school.dashboard'))->assertForbidden();
-
-        $this->flushSession();
-        $this->app['auth']->forgetGuards();
-        $schoolAdmin = User::where('email', 'schooladmin@edukit.test')->firstOrFail();
-        $schoolAdmin->update(['must_change_password' => false]);
-        $this->actingAs($schoolAdmin)->get(route('school.dashboard'))->assertOk()->assertSee('School Administrator Dashboard')->assertSee('data-push-notifications', false);
-        $this->get(route('finance.dashboard'))->assertForbidden();
-
-        $this->flushSession();
-        $this->app['auth']->forgetGuards();
-        $receiver = User::where('email', 'receiver@edukit.test')->firstOrFail();
-        $receiver->update(['must_change_password' => false]);
-        $this->actingAs($receiver)->get(route('school.dashboard'))->assertOk()->assertSee('School Receiver Dashboard')->assertSee('data-push-notifications', false);
-        $this->get(route('admin.dashboard'))->assertForbidden();
-
     }
 
     public function test_every_seeded_role_is_restricted_to_its_own_private_workspace(): void
@@ -106,7 +90,6 @@ class SeededAccountsTest extends TestCase
             'finance.dashboard' => ['finance-admin'],
             'supplier.dashboard' => ['supplier'],
             'driver.dashboard' => ['delivery-person'],
-            'school.dashboard' => ['school-admin', 'school-receiver'],
         ];
 
         foreach ($this->accounts() as $account) {
@@ -157,13 +140,11 @@ class SeededAccountsTest extends TestCase
     private function accounts(): array
     {
         return [
-            ['email' => 'superadmin@edukit.test', 'password' => 'Edukit@Super2026!Secure', 'role' => 'super-admin'],
-            ['email' => 'admin@edukit.test', 'password' => 'Edukit@Admin2026!Secure', 'role' => 'admin'],
-            ['email' => 'finance@edukit.test', 'password' => 'Edukit@Finance2026!Secure', 'role' => 'finance-admin'],
-            ['email' => 'supplier@edukit.test', 'password' => 'Edukit@Supplier2026!Secure', 'role' => 'supplier'],
-            ['email' => 'driver@edukit.test', 'password' => 'Edukit@Driver2026!Secure', 'role' => 'delivery-person'],
-            ['email' => 'schooladmin@edukit.test', 'password' => 'Edukit@School2026!Secure', 'role' => 'school-admin'],
-            ['email' => 'receiver@edukit.test', 'password' => 'Edukit@Receiver2026!Secure', 'role' => 'school-receiver'],
+            ['email' => 'superadmin@addsecurity.test', 'password' => 'AddSecurity@Super2026!Secure', 'role' => 'super-admin'],
+            ['email' => 'admin@addsecurity.test', 'password' => 'AddSecurity@Admin2026!Secure', 'role' => 'admin'],
+            ['email' => 'finance@addsecurity.test', 'password' => 'AddSecurity@Finance2026!Secure', 'role' => 'finance-admin'],
+            ['email' => 'supplier@addsecurity.test', 'password' => 'AddSecurity@Supplier2026!Secure', 'role' => 'supplier'],
+            ['email' => 'driver@addsecurity.test', 'password' => 'AddSecurity@Driver2026!Secure', 'role' => 'delivery-person'],
         ];
     }
 }

@@ -48,33 +48,38 @@ class RolesAndSuperAdminSeeder extends Seeder
         $accounts = DemoAccountAccess::shouldSeed() ? [
             [
                 'name' => 'AddSecurity Systems Super Admin',
-                'email' => 'superadmin@edukit.test',
-                'password' => 'Edukit@Super2026!Secure',
+                'email' => 'superadmin@addsecurity.test',
+                'legacy_email' => 'superadmin@edukit.test',
+                'password' => 'AddSecurity@Super2026!Secure',
                 'role' => 'super-admin',
             ],
             [
                 'name' => 'AddSecurity Systems Administrator',
-                'email' => 'admin@edukit.test',
-                'password' => 'Edukit@Admin2026!Secure',
+                'email' => 'admin@addsecurity.test',
+                'legacy_email' => 'admin@edukit.test',
+                'password' => 'AddSecurity@Admin2026!Secure',
                 'role' => 'admin',
             ],
             [
                 'name' => 'Finance Administrator',
-                'email' => 'finance@edukit.test',
-                'password' => 'Edukit@Finance2026!Secure',
+                'email' => 'finance@addsecurity.test',
+                'legacy_email' => 'finance@edukit.test',
+                'password' => 'AddSecurity@Finance2026!Secure',
                 'role' => 'finance-admin',
             ],
             [
                 'name' => 'AddSecurity Systems Supplier',
-                'email' => 'supplier@edukit.test',
-                'password' => 'Edukit@Supplier2026!Secure',
+                'email' => 'supplier@addsecurity.test',
+                'legacy_email' => 'supplier@edukit.test',
+                'password' => 'AddSecurity@Supplier2026!Secure',
                 'role' => 'supplier',
                 'profile' => 'supplier',
             ],
             [
                 'name' => 'AddSecurity Systems Driver',
-                'email' => 'driver@edukit.test',
-                'password' => 'Edukit@Driver2026!Secure',
+                'email' => 'driver@addsecurity.test',
+                'legacy_email' => 'driver@edukit.test',
+                'password' => 'AddSecurity@Driver2026!Secure',
                 // This is the role used by routes/web.php for the driver workspace.
                 'role' => 'delivery-person',
                 'profile' => 'driver',
@@ -82,13 +87,19 @@ class RolesAndSuperAdminSeeder extends Seeder
         ] : [];
         DB::transaction(function () use ($accounts): void {
             foreach ($accounts as $account) {
-                $user = User::firstOrNew([
-                    'email' => Str::lower($account['email']),
-                ]);
+                $email = Str::lower($account['email']);
+                $user = User::where('email', $email)->first();
+
+                if (! $user && isset($account['legacy_email'])) {
+                    $user = User::where('email', Str::lower($account['legacy_email']))->first();
+                }
+
+                $user ??= new User(['email' => $email]);
 
                 $isNew = ! $user->exists;
                 $user->fill([
                     'name' => $account['name'],
+                    'email' => $email,
                     'email_verified_at' => $user->email_verified_at ?? now(),
                     'is_active' => true,
                 ]);

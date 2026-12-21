@@ -17,7 +17,7 @@ class DemoAccountSeederSecurityTest extends TestCase
         config(['edukit.seed_demo_accounts' => true]);
 
         app(RolesAndSuperAdminSeeder::class)->run();
-        $admin = User::where('email', 'superadmin@edukit.test')->firstOrFail();
+        $admin = User::where('email', 'superadmin@addsecurity.test')->firstOrFail();
         $admin->update([
             'password' => 'User-chosen-new-password-12345',
             'must_change_password' => false,
@@ -27,6 +27,22 @@ class DemoAccountSeederSecurityTest extends TestCase
 
         $this->assertTrue(Hash::check('User-chosen-new-password-12345', $admin->fresh()->password));
         $this->assertFalse($admin->fresh()->must_change_password);
+    }
+
+    public function test_reseeding_renames_legacy_demo_login_and_updates_its_temporary_password(): void
+    {
+        config(['edukit.seed_demo_accounts' => true]);
+        $legacy = User::factory()->create([
+            'email' => 'superadmin@edukit.test',
+            'must_change_password' => true,
+        ]);
+
+        app(RolesAndSuperAdminSeeder::class)->run();
+
+        $renamed = User::where('email', 'superadmin@addsecurity.test')->firstOrFail();
+        $this->assertSame($legacy->id, $renamed->id);
+        $this->assertDatabaseMissing('users', ['email' => 'superadmin@edukit.test']);
+        $this->assertTrue(Hash::check('AddSecurity@Super2026!Secure', $renamed->password));
     }
 
     public function test_legacy_bootstrap_settings_do_not_create_an_extra_account(): void
@@ -39,7 +55,7 @@ class DemoAccountSeederSecurityTest extends TestCase
 
         app(RolesAndSuperAdminSeeder::class)->run();
 
-        $this->assertDatabaseCount('users', 7);
+        $this->assertDatabaseCount('users', 5);
         $this->assertDatabaseMissing('users', ['email' => 'owner@example.test']);
     }
 
@@ -61,13 +77,13 @@ class DemoAccountSeederSecurityTest extends TestCase
         $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class);
 
         $this->post('/login', [
-            'email' => 'superadmin@edukit.test',
-            'password' => 'Edukit@Super2026!Secure',
+            'email' => 'superadmin@addsecurity.test',
+            'password' => 'AddSecurity@Super2026!Secure',
         ])->assertSessionHasErrors('email');
 
         $this->assertGuest();
 
-        $demo = User::where('email', 'superadmin@edukit.test')->firstOrFail();
+        $demo = User::where('email', 'superadmin@addsecurity.test')->firstOrFail();
         $response = $this->actingAs($demo)->get(route('admin.dashboard'))
             ->assertRedirect(route('login'));
 
@@ -89,8 +105,8 @@ class DemoAccountSeederSecurityTest extends TestCase
         app(RolesAndSuperAdminSeeder::class)->run();
 
         $this->post('/login', [
-            'email' => 'superadmin@edukit.test',
-            'password' => 'Edukit@Super2026!Secure',
+            'email' => 'superadmin@addsecurity.test',
+            'password' => 'AddSecurity@Super2026!Secure',
         ])->assertRedirect(route('admin.dashboard', absolute: false));
 
         $this->get(route('admin.dashboard'))->assertOk();

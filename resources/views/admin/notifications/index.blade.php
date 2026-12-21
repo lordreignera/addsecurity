@@ -10,7 +10,7 @@
         @unless (app(\App\Services\PushNotificationService::class)->isConfigured())
             <div class="rounded-md border border-orange-200 bg-orange-50 p-4 text-sm leading-6 text-orange-950">
                 <p class="font-bold">Phone push alerts need setup</p>
-                <p class="mt-1">Generate a VAPID key pair with <code>php artisan edukit:generate-vapid-keys</code>, add both values and your public site URL to the server environment, then clear the config cache. Open this page on each admin device and tap <strong>Enable phone alerts</strong>.</p>
+                <p class="mt-1">Generate a VAPID key pair with <code>php artisan addsecurity:generate-vapid-keys</code>, add both values and your public site URL to the server environment, then clear the config cache. Open this page on each admin device and tap <strong>Enable phone alerts</strong>.</p>
             </div>
         @endunless
 

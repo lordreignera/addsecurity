@@ -8,7 +8,7 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Artisan::command('edukit:generate-vapid-keys', function (): int {
+$generateVapidKeys = function (): int {
     try {
         $keys = VAPID::createVapidKeys();
     } catch (Throwable) {
@@ -21,4 +21,10 @@ Artisan::command('edukit:generate-vapid-keys', function (): int {
     $this->line('VAPID_PRIVATE_KEY='.$keys['privateKey']);
     $this->comment('Store these values securely in the application environment. Do not commit the private key.');
     return 0;
-})->purpose('Generate a VAPID key pair for installed-app push notifications');
+};
+
+Artisan::command('addsecurity:generate-vapid-keys', $generateVapidKeys)
+    ->purpose('Generate a VAPID key pair for installed-app push notifications');
+
+Artisan::command('edukit:generate-vapid-keys', $generateVapidKeys)
+    ->purpose('Compatibility alias for AddSecurity push key generation');

@@ -17,7 +17,11 @@ class DemoAccountAccess
 
     public static function isAllowed(string $email): bool
     {
-        if (! Str::endsWith(Str::lower($email), '@edukit.test')) {
+        $email = Str::lower($email);
+        $isDemoAddress = Str::endsWith($email, '@addsecurity.test')
+            || Str::endsWith($email, '@edukit.test');
+
+        if (! $isDemoAddress) {
             return true;
         }
 
