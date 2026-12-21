@@ -11,6 +11,10 @@
             <path d="M5 9v11h14V9" />
             <path d="M9 20v-6h6v6" />
             @break
+        @case('cart')
+            <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
+            <path d="M1 2h3l2.4 12.4a2 2 0 0 0 2 1.6h10.8a2 2 0 0 0 2-1.6L23 7H5" />
+            @break
         @case('products')
             <path d="m7.5 4.3 9 5.2" />
             <path d="M3 7.5 12 13l9-5.5" />

@@ -42,6 +42,6 @@
             <x-button class="w-full">Create account</x-button>
         </form>
 
-        <p class="mt-6 text-center text-sm text-slate-600">Already have an account? <a class="font-bold text-orange-700 hover:text-[#111111]" href="{{ route('login') }}">Sign in</a></p>
+        <p class="mt-6 text-center text-sm text-slate-600">Already have an account? <a class="font-bold text-red-700 hover:text-[#111111]" href="{{ route('login') }}">Sign in</a></p>
     </x-authentication-card>
 </x-guest-layout>

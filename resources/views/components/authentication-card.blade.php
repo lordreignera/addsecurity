@@ -1,5 +1,5 @@
 @props([
-    'title' => 'Welcome to AddSecurity Systems',
+    'title' => 'Welcome to AddTech',
     'subtitle' => 'Use your account details to continue.',
 ])
 
@@ -10,22 +10,22 @@
         </div>
 
         <div class="text-center">
-            <p class="text-xs font-extrabold uppercase text-teal-700">AddSecurity Systems account</p>
+            <p class="text-xs font-extrabold uppercase text-red-700">AddTech account</p>
             <h1 class="mt-2 text-3xl font-extrabold text-[#111111] sm:text-4xl">{{ $title }}</h1>
             <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">{{ $subtitle }}</p>
         </div>
 
-        <section class="mt-7 rounded-md border border-slate-200 border-t-4 border-t-orange-600 bg-white p-6 shadow-sm sm:p-8">
+        <section class="mt-7 rounded-md border border-slate-200 border-t-4 border-t-red-600 bg-white p-6 shadow-sm sm:p-8">
             {{ $slot }}
         </section>
 
         <div class="mt-6 flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:gap-5">
-            <a href="{{ route('website.home') }}" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#111111] hover:text-orange-700">
-                Back to AddSecurity Systems
+            <a href="{{ route('website.home') }}" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#111111] hover:text-red-700">
+                Back to AddTech
                 <x-ui.icon name="arrow-right" size="size-4" />
             </a>
             <span class="hidden h-4 w-px bg-slate-300 sm:block"></span>
-            <p class="text-xs text-slate-500">Secure staff access</p>
+            <p class="text-xs text-slate-500">Secure account access</p>
         </div>
     </div>
 </main>

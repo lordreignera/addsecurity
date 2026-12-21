@@ -1,6 +1,6 @@
 @extends('website.layout')
 
-@section('title', $product->name . ' - AddSecurity Systems')
+@section('title', $product->name . ' - AddTech')
 
 @section('content')
     <section class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:gap-8 sm:px-6 sm:py-12 lg:grid-cols-2 lg:px-8">
@@ -11,15 +11,15 @@
                     :alt="$product->name"
                     :label="$product->category?->name ?? 'Security product'"
                     image-class="h-full w-full object-contain p-6"
-                    fallback-class="grid h-full w-full place-items-center bg-orange-50 px-4 text-center text-lg font-bold text-orange-800"
+                    fallback-class="grid h-full w-full place-items-center bg-red-50 px-4 text-center text-lg font-bold text-red-800"
                 />
             </div>
         </div>
 
         <div>
-            <p class="text-[11px] font-extrabold uppercase text-orange-700">{{ $product->category?->name ?? 'Security product' }}</p>
+            <p class="text-[11px] font-extrabold uppercase text-red-700">{{ $product->category?->name ?? 'Security product' }}</p>
             <h1 class="mt-3 text-[30px] font-extrabold leading-tight text-[#111111] sm:text-[38px]">{{ $product->name }}</h1>
-            <p class="mt-4 text-[24px] font-extrabold text-slate-950 sm:text-[28px]">{{ $product->marketplace_price > 0 ? 'From UGX '.number_format($product->marketplace_price) : 'Price on request' }}</p>
+            <p class="mt-4 text-[24px] font-extrabold text-red-700 sm:text-[28px]">{{ $product->marketplace_price > 0 ? 'UGX '.number_format($product->marketplace_price) : 'Price on request' }}</p>
             @if ($product->brand || $product->color)
                 <p class="mt-2 text-sm font-semibold text-slate-500">{{ collect([$product->brand, $product->color])->filter()->join(' · ') }}</p>
             @endif
@@ -59,7 +59,7 @@
                             <label class="sr-only" for="warehouse-quantity">Quantity</label>
                             <input id="warehouse-quantity" name="quantity" type="number" min="1" max="{{ $product->stock_quantity }}" value="1" class="rounded-md border-slate-300 text-center">
                             <div class="flex flex-wrap gap-2">
-                                <button class="rounded-md bg-orange-700 px-4 py-3 text-sm font-bold text-white">Add to cart</button>
+                                <button class="rounded-md bg-red-700 px-4 py-3 text-sm font-bold text-white">Add to cart</button>
                                 <button name="checkout" value="1" class="rounded-md bg-[#111111] px-4 py-3 text-sm font-bold text-white">Checkout</button>
                             </div>
                         </form>
@@ -72,17 +72,17 @@
                             <label class="sr-only" for="supplier-quantity-{{ $offer->id }}">Quantity</label>
                             <input id="supplier-quantity-{{ $offer->id }}" name="quantity" type="number" min="1" max="{{ $offer->quantity_available }}" value="1" class="rounded-md border-slate-300 text-center">
                             <div class="flex flex-wrap gap-2">
-                                <button class="rounded-md bg-orange-700 px-4 py-3 text-sm font-bold text-white">Add to cart</button>
+                                <button class="rounded-md bg-red-700 px-4 py-3 text-sm font-bold text-white">Add to cart</button>
                                 <button name="checkout" value="1" class="rounded-md bg-[#111111] px-4 py-3 text-sm font-bold text-white">Checkout</button>
                             </div>
                         </form>
                     @endforeach
                 </div>
             @elseif ($product->marketplace_price <= 0)
-                <div class="mt-8 rounded-md border border-orange-200 bg-orange-50 p-4">
-                    <p class="text-sm font-bold text-[#111111]">Need this security product?</p>
-                    <p class="mt-1 text-sm text-slate-600">Contact AddSecurity Systems for current pricing, availability and installation options.</p>
-                    <a href="{{ route('website.home') }}#contact" class="mt-4 inline-flex min-h-11 items-center justify-center rounded-md bg-orange-700 px-5 py-3 text-sm font-extrabold text-white hover:bg-orange-800">Request a quote</a>
+                <div class="mt-8 rounded-md border border-red-200 bg-red-50 p-4">
+                    <p class="text-sm font-bold text-[#111111]">Need this product?</p>
+                    <p class="mt-1 text-sm text-slate-600">Contact AddTech for current pricing, availability and installation options.</p>
+                    <a href="{{ route('website.home') }}#contact" class="mt-4 inline-flex min-h-11 items-center justify-center rounded-md bg-red-700 px-5 py-3 text-sm font-extrabold text-white hover:bg-red-800">Request a quote</a>
                 </div>
             @else
                 <div class="mt-8 flex flex-wrap gap-3">
@@ -90,7 +90,7 @@
                 </div>
             @endif
             <div class="mt-4 flex flex-wrap gap-3">
-                <a href="{{ route('website.products.index') }}" class="inline-flex w-full justify-center rounded-md border border-[#e5e5e5] bg-white px-5 py-3 text-sm font-extrabold text-[#111111] hover:border-orange-500 sm:w-auto">Back to products</a>
+                <a href="{{ route('website.products.index') }}" class="inline-flex w-full justify-center rounded-md border border-[#e5e5e5] bg-white px-5 py-3 text-sm font-extrabold text-[#111111] hover:border-red-500 sm:w-auto">Back to products</a>
             </div>
         </div>
     </section>

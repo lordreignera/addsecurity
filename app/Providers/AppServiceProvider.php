@@ -3,10 +3,12 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Models\ProductCategory;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Auth\Events\Login;
@@ -27,6 +29,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Schema::defaultStringLength(191);
+
+        View::composer('website.partials.navbar', function ($view): void {
+            $view->with('navCategories', ProductCategory::query()
+                ->where('is_active', true)
+                ->whereHas('products', fn ($query) => $query->active())
+                ->orderBy('name')->get(['id', 'name', 'slug']));
+        });
 
         Gate::before(function (?User $user): ?bool {
             return $user?->hasRole('super-admin') ? true : null;

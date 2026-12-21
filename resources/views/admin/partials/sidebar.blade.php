@@ -4,6 +4,7 @@
             ['label' => 'Assessment requests', 'route' => 'admin.security-inquiries.index', 'pattern' => 'admin.security-inquiries.*', 'icon' => 'bell', 'permission' => 'admin.dashboard.view'],
             ['label' => 'Customer orders', 'route' => 'admin.invoices.index', 'pattern' => 'admin.invoices.*', 'icon' => 'invoice', 'permission' => 'invoices.view'],
             ['label' => 'Security products', 'route' => 'admin.products.index', 'pattern' => 'admin.products.*', 'icon' => 'products', 'permission' => 'products.view'],
+            ['label' => 'Storefront banners', 'route' => 'admin.storefront-banners.index', 'pattern' => 'admin.storefront-banners.*', 'icon' => 'website', 'permission' => 'banners.view'],
             ['label' => 'Inventory', 'route' => 'admin.inventory.index', 'pattern' => 'admin.inventory.*', 'icon' => 'warehouse', 'permission' => 'inventory.view'],
         ],
         'Fulfilment network' => [

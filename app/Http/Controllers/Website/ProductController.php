@@ -15,13 +15,17 @@ class ProductController extends Controller
     public function index(Request $request): View
     {
         $search = mb_substr(trim((string) $request->query('search')), 0, 100);
-        $selectedCategory = $search !== '' ? '' : (string) $request->query('category');
+        $selectedCategory = (string) $request->query('category');
         $sort = (string) $request->query('sort', 'latest');
+        $availability = (string) $request->query('availability');
+        $selectedBrand = mb_substr(trim((string) $request->query('brand')), 0, 120);
 
         $categories = ProductCategory::query()
             ->where('is_active', true)
             ->orderBy('name')
             ->get();
+        $brands = Product::query()->active()->whereNotNull('brand')->where('brand', '!=', '')
+            ->distinct()->orderBy('brand')->pluck('brand');
 
         $products = Product::query()
             ->active()
@@ -30,6 +34,10 @@ class ProductController extends Controller
                 $query->whereHas('category', fn ($category) => $category->where('slug', $selectedCategory));
             })
             ->when($search !== '', fn (Builder $query) => $this->matchSearch($query, $search))
+            ->when($selectedBrand !== '', fn (Builder $query) => $query->where('brand', $selectedBrand))
+            ->when($availability === 'in_stock', fn (Builder $query) => $query->where(function (Builder $stock): void {
+                $stock->where('stock_quantity', '>', 0)->orWhereHas('approvedSupplierOffers');
+            }))
             ->when($sort === 'price_low', fn ($query) => $query->orderByRaw($this->marketplacePriceSql().' ASC'))
             ->when($sort === 'price_high', fn ($query) => $query->orderByRaw($this->marketplacePriceSql().' DESC'))
             ->when($sort === 'name', fn ($query) => $query->orderBy('name'))
@@ -37,7 +45,7 @@ class ProductController extends Controller
             ->paginate(16)
             ->withQueryString();
 
-        return view('website.products.index', compact('categories', 'products', 'search', 'selectedCategory', 'sort'));
+        return view('website.products.index', compact('categories', 'brands', 'products', 'search', 'selectedCategory', 'selectedBrand', 'sort', 'availability'));
     }
 
     public function suggest(Request $request): JsonResponse

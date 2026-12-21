@@ -38,6 +38,7 @@
         </div>
 
         @stack('modals')
+        @stack('scripts')
         @livewireScripts
         <x-session-expiry-notice />
         <x-pwa-install-prompt />

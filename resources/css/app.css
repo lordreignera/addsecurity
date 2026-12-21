@@ -100,6 +100,17 @@
     background: #fff1f2;
 }
 
+.filter-bar > button.filter-apply {
+    border-color: #b91c1c;
+    background: #b91c1c;
+    color: #fff;
+}
+
+.filter-bar > button.filter-apply:hover {
+    border-color: #991b1b;
+    background: #991b1b;
+}
+
 .filter-bar > a {
     display: inline-flex !important;
     flex: 0 0 auto;

@@ -39,6 +39,8 @@ class PermissionCatalog
                 'permissions.delete' => 'Delete custom permissions',
             ],
             'Catalogue' => [
+                'banners.view' => 'View storefront banners',
+                'banners.manage' => 'Manage storefront banners and promotions',
                 'products.view' => 'View products',
                 'products.create' => 'Create products',
                 'products.update' => 'Update products',

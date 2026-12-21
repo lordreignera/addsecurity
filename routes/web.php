@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\RoleController as AdminRoleController;
 use App\Http\Controllers\Admin\SecurityInquiryController as AdminSecurityInquiryController;
 use App\Http\Controllers\Admin\SupplierController as AdminSupplierController;
 use App\Http\Controllers\Admin\SupplierOfferController as AdminSupplierOfferController;
+use App\Http\Controllers\Admin\StorefrontBannerController as AdminStorefrontBannerController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Driver\DashboardController as DriverDashboardController;
 use App\Http\Controllers\Driver\DeliveryController as DriverDeliveryController;
@@ -127,6 +128,12 @@ Route::middleware([
     });
 
     Route::middleware('role_or_permission:super-admin|admin|admin.access')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('storefront-banners', [AdminStorefrontBannerController::class, 'index'])->middleware('permission:banners.view')->name('storefront-banners.index');
+        Route::get('storefront-banners/create', [AdminStorefrontBannerController::class, 'create'])->middleware('permission:banners.manage')->name('storefront-banners.create');
+        Route::post('storefront-banners', [AdminStorefrontBannerController::class, 'store'])->middleware('permission:banners.manage')->name('storefront-banners.store');
+        Route::get('storefront-banners/{storefrontBanner}/edit', [AdminStorefrontBannerController::class, 'edit'])->middleware('permission:banners.manage')->name('storefront-banners.edit');
+        Route::put('storefront-banners/{storefrontBanner}', [AdminStorefrontBannerController::class, 'update'])->middleware('permission:banners.manage')->name('storefront-banners.update');
+        Route::delete('storefront-banners/{storefrontBanner}', [AdminStorefrontBannerController::class, 'destroy'])->middleware('permission:banners.manage')->name('storefront-banners.destroy');
         Route::get('security-inquiries', [AdminSecurityInquiryController::class, 'index'])->name('security-inquiries.index');
         Route::patch('security-inquiries/{securityInquiry}', [AdminSecurityInquiryController::class, 'update'])->name('security-inquiries.update');
         Route::get('/', AdminDashboardController::class)->middleware('permission:admin.dashboard.view')->name('dashboard');
