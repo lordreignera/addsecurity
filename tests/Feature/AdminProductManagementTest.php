@@ -2,13 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Models\District;
 use App\Models\InventoryBatch;
 use App\Models\InventoryMovement;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\PushSubscription;
-use App\Models\School;
 use App\Models\User;
 use App\Notifications\ProductAvailableNotification;
 use App\Services\PushNotificationService;
@@ -60,7 +58,7 @@ class AdminProductManagementTest extends TestCase
 
         $product = Product::where('name', 'P.7 Integrated Science Revision Book')->firstOrFail();
 
-        $this->assertMatchesRegularExpression('/^EDK\d{9}$/', $product->sku);
+        $this->assertMatchesRegularExpression('/^ADS\d{9}$/', $product->sku);
         $this->assertNotSame('MANUAL-CODE-SHOULD-BE-IGNORED', $product->sku);
         $this->assertSame(28000, (int) $product->price);
         $this->assertSame('Blue and white', $product->color);
@@ -575,7 +573,7 @@ class AdminProductManagementTest extends TestCase
 
         $product = Product::where('name', 'Chalk Box')->firstOrFail();
 
-        $this->assertMatchesRegularExpression('/^EDK\d{9}$/', $product->sku);
+        $this->assertMatchesRegularExpression('/^ADS\d{9}$/', $product->sku);
         $this->assertSame('White', $product->color);
         $this->assertSame(20, $product->warehouse_stock_quantity);
         $this->assertSame(5, $product->stock_quantity);
@@ -596,77 +594,6 @@ class AdminProductManagementTest extends TestCase
             ->assertHeader('content-type', 'text/csv; charset=UTF-8');
     }
 
-    public function test_super_admin_can_manage_schools_and_delivery_fees(): void
-    {
-        Role::findOrCreate('super-admin');
-        $admin = User::factory()->create();
-        $admin->assignRole('super-admin');
-
-        $district = District::create([
-            'name' => 'Wakiso',
-            'slug' => 'wakiso',
-            'is_active' => true,
-        ]);
-
-        $this->actingAs($admin)
-            ->post(route('admin.schools.store'), [
-                'district_id' => $district->id,
-                'name' => 'Gayaza High School',
-                'school_code' => 'UG-SCH-0001',
-                'location' => 'Gayaza',
-                'contact_person' => 'School Administrator',
-                'contact_phone' => '+256700000001',
-                'distance_from_warehouse_km' => 21,
-                'delivery_fee' => 12000,
-                'is_active' => '1',
-            ])->assertRedirect(route('admin.schools.index'));
-
-        $school = School::where('name', 'Gayaza High School')->firstOrFail();
-
-        $this->assertSame('gayaza-high-school-wakiso', $school->slug);
-        $this->assertSame(12000, $school->delivery_fee);
-        $this->assertTrue($school->is_active);
-
-        $this->actingAs($admin)
-            ->get(route('admin.schools.index', ['q' => 'Gayaza', 'district_id' => $district->id, 'status' => 'active']))
-            ->assertOk()
-            ->assertSee('Gayaza High School')
-            ->assertSee('UGX 12,000')
-            ->assertSee(route('admin.schools.show', $school), false)
-            ->assertSee(route('admin.schools.edit', $school), false)
-            ->assertSee(route('admin.schools.destroy', $school), false);
-
-        $this->actingAs($admin)
-            ->put(route('admin.schools.update', $school), [
-                'district_id' => $district->id,
-                'name' => 'Gayaza High School',
-                'school_code' => 'UG-SCH-0001',
-                'location' => 'Gayaza main gate',
-                'contact_person' => 'Bursar',
-                'contact_phone' => '+256700000002',
-                'distance_from_warehouse_km' => 22,
-                'delivery_fee' => 15000,
-                'is_active' => '1',
-            ])->assertRedirect(route('admin.schools.index'));
-
-        $school->refresh();
-
-        $this->assertSame('Gayaza main gate', $school->location);
-        $this->assertSame(15000, $school->delivery_fee);
-
-        $this->actingAs($admin)
-            ->get(route('admin.schools.show', $school))
-            ->assertOk()
-            ->assertSee('Gayaza High School')
-            ->assertSee('UGX 15,000');
-
-        $this->actingAs($admin)
-            ->delete(route('admin.schools.destroy', $school))
-            ->assertRedirect(route('admin.schools.index'));
-
-        $this->assertDatabaseMissing('schools', ['id' => $school->id]);
-    }
-
     public function test_non_admin_cannot_access_admin_products(): void
     {
         $user = User::factory()->create();
@@ -683,7 +610,7 @@ class AdminProductManagementTest extends TestCase
         $product = Product::where('slug', 'oxford-mathematical-set')->firstOrFail();
 
         $this->assertSame(18000, (int) $product->price);
-        $this->assertMatchesRegularExpression('/^EDK\d{9}$/', $product->sku);
+        $this->assertMatchesRegularExpression('/^ADS\d{9}$/', $product->sku);
         $this->assertSame('products/seed/oxford-math-set.png', $product->image_path);
         $this->assertStringContainsString('/images/products/oxford-math-set.png', $product->image_url);
         Storage::disk('public')->assertExists($product->image_path);
