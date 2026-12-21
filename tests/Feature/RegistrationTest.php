@@ -9,15 +9,15 @@ class RegistrationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_registration_page_redirects_to_the_reviewed_application_options(): void
+    public function test_registration_page_redirects_to_staff_access(): void
     {
         $this->get('/register')->assertRedirect(route('website.join'));
 
         $this->get(route('website.join'))
             ->assertOk()
-            ->assertSee('Become a supplier')
-            ->assertSee('Become a delivery partner')
-            ->assertSee('created by an EduKit administrator');
+            ->assertSee('Staff workspace')
+            ->assertSee('Staff sign in')
+            ->assertSee('Request an assessment');
     }
 
     public function test_public_registration_cannot_create_an_account(): void

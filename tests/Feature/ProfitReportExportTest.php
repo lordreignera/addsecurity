@@ -59,7 +59,7 @@ class ProfitReportExportTest extends TestCase
 
         $response->assertOk()->assertDownload();
         $csv = $response->streamedContent();
-        $this->assertStringContainsString('EduKit gross profit (UGX)', $csv);
+        $this->assertStringContainsString('AddSecurity Systems gross profit (UGX)', $csv);
         $this->assertStringContainsString('Counter Book 21', $csv);
         $this->assertSame(21, substr_count($csv, 'Counter Book'));
         $this->assertStringContainsString('Dry-run Pen', $csv);

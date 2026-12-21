@@ -62,7 +62,7 @@ class DeliveryFeeReportTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.reports.delivery-fees', ['from' => '2026-11-01', 'to' => '2026-11-02']))
             ->assertOk()
-            ->assertSee('Delivery Fees')
+            ->assertSee('Completed-order fees')
             ->assertSee('Fees by driver')
             ->assertSee('Customer fees collected')
             ->assertSee('UGX 12,000')

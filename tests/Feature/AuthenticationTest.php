@@ -184,7 +184,7 @@ class AuthenticationTest extends TestCase
         $this->assertDatabaseMissing('sessions', ['user_id' => $user->id]);
         $this->app['auth']->forgetGuards();
 
-        foreach (['dashboard', 'admin.dashboard', 'finance.dashboard', 'supplier.dashboard', 'driver.dashboard', 'school.dashboard', 'password.change'] as $route) {
+        foreach (['dashboard', 'admin.dashboard', 'finance.dashboard', 'supplier.dashboard', 'driver.dashboard', 'password.change'] as $route) {
             $response = $this->get(route($route))
                 ->assertRedirect(route('login'))
                 ->assertHeader('Expires', 'Thu, 01 Jan 1970 00:00:00 GMT')

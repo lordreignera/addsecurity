@@ -23,7 +23,7 @@ class UserManagementTest extends TestCase
     {
         Notification::fake();
         $admin = $this->admin();
-        Role::findOrCreate('school-admin');
+        Role::findOrCreate('finance-admin');
 
         $this->actingAs($admin)
             ->get(route('admin.users.index'))
@@ -32,16 +32,16 @@ class UserManagementTest extends TestCase
             ->assertSee('Add user');
 
         $this->actingAs($admin)->post(route('admin.users.store'), [
-            'name' => 'Kampala School Administrator',
-            'email' => 'school.admin@example.com',
-            'role' => 'school-admin',
+            'name' => 'Finance Administrator',
+            'email' => 'finance.admin@example.com',
+            'role' => 'finance-admin',
             'password' => 'StarterPass123!',
             'password_confirmation' => 'StarterPass123!',
             'is_active' => '1',
         ])->assertRedirect(route('admin.users.index'));
 
-        $user = User::where('email', 'school.admin@example.com')->firstOrFail();
-        $this->assertTrue($user->hasRole('school-admin'));
+        $user = User::where('email', 'finance.admin@example.com')->firstOrFail();
+        $this->assertTrue($user->hasRole('finance-admin'));
         $this->assertTrue($user->is_active);
         $this->assertTrue($user->must_change_password);
         $this->assertTrue(Hash::check('StarterPass123!', $user->password));
@@ -51,8 +51,8 @@ class UserManagementTest extends TestCase
         $this->flushSession();
         $this->actingAs($user);
 
-        $this->get('/dashboard')->assertRedirect(route('school.dashboard'));
-        $this->get(route('school.dashboard'))->assertOk()->assertSee('Security reminder:');
+        $this->get('/dashboard')->assertRedirect(route('finance.dashboard'));
+        $this->get(route('finance.dashboard'))->assertOk()->assertSee('Security reminder:');
     }
 
     public function test_inactive_user_cannot_sign_in(): void

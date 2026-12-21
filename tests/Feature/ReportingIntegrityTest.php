@@ -131,7 +131,7 @@ class ReportingIntegrityTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.invoices.index'))
             ->assertOk()
-            ->assertSee('EduKit profit')
+            ->assertSee('Gross profit')
             ->assertSee('Test profit')
             ->assertSee('UGX 15,000');
 

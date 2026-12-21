@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\District;
 use App\Models\Product;
 use App\Models\ProductCategory;
-use App\Models\School;
 use App\Models\ShoppingList;
 use App\Models\Supplier;
 use App\Models\SupplierOffer;
@@ -58,7 +57,7 @@ class WebsiteProductFlowTest extends TestCase
         $this->get(route('website.products.index'))
             ->assertOk()
             ->assertSee('min-h-11 min-w-0', false)
-            ->assertSee('grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4', false)
+            ->assertSee('grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 2xl:grid-cols-6', false)
             ->assertSee('col-span-2 h-11 w-full', false)
             ->assertSee('Buy now');
     }
@@ -86,17 +85,16 @@ class WebsiteProductFlowTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('name="session-heartbeat-url" content="/session/heartbeat"', false)
-            ->assertSeeInOrder(['School essentials, ready to order', 'Ugandan Exercise Book 96 Pages', 'Everything for their education'])
-            ->assertSee('Everything for their education')
+            ->assertSee('Explore products')
             ->assertSee('Ugandan Exercise Book 96 Pages')
             ->assertSee('UGX 2,500')
             ->assertDontSee('40 available')
             ->assertSee('View all products')
-            ->assertSee('Browse the full catalogue')
+            ->assertSee('Shop by Category')
             ->assertSee(route('website.products.index'), false)
-            ->assertSee('Sign In')
+            ->assertSee('Account')
             ->assertSee(route('login'))
-            ->assertSee('Mobile apps are being prepared');
+            ->assertSee('Send assessment request');
     }
 
     public function test_product_search_displays_matching_products(): void
@@ -158,7 +156,7 @@ class WebsiteProductFlowTest extends TestCase
 
         $response = $this->get('/products?sort=price_low')
             ->assertOk()
-            ->assertSee('Shop school supplies')
+            ->assertSee('Electronics, gadgets and security systems')
             ->assertSee('Departments');
 
         $this->assertStringContainsString('Budget Exercise Book', $response->getContent());
@@ -168,7 +166,7 @@ class WebsiteProductFlowTest extends TestCase
         );
     }
 
-    public function test_search_ignores_stale_category_filter(): void
+    public function test_search_combines_with_selected_category_filter(): void
     {
         $bags = ProductCategory::create([
             'name' => 'Bags',
@@ -195,8 +193,12 @@ class WebsiteProductFlowTest extends TestCase
 
         $this->get('/products?search=bags&category=bedding-and-linen')
             ->assertOk()
-            ->assertSee('Blue School Backpack')
-            ->assertDontSee('No products match this search.');
+            ->assertDontSee('Blue School Backpack')
+            ->assertSee('No products match this search.');
+
+        $this->get('/products?search=bags')
+            ->assertOk()
+            ->assertSee('Blue School Backpack');
     }
 
     public function test_customer_can_add_product_to_session_cart(): void
@@ -306,23 +308,33 @@ class WebsiteProductFlowTest extends TestCase
             ->assertSessionMissing('cart.'.$archived->id);
     }
 
-    public function test_pickup_checkout_does_not_require_a_delivery_location(): void
+    public function test_checkout_requires_a_home_delivery_location(): void
     {
+        $district = District::create(['name' => 'Kampala', 'slug' => 'kampala', 'is_active' => true]);
         $product = Product::create([
-            'name' => 'Pickup Book', 'slug' => 'pickup-book',
-            'sku' => 'BOOK-PICKUP', 'price' => 5000,
+            'name' => 'Home Alarm', 'slug' => 'home-alarm',
+            'sku' => 'ALARM-HOME', 'price' => 5000,
             'stock_quantity' => 2, 'is_active' => true,
         ]);
         $this->post(route('website.cart.store', $product), ['quantity' => 1]);
         $this->post(route('website.cart.submit'), [
-            'parent_name' => 'Pickup Parent', 'phone' => '0700000001',
-            'email' => 'pickup.parent@example.test',
-            'delivery_preference' => 'pickup',
+            'parent_name' => 'Home Customer', 'phone' => '0700000001',
+            'email' => 'home.customer@example.test',
+            'district_id' => $district->id,
+            'delivery_preference' => 'home',
+        ])->assertSessionHasErrors('delivery_location');
+
+        $this->post(route('website.cart.submit'), [
+            'parent_name' => 'Home Customer', 'phone' => '0700000001',
+            'email' => 'home.customer@example.test',
+            'district_id' => $district->id,
+            'delivery_location' => 'Kampala, Ntinda, Plot 12',
+            'delivery_preference' => 'home',
         ])->assertRedirect();
 
         $invoice = ShoppingList::firstOrFail();
         $this->assertNull($invoice->customer_user_id);
-        $this->assertSame('EduKit warehouse pickup', $invoice->delivery_location);
+        $this->assertSame('Kampala, Ntinda, Plot 12', $invoice->delivery_location);
         $this->assertSame(0, $invoice->delivery_fee);
     }
 
@@ -350,7 +362,7 @@ class WebsiteProductFlowTest extends TestCase
         $this->assertDatabaseCount('shopping_lists', 0);
     }
 
-    public function test_cart_checkout_uses_selected_school_fee_and_is_ready_for_payment(): void
+    public function test_cart_checkout_uses_home_delivery_and_waits_for_staff_review(): void
     {
         $district = District::create([
             'name' => 'Wakiso',
@@ -358,20 +370,10 @@ class WebsiteProductFlowTest extends TestCase
             'is_active' => true,
         ]);
 
-        $school = School::create([
-            'district_id' => $district->id,
-            'name' => 'Gayaza High School',
-            'slug' => 'gayaza-high-school-wakiso',
-            'location' => 'Gayaza',
-            'distance_from_warehouse_km' => 21,
-            'delivery_fee' => 12000,
-            'is_active' => true,
-        ]);
-
         $product = Product::create([
-            'name' => 'School Backpack',
-            'slug' => 'school-backpack',
-            'sku' => 'TEST-BAG',
+            'name' => 'Security Camera',
+            'slug' => 'security-camera',
+            'sku' => 'TEST-CAMERA',
             'price' => 60000,
             'stock_quantity' => 10,
             'is_active' => true,
@@ -385,30 +387,29 @@ class WebsiteProductFlowTest extends TestCase
             'parent_name' => 'Norah A.',
             'phone' => '+256700123456',
             'email' => 'norah@example.test',
-            'delivery_preference' => 'school',
-            'school_id' => $school->id,
-            'learner_name' => 'Sarah Nakato',
-            'class_level' => 'S2',
+            'delivery_preference' => 'home',
+            'district_id' => $district->id,
+            'delivery_location' => 'Wakiso, Gayaza, House 8',
         ])->assertRedirect();
 
         $invoice = ShoppingList::firstOrFail();
 
-        $this->assertSame(ShoppingList::STATUS_QUOTED, $invoice->status);
+        $this->assertSame(ShoppingList::STATUS_REVIEWING, $invoice->status);
         $this->assertSame('+256700123456', $invoice->phone);
         $this->assertSame(ShoppingList::PAYMENT_UNPAID, $invoice->payment_status);
-        $this->assertSame($school->id, $invoice->school_id);
+        $this->assertNull($invoice->school_id);
         $this->assertSame($district->id, $invoice->district_id);
         $this->assertSame(60000, $invoice->items_subtotal);
-        $this->assertSame(12000, $invoice->delivery_fee);
-        $this->assertSame(72000, $invoice->estimated_total);
+        $this->assertSame(0, $invoice->delivery_fee);
+        $this->assertSame(60000, $invoice->estimated_total);
         $this->assertSame($customer->id, $invoice->customer_user_id);
 
         $this->get(route('website.quote.show', $invoice->reference))
             ->assertOk()
-            ->assertSee('Gayaza High School')
-            ->assertSee('Convenience fee')
-            ->assertSee('UGX 72,000')
-            ->assertSee('Pesapal payment is not available yet');
+            ->assertSee('Wakiso, Gayaza, House 8')
+            ->assertSee('Home delivery fee')
+            ->assertSee('UGX 60,000')
+            ->assertSee('Your order is with our team');
     }
 
     public function test_cart_supports_legacy_public_product_image_paths(): void
@@ -453,19 +454,16 @@ class WebsiteProductFlowTest extends TestCase
         $this->assertStringContainsString('/products/seed/cloud-only-product.png', $product->image_url);
     }
 
-    public function test_coming_soon_pages_are_real_destinations(): void
+    public function test_legacy_application_pages_direct_visitors_to_contact(): void
     {
         $this->get(route('website.upload-list'))
-            ->assertOk()
-            ->assertSee('You can submit this list and pay later without an account.');
+            ->assertRedirect('/#contact');
 
         $this->actingAs($this->customer())->get(route('website.upload-list'))
-            ->assertOk()
-            ->assertSee('Send the list. We prepare the basket.');
+            ->assertRedirect('/#contact');
 
         $this->get(route('website.suppliers'))
-            ->assertOk()
-            ->assertSee('Supply school essentials across Uganda.');
+            ->assertRedirect('/#contact');
 
         $this->get(route('website.track-order'))
             ->assertOk()
@@ -553,7 +551,7 @@ class WebsiteProductFlowTest extends TestCase
 
         $this->assertCount(1, $sentMessages, 'Expected registration to send a verification email.');
         $sentMessage = $sentMessages[0];
-        $this->assertSame('Verify your EduKit email address', $sentMessage->getSubject());
+        $this->assertSame('Verify your AddSecurity Systems email address', $sentMessage->getSubject());
         $this->assertSame([$customer->email], array_map(
             fn ($address): string => $address->getAddress(),
             $sentMessage->getTo(),
@@ -605,6 +603,7 @@ class WebsiteProductFlowTest extends TestCase
     {
         Mail::fake();
         Notification::fake();
+        $district = District::create(['name' => 'Kampala', 'slug' => 'kampala', 'is_active' => true]);
 
         $product = Product::create([
             'name' => 'Account Checkout Book', 'slug' => 'account-checkout-book',
@@ -618,14 +617,16 @@ class WebsiteProductFlowTest extends TestCase
             ->assertOk()
             ->assertSee('Checkout as a guest')
             ->assertSee('Pesapal payment setup is still pending')
-            ->assertSee('Place order and pay')
+            ->assertSee('Place order for review')
             ->assertSee('name="email"', false);
 
         $this->post(route('website.cart.submit'), [
             'parent_name' => 'Guest Buyer',
             'phone' => '+256700000001',
             'email' => 'CLAIM.BUYER@example.test',
-            'delivery_preference' => 'pickup',
+            'delivery_preference' => 'home',
+            'district_id' => $district->id,
+            'delivery_location' => 'Kampala, Bukoto, House 4',
         ])->assertRedirect();
 
         $order = ShoppingList::firstOrFail();
@@ -633,7 +634,7 @@ class WebsiteProductFlowTest extends TestCase
         $this->assertSame('claim.buyer@example.test', $order->email);
         $this->get(route('website.quote.show', $order->reference))
             ->assertOk()
-            ->assertSee('Pesapal payment is not available yet')
+            ->assertSee('Your order is with our team')
             ->assertSee('Want to track this order later?')
             ->assertSee('c***@example.test')
             ->assertDontSee('claim.buyer@example.test')

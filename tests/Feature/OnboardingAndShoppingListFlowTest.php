@@ -28,12 +28,10 @@ class OnboardingAndShoppingListFlowTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_delivery_partner_can_submit_an_application_for_admin_review(): void
+    public function test_public_delivery_partner_application_is_redirected_to_contact(): void
     {
         Mail::fake();
         Storage::fake('local');
-        District::create(['name' => 'Wakiso', 'slug' => 'wakiso', 'is_active' => true]);
-
         $this->post(route('website.drivers.store'), [
             'name' => 'Moses Kato',
             'phone' => '+256700000001',
@@ -44,68 +42,28 @@ class OnboardingAndShoppingListFlowTest extends TestCase
             'vehicle_type' => 'Motorcycle',
             'vehicle_registration' => 'UEX 123A',
             'verification_document' => UploadedFile::fake()->create('permit.pdf', 120, 'application/pdf'),
-        ])->assertRedirect(route('website.drivers'));
+        ])->assertRedirect('/#contact');
 
-        $driver = Driver::where('email', 'moses.driver@example.com')->firstOrFail();
-        $this->assertFalse($driver->is_approved);
-        $this->assertSame('website', $driver->source);
-        $this->assertNotNull($driver->user_id);
-        $this->assertFalse($driver->user->is_active);
-        $this->assertTrue($driver->user->hasRole('delivery-person'));
-        $this->assertTrue(Hash::check('DriverPass123!', $driver->user->password));
-        Mail::assertSent(PartnerApplicationReceivedMail::class, fn (PartnerApplicationReceivedMail $mail): bool => $mail->hasTo('moses.driver@example.com'));
-        Storage::disk('local')->assertExists($driver->verification_document_path);
-
-        $this->post('/login', ['email' => 'moses.driver@example.com', 'password' => 'DriverPass123!'])
-            ->assertSessionHasErrors('email');
-
-        Role::findOrCreate('super-admin');
-        $admin = User::factory()->create();
-        $admin->assignRole('super-admin');
-        $this->actingAs($admin)->patch(route('admin.drivers.approve', $driver))->assertRedirect();
-        Mail::assertSent(PartnerApprovedMail::class, fn (PartnerApprovedMail $mail): bool => $mail->hasTo('moses.driver@example.com'));
-        $this->post(route('logout'));
-
-        $this->post('/login', ['email' => 'moses.driver@example.com', 'password' => 'DriverPass123!'])
-            ->assertRedirect(route('driver.dashboard'));
+        $this->assertDatabaseCount('drivers', 0);
+        $this->assertDatabaseMissing('users', ['email' => 'moses.driver@example.com']);
+        Mail::assertNothingSent();
     }
 
-    public function test_guest_can_upload_school_shopping_list_without_an_account(): void
+    public function test_guest_is_directed_to_security_assessment_instead_of_school_list_upload(): void
     {
         Mail::fake();
         Storage::fake('local');
-        $school = $this->createSchool();
-
-        $response = $this->post(route('website.upload-list.store'), [
+        $this->post(route('website.upload-list.store'), [
             'parent_name' => 'Sarah N.',
             'phone' => '+256700123456',
             'email' => 'sarah@example.test',
-            'school_id' => $school->id,
-            'learner_name' => 'Ariella',
-            'class_level' => 'P.5',
-            'delivery_preference' => 'school',
-            'notes' => 'Please quote books and toiletries first.',
+            'delivery_preference' => 'home',
+            'notes' => 'Please assess our site.',
             'shopping_list' => UploadedFile::fake()->create('school-list.pdf', 120, 'application/pdf'),
-        ]);
-
-        $shoppingList = ShoppingList::firstOrFail();
-
-        $response
-            ->assertRedirect(route('website.quote.show', $shoppingList->reference))
+        ])->assertRedirect('/#contact')
             ->assertSessionHas('status');
-
-        $this->assertSame('Sarah N.', $shoppingList->parent_name);
-        $this->assertSame($school->id, $shoppingList->school_id);
-        $this->assertSame($school->district_id, $shoppingList->district_id);
-        $this->assertSame($school->delivery_fee, $shoppingList->delivery_fee);
-        $this->assertSame(ShoppingList::SOURCE_UPLOAD, $shoppingList->source);
-        $this->assertNull($shoppingList->customer_user_id);
-        $this->assertSame('sarah@example.test', $shoppingList->email);
-        $this->assertSame(ShoppingList::STATUS_PENDING, $shoppingList->status);
-        $this->assertSame(ShoppingList::PAYMENT_UNPAID, $shoppingList->payment_status);
-        Mail::assertSent(OrderReceivedMail::class, fn (OrderReceivedMail $mail): bool => $mail->order->is($shoppingList)
-            && $mail->hasTo('sarah@example.test'));
-        Storage::disk('local')->assertExists($shoppingList->file_path);
+        $this->assertDatabaseCount('shopping_lists', 0);
+        Mail::assertNothingSent();
     }
 
     public function test_invoice_references_use_daily_number_sequence(): void
@@ -128,96 +86,33 @@ class OnboardingAndShoppingListFlowTest extends TestCase
         $this->assertSame("{$prefix}-1001", $second->reference);
     }
 
-    public function test_supplier_can_submit_onboarding_application(): void
+    public function test_public_supplier_application_is_redirected_to_contact(): void
     {
         Mail::fake();
-        Storage::fake('local');
-        District::create(['name' => 'Kampala', 'slug' => 'kampala', 'is_active' => true]);
 
-        $books = ProductCategory::create([
-            'name' => 'Books',
-            'slug' => 'books',
-            'is_active' => true,
-        ]);
-        $stationery = ProductCategory::create([
-            'name' => 'Stationery',
-            'slug' => 'stationery',
-            'is_active' => true,
-        ]);
-
-        $response = $this->post(route('website.suppliers.store'), [
-            'business_name' => 'Nakasero Scholastic Stores',
-            'contact_person' => 'Daniel K.',
-            'phone' => '+256701222333',
+        $this->post(route('website.suppliers.store'), [
+            'business_name' => 'Security Supplier',
             'email' => 'supply@example.test',
-            'district' => 'Kampala',
-            'password' => 'SupplierPass123!',
-            'password_confirmation' => 'SupplierPass123!',
-            'address' => 'Nakasero Market',
-            'product_category_ids' => [$books->id, $stationery->id],
-            'other_product_categories' => 'Mathematical sets',
-            'supply_capacity' => '300 orders per week',
-            'notes' => 'We can fulfil urgent stationery orders.',
             'verification_document' => UploadedFile::fake()->create('business-license.pdf', 90, 'application/pdf'),
-        ]);
+        ])->assertRedirect('/#contact');
 
-        $response
-            ->assertRedirect(route('website.suppliers'))
-            ->assertSessionHas('status');
-        Mail::assertSent(PartnerApplicationReceivedMail::class, fn (PartnerApplicationReceivedMail $mail): bool => $mail->hasTo('supply@example.test'));
-
-        $supplier = Supplier::firstOrFail();
-
-        $this->assertSame('website', $supplier->source);
-        $this->assertFalse($supplier->is_approved);
-        $this->assertFalse($supplier->is_active);
-        $this->assertNotNull($supplier->user_id);
-        $this->assertFalse($supplier->user->is_active);
-        $this->assertTrue(Hash::check('SupplierPass123!', $supplier->user->password));
-        $this->assertSame('Books, Stationery, Mathematical sets', $supplier->product_categories);
-        Storage::disk('local')->assertExists($supplier->verification_document_path);
-
-        $this->post('/login', ['email' => 'supply@example.test', 'password' => 'SupplierPass123!'])
-            ->assertSessionHasErrors('email');
-
-        Role::findOrCreate('super-admin');
-        $admin = User::factory()->create();
-        $admin->assignRole('super-admin');
-        $this->actingAs($admin)->patch(route('admin.suppliers.approve', $supplier))->assertRedirect();
-        Mail::assertSent(PartnerApprovedMail::class, fn (PartnerApprovedMail $mail): bool => $mail->hasTo('supply@example.test'));
-        $this->post(route('logout'));
-
-        $this->post('/login', ['email' => 'supply@example.test', 'password' => 'SupplierPass123!'])
-            ->assertRedirect(route('supplier.dashboard'));
+        $this->assertDatabaseCount('suppliers', 0);
+        $this->assertDatabaseMissing('users', ['email' => 'supply@example.test']);
+        Mail::assertNothingSent();
     }
 
-    public function test_supplier_verification_document_uses_configured_documents_disk(): void
+    public function test_public_supplier_document_is_not_stored(): void
     {
         Storage::fake('s3');
         config(['filesystems.documents_disk' => 's3']);
-        District::create(['name' => 'Kampala', 'slug' => 'kampala', 'is_active' => true]);
-
-        $category = ProductCategory::create([
-            'name' => 'Books',
-            'slug' => 'books',
-            'is_active' => true,
-        ]);
 
         $this->post(route('website.suppliers.store'), [
-            'business_name' => 'Kikuubo Stationers',
-            'contact_person' => 'Sarah K.',
-            'phone' => '+256701222444',
-            'email' => 'kikuubo@example.test',
-            'district' => 'Kampala',
-            'password' => 'SupplierPass123!',
-            'password_confirmation' => 'SupplierPass123!',
-            'product_category_ids' => [$category->id],
+            'email' => 'supplier@example.test',
             'verification_document' => UploadedFile::fake()->create('license.pdf', 90, 'application/pdf'),
-        ])->assertRedirect(route('website.suppliers'));
+        ])->assertRedirect('/#contact');
 
-        $supplier = Supplier::firstOrFail();
-
-        Storage::disk('s3')->assertExists($supplier->verification_document_path);
+        $this->assertDatabaseCount('suppliers', 0);
+        $this->assertCount(0, Storage::disk('s3')->allFiles());
     }
 
     public function test_admin_can_review_uploaded_shopping_list(): void
@@ -293,7 +188,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
         ]);
     }
 
-    public function test_customer_submits_cart_and_receives_ready_to_pay_invoice(): void
+    public function test_customer_submits_home_delivery_cart_and_receives_reviewed_invoice(): void
     {
         Role::findOrCreate('super-admin');
         $admin = User::factory()->create();
@@ -307,13 +202,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
             'is_approved' => true,
             'is_available' => true,
         ]);
-        $school = $this->createSchool([
-            'name' => 'Gayaza High School',
-            'slug' => 'gayaza-high-school-wakiso',
-            'location' => 'Gayaza High School reception',
-            'distance_from_warehouse_km' => 21,
-            'delivery_fee' => 15000,
-        ]);
+        $district = District::create(['name' => 'Wakiso', 'slug' => 'wakiso', 'is_active' => true]);
 
         $category = ProductCategory::create([
             'name' => 'Bags',
@@ -322,9 +211,9 @@ class OnboardingAndShoppingListFlowTest extends TestCase
         ]);
         $product = Product::create([
             'product_category_id' => $category->id,
-            'name' => 'School Backpack',
-            'slug' => 'school-backpack',
-            'sku' => 'EDK260900001',
+            'name' => 'Security Camera',
+            'slug' => 'security-camera',
+            'sku' => 'CAM260900001',
             'price' => 60000,
             'stock_quantity' => 10,
             'is_active' => true,
@@ -338,11 +227,10 @@ class OnboardingAndShoppingListFlowTest extends TestCase
             'parent_name' => 'Norah A.',
             'phone' => '+256700123456',
             'email' => 'norah@example.test',
-            'school_id' => $school->id,
-            'learner_name' => 'Sarah Nakato',
-            'class_level' => 'S2',
-            'delivery_preference' => 'school',
-            'notes' => 'Please deliver during school hours.',
+            'district_id' => $district->id,
+            'delivery_location' => 'Wakiso, Gayaza, House 12 near the trading centre',
+            'delivery_preference' => 'home',
+            'notes' => 'Please call before delivery.',
         ]);
 
         $shoppingList = ShoppingList::firstOrFail();
@@ -352,10 +240,11 @@ class OnboardingAndShoppingListFlowTest extends TestCase
         $this->assertSame($customer->id, $shoppingList->customer_user_id);
         $this->assertSame('norah@example.test', $shoppingList->email);
         $this->assertSame(120000, $shoppingList->items_subtotal);
-        $this->assertSame($school->id, $shoppingList->school_id);
-        $this->assertSame(15000, $shoppingList->delivery_fee);
-        $this->assertSame(135000, $shoppingList->estimated_total);
-        $this->assertSame(ShoppingList::STATUS_QUOTED, $shoppingList->status);
+        $this->assertNull($shoppingList->school_id);
+        $this->assertSame($district->id, $shoppingList->district_id);
+        $this->assertSame(0, $shoppingList->delivery_fee);
+        $this->assertSame(120000, $shoppingList->estimated_total);
+        $this->assertSame(ShoppingList::STATUS_REVIEWING, $shoppingList->status);
         $this->assertSame(2, $shoppingList->cart_items[0]['quantity']);
         $this->assertSame(ShoppingList::PAYMENT_UNPAID, $shoppingList->payment_status);
         $this->assertFalse(session()->has('cart'));
@@ -363,6 +252,8 @@ class OnboardingAndShoppingListFlowTest extends TestCase
         $this->actingAs($admin)
             ->patch(route('admin.invoices.update', $shoppingList), [
                 'status' => ShoppingList::STATUS_QUOTED,
+                'delivery_fee' => 15000,
+                'estimated_total' => 135000,
             ])->assertRedirect();
 
         $shoppingList->refresh();

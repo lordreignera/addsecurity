@@ -76,9 +76,7 @@ class InvoiceWorkflow
                 throw ValidationException::withMessages(['items' => 'Add at least one priced product before releasing this invoice.']);
             }
 
-            $fee = $invoice->source === ShoppingList::SOURCE_CART
-                ? (int) $invoice->delivery_fee
-                : (int) ($data['delivery_fee'] ?? $invoice->delivery_fee ?? 0);
+            $fee = (int) ($data['delivery_fee'] ?? $invoice->delivery_fee ?? 0);
             if ($invoice->payment_status !== ShoppingList::PAYMENT_UNPAID && $fee !== (int) $invoice->delivery_fee) {
                 throw ValidationException::withMessages(['delivery_fee' => 'The delivery fee is locked after payment starts.']);
             }

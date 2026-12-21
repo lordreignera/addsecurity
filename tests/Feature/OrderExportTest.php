@@ -72,7 +72,7 @@ class OrderExportTest extends TestCase
 
         $response->assertOk()->assertDownload();
         $csv = $response->streamedContent();
-        $this->assertStringContainsString('EduKit gross profit (UGX)', $csv);
+        $this->assertStringContainsString('AddSecurity Systems gross profit (UGX)', $csv);
         $this->assertStringContainsString('EDK-EXPORT-MATCH', $csv);
         $this->assertStringContainsString('Norah Export Customer', $csv);
         $this->assertStringContainsString('norah@example.test', $csv);

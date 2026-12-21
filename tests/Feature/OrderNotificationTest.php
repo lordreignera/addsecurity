@@ -50,7 +50,7 @@ class OrderNotificationTest extends TestCase
             'notifiable_id' => $admin->id,
         ]);
         $this->assertSame($admin->id, $push->sent[0]['user_id']);
-        $this->assertSame('New EduKit order', $push->sent[0]['payload']['title']);
+        $this->assertSame('New AddSecurity Systems order', $push->sent[0]['payload']['title']);
         $this->assertSame(route('admin.invoices.show', $order), $push->sent[0]['payload']['url']);
     }
 

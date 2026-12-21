@@ -32,9 +32,9 @@ class ProfileAndInventoryAlertTest extends TestCase
         $this->actingAs($admin)
             ->get(route('profile.show'))
             ->assertOk()
-            ->assertSee('Commerce')
-            ->assertSee('Partners & Schools')
-            ->assertSee('Monitoring & Analytics')
+            ->assertSee('Security operations')
+            ->assertSee('Fulfilment network')
+            ->assertSee('Access management')
             ->assertSee('Profile settings')
             ->assertSee(route('admin.dashboard'));
     }

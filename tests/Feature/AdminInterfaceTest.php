@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Product;
 use App\Models\Driver;
+use App\Models\SecurityInquiry;
 use App\Models\ShoppingList;
 use App\Models\User;
 use Carbon\Carbon;
@@ -16,14 +17,13 @@ class AdminInterfaceTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_login_page_uses_the_edukit_authentication_shell(): void
+    public function test_login_page_uses_the_addtech_authentication_shell(): void
     {
         $this->get(route('login'))
             ->assertOk()
             ->assertSee('Welcome back')
-            ->assertSee('Back to shop')
-            ->assertDontSee('Everything learners need, managed in one place.')
-            ->assertSee('/images/website/EDUKIT_STORE_logo2.png', false);
+            ->assertSee('Back to AddTech')
+            ->assertSee('/images/log.jpeg', false);
     }
 
     public function test_super_admin_dashboard_renders_real_management_sections(): void
@@ -47,12 +47,12 @@ class AdminInterfaceTest extends TestCase
             ->assertSee('Orders received')
             ->assertSee('Paid item revenue')
             ->assertSee('Action center')
-            ->assertSee('Orders & Fulfilment')
+            ->assertSee('Security operations')
             ->assertSee('Orders received')
             ->assertSee('Platform overview')
             ->assertSee('Recent orders')
-            ->assertSee('Search orders, products, schools, suppliers')
-            ->assertSee('Orders & Fulfilment')
+            ->assertSee('Search orders, products, suppliers and drivers')
+            ->assertSee('Security assessment requests')
             ->assertSee('View Website');
     }
 
@@ -202,27 +202,22 @@ class AdminInterfaceTest extends TestCase
             ->assertDontSee($unpaid->reference);
     }
 
-    public function test_new_list_action_queue_drills_into_pending_and_reviewing_uploads_only(): void
+    public function test_new_security_enquiry_action_queue_links_to_request_inbox(): void
     {
         $admin = $this->superAdmin();
-        $createUpload = fn (string $name, string $status) => ShoppingList::create([
-            'parent_name' => $name,
-            'phone' => '0700000011',
-            'source' => ShoppingList::SOURCE_UPLOAD,
-            'status' => $status,
-            'payment_status' => ShoppingList::PAYMENT_UNPAID,
-        ]);
-        $pending = $createUpload('Pending Upload Customer', ShoppingList::STATUS_PENDING);
-        $reviewing = $createUpload('Reviewing Upload Customer', ShoppingList::STATUS_REVIEWING);
-        $quoted = $createUpload('Priced Upload Customer', ShoppingList::STATUS_QUOTED);
+        $new = SecurityInquiry::create(['name' => 'New Customer', 'phone' => '0700000011', 'message' => 'Assess our home.']);
+        $contacted = SecurityInquiry::create(['name' => 'Contacted Customer', 'phone' => '0700000012', 'message' => 'Assess our office.']);
+        $contacted->forceFill(['status' => 'contacted'])->save();
 
         $this->actingAs($admin)
-            ->get(route('admin.shopping-lists.index', ['review_queue' => 1]))
+            ->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('Review queue: uploaded lists pending review or currently being reviewed.')
-            ->assertSee($pending->parent_name)
-            ->assertSee($reviewing->parent_name)
-            ->assertDontSee($quoted->parent_name);
+            ->assertSee('New security enquiries')
+            ->assertSee('Assessment requests awaiting a response.')
+            ->assertSee(route('admin.security-inquiries.index'), false)
+            ->assertSee($new->name)
+            ->assertSee($contacted->name)
+            ->assertViewHas('inquiryStats', fn (array $stats): bool => $stats['new'] === 1 && $stats['contacted'] === 1);
     }
 
     public function test_global_admin_search_only_returns_modules_the_user_can_access(): void

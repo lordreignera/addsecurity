@@ -80,7 +80,7 @@ class AdminInvoicePrintTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.invoices.print', $order))
             ->assertOk()
-            ->assertSee('/images/website/EDUKIT_STORE_logo2.png', false)
+            ->assertSee('/images/log.jpeg', false)
             ->assertSee('Order invoice &amp; fulfilment', false)
             ->assertSee('Customer Name')
             ->assertSee('+256700000000')

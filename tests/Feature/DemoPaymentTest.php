@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\District;
 use App\Models\Product;
 use App\Models\ShoppingList;
 use App\Mail\OrderPaidThankYouMail;
@@ -86,7 +87,7 @@ class DemoPaymentTest extends TestCase
         $this->assertTrue(\App\Support\PaymentMode::demoEnabled());
     }
 
-    public function test_guest_direct_checkout_completes_demo_payment_without_an_account(): void
+    public function test_guest_direct_checkout_creates_unpaid_home_delivery_order_for_review(): void
     {
         Mail::fake();
         config(['edukit.payment_mode' => 'demo', 'app.env' => 'testing']);
@@ -100,6 +101,7 @@ class DemoPaymentTest extends TestCase
             'unit_cost' => 30000, 'unit_price' => 45000,
             'occurred_at' => now()->toDateString(),
         ]);
+        $district = District::create(['name' => 'Kampala', 'slug' => 'kampala', 'is_active' => true]);
 
         $this->post(route('website.cart.store', $product), ['quantity' => 1, 'checkout' => '1'])
             ->assertRedirect(route('website.cart.index').'#order-details')
@@ -108,20 +110,21 @@ class DemoPaymentTest extends TestCase
         $this->post(route('website.cart.submit'), [
             'parent_name' => 'Direct Buyer', 'phone' => '+256700000001',
             'email' => 'direct.buyer@example.test',
-            'delivery_preference' => 'pickup',
+            'delivery_preference' => 'home',
+            'district_id' => $district->id,
+            'delivery_location' => 'Kampala, Nakasero, Plot 1',
         ])->assertRedirect();
 
         $invoice = ShoppingList::firstOrFail();
-        $this->assertSame(ShoppingList::PAYMENT_PAID, $invoice->fresh()->payment_status);
+        $this->assertSame(ShoppingList::PAYMENT_UNPAID, $invoice->fresh()->payment_status);
+        $this->assertSame(ShoppingList::STATUS_REVIEWING, $invoice->fresh()->status);
         $this->assertNull($invoice->fresh()->customer_user_id);
         $this->assertSame('direct.buyer@example.test', $invoice->fresh()->email);
-        $this->assertSame('demo', $invoice->fresh()->payment_provider);
-        $this->assertSame(1, $product->fresh()->stock_quantity);
+        $this->assertNull($invoice->fresh()->payment_provider);
+        $this->assertSame(2, $product->fresh()->stock_quantity);
         $this->assertSame(1, $invoice->lineItems()->first()->fresh()->quantity);
-        $this->assertSame(15000.0, (float) $invoice->lineItems()->first()->fresh()->profit_total);
-        $this->assertSame(1, $invoice->paymentAttempts()->count());
-        Mail::assertSent(OrderPaidThankYouMail::class, fn (OrderPaidThankYouMail $mail): bool => $mail->order->is($invoice)
-            && $mail->hasTo('direct.buyer@example.test'));
+        $this->assertSame(0, $invoice->paymentAttempts()->count());
+        Mail::assertNotSent(OrderPaidThankYouMail::class);
         Mail::assertSent(OrderReceivedMail::class, fn (OrderReceivedMail $mail): bool => $mail->order->is($invoice)
             && $mail->hasTo('direct.buyer@example.test'));
         $this->assertFalse(session()->has('cart'));
