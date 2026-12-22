@@ -4,11 +4,6 @@
 
         <x-validation-errors class="mb-5" />
 
-        <div class="mb-5 rounded-lg border border-red-100 bg-red-50 px-4 py-3 text-xs leading-5 text-slate-700">
-            <p class="font-extrabold text-slate-900">Staff use this same sign-in page.</p>
-            <p>After sign-in, admins and super admins go to the admin dashboard. Other staff are taken to the workspace for their role.</p>
-        </div>
-
         @session('status')
             <div class="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">{{ $value }}</div>
         @endsession

@@ -66,7 +66,7 @@ Route::post('/for-suppliers', fn () => redirect('/#contact'))->middleware('throt
 Route::get('/for-drivers', fn () => redirect('/#contact'))->name('website.drivers');
 Route::post('/for-drivers', fn () => redirect('/#contact'))->middleware('throttle:5,1')->name('website.drivers.store');
 Route::view('/join', 'website.join')->name('website.join');
-Route::get('/register', fn () => redirect()->route('website.join'));
+Route::get('/register', fn () => redirect()->route('login'));
 Route::redirect('/help', '/#contact')->name('website.help');
 
 Route::middleware([

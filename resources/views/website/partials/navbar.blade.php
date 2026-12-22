@@ -7,8 +7,6 @@
                 <a href="{{ route('website.track-order') }}" class="inline-flex items-center gap-1 hover:underline"><x-ui.icon name="map-pin" size="size-3.5" /> Track order</a>
                 <span aria-hidden="true" class="text-white/50">|</span>
                 <a href="{{ route('website.home') }}#contact" class="inline-flex items-center gap-1 hover:underline"><x-ui.icon name="phone" size="size-3.5" /> Help &amp; support</a>
-                <span aria-hidden="true" class="text-white/50">|</span>
-                <a href="{{ route('login') }}" class="hover:underline">Staff sign in</a>
             </nav>
         </div>
     </div>
@@ -37,7 +35,6 @@
                         <a href="{{ route('login') }}" class="rounded-lg bg-red-700 px-3 py-2.5 text-center font-bold text-white hover:bg-red-800">Sign in</a>
                         <a href="{{ route('customer.register') }}" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">Create account</a>
                     @endauth
-                    <a href="{{ route('login') }}" class="rounded-lg px-3 py-2.5 font-semibold text-red-700 hover:bg-red-50">Staff sign in · Admin dashboard</a>
                     <a href="{{ route('website.track-order') }}" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">Track an order</a>
                 </div>
             </details>
