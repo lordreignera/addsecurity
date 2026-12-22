@@ -80,6 +80,7 @@ class ShoppingList extends Model
         'status',
         'estimated_total',
         'payment_status',
+        'checkout_method',
         'payment_provider',
         'payment_reference',
         'payment_exception',
@@ -215,6 +216,16 @@ class ShoppingList extends Model
         ];
     }
 
+    public static function checkoutMethods(): array
+    {
+        return [
+            'momo' => 'Mobile Money',
+            'cod' => 'Cash on Delivery',
+            'quotation' => 'Request a Quotation',
+            'online' => 'Online payment',
+        ];
+    }
+
     public static function deliveryStatuses(): array
     {
         return [
@@ -251,6 +262,23 @@ class ShoppingList extends Model
 
         if ($this->status === self::STATUS_CANCELLED) {
             return 'cancelled';
+        }
+
+        if ($this->checkout_method === 'cod' && $this->payment_status !== self::PAYMENT_PAID) {
+            if ($this->driver_reached_at) {
+                return 'awaiting_payment';
+            }
+            if ($this->driver_started_at) {
+                return 'in_transit';
+            }
+            if ($this->assigned_driver_id && $this->packed_at) {
+                return 'ready_for_delivery';
+            }
+            if ($this->packed_at) {
+                return 'packed';
+            }
+
+            return 'ready_to_pack';
         }
 
         if ($this->payment_status !== self::PAYMENT_PAID) {
@@ -307,12 +335,16 @@ class ShoppingList extends Model
 
     public function fulfilmentStatusLabel(): string
     {
+        if ($this->checkout_method === 'cod' && $this->deliveryStatus() === 'awaiting_payment') {
+            return 'Awaiting COD Collection';
+        }
+
         return self::deliveryStatuses()[$this->deliveryStatus()] ?? ucfirst($this->deliveryStatus());
     }
 
     public static function nextReference(): string
     {
-        $prefix = 'EDK-'.now()->format('ymd');
+        $prefix = 'ADS-'.now()->format('ymd');
         $latestSequence = self::where('reference', 'like', "{$prefix}-%")
             ->pluck('reference')
             ->map(function (?string $reference) use ($prefix): ?int {

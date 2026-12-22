@@ -134,6 +134,7 @@ class CartController extends Controller
             'phone' => ['required', 'string', 'min:7', 'max:40', 'regex:/^[0-9+\\s().-]+$/', new UgandaMobileMoneyNumber],
             'email' => ['required', 'email', 'max:255'],
             'notes' => ['nullable', 'string', 'max:2000'],
+            'checkout_method' => ['nullable', 'in:momo,cod,quotation'],
         ] + $delivery->validationRules());
         $data['email'] = Str::lower(trim($data['email']));
 
@@ -198,7 +199,8 @@ class CartController extends Controller
 
         $itemsSubtotal = $items->sum('line_total');
 
-        $shoppingList = DB::transaction(function () use ($data, $items, $itemsSubtotal): ShoppingList {
+        $method = $data['checkout_method'] ?? 'momo';
+        $shoppingList = DB::transaction(function () use ($data, $items, $itemsSubtotal, $method): ShoppingList {
             $shoppingList = ShoppingList::create($data + [
                 // Guest checkout remains open; only link orders directly when a customer account is signed in.
                 'customer_user_id' => auth()->user()?->hasRole('customer') ? auth()->id() : null,
@@ -207,9 +209,11 @@ class CartController extends Controller
                 'cart_items' => $items->all(),
                 'items_subtotal' => $itemsSubtotal,
                 'estimated_total' => $itemsSubtotal + $data['delivery_fee'],
-                'status' => ShoppingList::STATUS_QUOTED,
+                'checkout_method' => $method,
+                'payment_provider' => $method === 'momo' ? 'mobile_money' : ($method === 'cod' ? 'cash_on_delivery' : null),
+                'status' => $method === 'quotation' ? ShoppingList::STATUS_PENDING : ShoppingList::STATUS_QUOTED,
                 'payment_status' => ShoppingList::PAYMENT_UNPAID,
-                'reviewed_at' => now(),
+                'reviewed_at' => $method === 'quotation' ? null : now(),
             ]);
 
             $shoppingList->lineItems()->createMany($items->map(fn (array $item): array => [
@@ -236,9 +240,15 @@ class CartController extends Controller
         InvoiceAccess::grant($shoppingList);
         $notifications->orderReceived($shoppingList);
 
+        $message = match ($method) {
+            'momo' => 'Order placed. Use the Mobile Money instructions on the order page; payment remains pending until our team verifies it.',
+            'cod' => 'Order placed for Cash on Delivery. Pay the delivery team when your order arrives.',
+            default => 'Quotation requested. Our team will review your items and contact you with the confirmed quote.',
+        };
+
         return redirect()
             ->route('website.quote.show', $shoppingList->reference)
-            ->with('status', 'Your invoice is ready. Review the order total and continue to payment.');
+            ->with('status', $message);
     }
 
     public function quote(string $reference): View

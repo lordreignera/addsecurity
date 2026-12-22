@@ -29,7 +29,7 @@
                     @include('admin.invoices.partials.status-badges', ['invoice' => $invoice])
                 </div>
                 <dl class="mt-4 grid gap-x-6 gap-y-3 border-t border-slate-100 pt-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
-                    <div><dt class="text-xs font-semibold text-slate-500">Mobile Money phone</dt><dd class="mt-0.5 font-bold text-slate-900">{{ $invoice->phone }}</dd></div>
+                    <div><dt class="text-xs font-semibold text-slate-500">Contact phone</dt><dd class="mt-0.5 font-bold text-slate-900">{{ $invoice->phone }}</dd></div>
                     <div><dt class="text-xs font-semibold text-slate-500">Email</dt><dd class="mt-0.5 break-all font-medium text-slate-900">{{ $invoice->email ?: 'Not provided' }}</dd></div>
                     <div><dt class="text-xs font-semibold text-slate-500">Delivery type</dt><dd class="mt-0.5 font-medium text-slate-900">{{ $invoice->delivery_preference === 'home' ? 'Home delivery' : ucfirst($invoice->delivery_preference) }}</dd></div>
                     <div><dt class="text-xs font-semibold text-slate-500">District</dt><dd class="mt-0.5 font-medium text-slate-900">{{ $invoice->district?->name ?? 'Not specified' }}</dd></div>
@@ -113,6 +113,20 @@
                 </div>
 
                 @include('admin.invoices.partials.review-form', ['invoice' => $invoice, 'statuses' => $statuses, 'drivers' => $drivers])
+
+                @if (in_array($invoice->checkout_method, ['momo', 'cod'], true) && $invoice->status === \App\Models\ShoppingList::STATUS_QUOTED && $invoice->payment_status !== \App\Models\ShoppingList::PAYMENT_PAID)
+                    <form method="POST" action="{{ route('admin.invoices.confirm-manual-payment', $invoice) }}" class="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4">
+                        @csrf
+                        @method('PATCH')
+                        <h3 class="font-black text-amber-950">Confirm {{ $invoice->checkout_method === 'cod' ? 'cash collected on delivery' : 'Mobile Money payment' }}</h3>
+                        <p class="mt-1 text-xs leading-5 text-amber-900">Only submit after checking that the full UGX {{ number_format($invoice->estimated_total) }} has actually been received. Confirming records payment and allocates inventory for fulfilment.</p>
+                        <label class="mt-3 block text-xs font-bold text-amber-950" for="payment_reference">{{ $invoice->checkout_method === 'cod' ? 'Receipt / collection reference' : 'Mobile Money transaction reference' }}</label>
+                        <input id="payment_reference" name="payment_reference" required maxlength="160" class="mt-1 w-full rounded border-amber-300 text-sm" value="{{ old('payment_reference') }}">
+                        @error('payment_reference') <p class="mt-1 text-xs text-red-700">{{ $message }}</p> @enderror
+                        <label class="mt-3 flex items-start gap-2 text-xs font-semibold text-amber-950"><input type="checkbox" name="payment_received" value="1" required class="mt-0.5 rounded border-amber-400 text-red-600 focus:ring-red-600"><span>I verified receipt of the full payment.</span></label>
+                        <button class="mt-3 rounded bg-red-700 px-4 py-2 text-sm font-bold text-white hover:bg-red-800">Confirm payment received</button>
+                    </form>
+                @endif
 
                 @if ($invoice->driver_started_at)
                     <div class="mt-6 rounded border border-red-200 bg-red-50 p-4 text-sm text-red-900">

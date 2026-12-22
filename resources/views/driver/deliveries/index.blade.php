@@ -96,6 +96,18 @@
                                     </form>
                                 @elseif ($journeyStatus === 'awaiting_customer_confirmation')
                                     <div class="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">You have marked arrival. Ask the customer to review the items and confirm receipt.</div>
+                                @elseif ($journeyStatus === 'awaiting_payment' && $delivery->checkout_method === 'cod' && $delivery->driver_reached_at)
+                                    <form method="POST" action="{{ route('driver.deliveries.collect-cash', $delivery) }}" class="space-y-3 rounded-md border border-amber-200 bg-amber-50 p-4">
+                                        @csrf
+                                        @method('PATCH')
+                                        <p class="text-sm font-bold text-amber-950">Cash on Delivery: collect UGX {{ number_format($delivery->estimated_total ?? 0) }} before handing over the order.</p>
+                                        <label class="block text-xs font-bold text-amber-950" for="payment_reference_{{ $delivery->id }}">Receipt / collection reference</label>
+                                        <input id="payment_reference_{{ $delivery->id }}" name="payment_reference" required maxlength="160" class="w-full rounded border-amber-300 text-sm">
+                                        <label class="flex items-start gap-2 text-xs font-semibold text-amber-950"><input type="checkbox" name="payment_received" value="1" required class="mt-0.5 rounded border-amber-400 text-red-600"><span>I collected the full amount in cash.</span></label>
+                                        <button class="w-full rounded-md bg-red-700 px-4 py-3 text-sm font-bold text-white hover:bg-red-800">Record cash and notify customer</button>
+                                    </form>
+                                @elseif ($journeyStatus === 'awaiting_customer_confirmation')
+                                    <div class="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">Payment is confirmed. Ask the customer to review the items and confirm receipt.</div>
                                 @elseif ($journeyStatus === 'ready_to_pack')
                                     <div class="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">AddSecurity Systems is checking and packing this order. You can start the trip once it is marked packed.</div>
                                 @elseif ($delivery->payment_exception)

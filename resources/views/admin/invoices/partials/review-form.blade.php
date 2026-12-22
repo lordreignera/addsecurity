@@ -21,6 +21,18 @@
     @if ($invoice->source === \App\Models\ShoppingList::SOURCE_CART)
         @include('admin.invoices.partials.summary', ['invoice' => $invoice])
 
+        @if ($invoice->checkout_method === 'quotation' && $invoice->payment_status === \App\Models\ShoppingList::PAYMENT_UNPAID)
+            <div class="mt-4">
+                <label class="text-sm font-medium text-gray-700" for="checkout_method">Payment option to offer with this quote</label>
+                <select id="checkout_method" name="checkout_method" class="mt-1 w-full rounded border-gray-300 text-sm focus:border-red-600 focus:ring-red-600">
+                    <option value="momo" @selected(old('checkout_method', 'momo') === 'momo')>Mobile Money (MTN MoMo / Airtel Money)</option>
+                    <option value="cod" @selected(old('checkout_method') === 'cod')>Cash on Delivery</option>
+                </select>
+                @error('checkout_method') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                <p class="mt-1 text-xs text-gray-500">Choose the agreed method before moving the request to Ready for Payment.</p>
+            </div>
+        @endif
+
         <div class="rounded border border-red-100 bg-red-50 p-4 text-sm text-red-950">
             <p class="font-bold">Confirm the home delivery fee before payment.</p>
             <p class="mt-1 text-xs leading-5 text-red-800">Update this order’s delivery fee after checking the customer’s address and delivery requirements.</p>

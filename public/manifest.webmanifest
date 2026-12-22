@@ -1,8 +1,8 @@
 {
-    "name": "AddTech",
-    "short_name": "AddTech",
+    "name": "AddSecurity Systems",
+    "short_name": "AddSecurity",
     "id": "/",
-    "description": "Electronics, gadgets and security systems delivered across Uganda.",
+    "description": "Intelligent security and automation solutions from AddSecurity Systems.",
     "start_url": "/",
     "scope": "/",
     "display": "standalone",
@@ -12,10 +12,16 @@
     "categories": ["business", "productivity"],
     "icons": [
         {
-            "src": "/images/log.jpeg",
-            "sizes": "1280x400",
-            "type": "image/jpeg",
+            "src": "/images/website/addsecurity-app-icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
             "purpose": "any"
+        },
+        {
+            "src": "/images/website/addsecurity-app-icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "maskable"
         }
     ]
 }

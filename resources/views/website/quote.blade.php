@@ -62,7 +62,7 @@
                 <h2 class="text-lg font-black text-[#111111]">Delivery details</h2>
                 <dl class="mt-4 grid gap-4 text-sm sm:grid-cols-2">
                     <div><dt class="font-bold text-slate-500">Name</dt><dd class="mt-1 text-slate-950">{{ $shoppingList->parent_name }}</dd></div>
-                    <div><dt class="font-bold text-slate-500">Mobile Money phone</dt><dd class="mt-1 text-slate-950">{{ $shoppingList->phone }}</dd></div>
+                    <div><dt class="font-bold text-slate-500">Contact phone</dt><dd class="mt-1 text-slate-950">{{ $shoppingList->phone }}</dd></div>
                     <div><dt class="font-bold text-slate-500">Order email</dt><dd class="mt-1 break-all text-slate-950" aria-label="Order email partially hidden for privacy">{{ $maskedOrderEmail }}</dd></div>
                     <div><dt class="font-bold text-slate-500">District</dt><dd class="mt-1 text-slate-950">{{ $shoppingList->district?->name ?? $shoppingList->school?->district?->name ?? '-' }}</dd></div>
                     <div><dt class="font-bold text-slate-500">Delivery</dt><dd class="mt-1 text-slate-950">{{ $shoppingList->delivery_preference === 'home' ? 'Home delivery' : ucfirst($shoppingList->delivery_preference) }}</dd></div>
@@ -109,7 +109,7 @@
         </div>
 
         <aside class="h-fit rounded-md border border-[#e5e5e5] bg-white p-5 shadow-sm">
-            <h2 class="text-lg font-black text-[#111111]">{{ $shoppingList->payment_status === \App\Models\ShoppingList::PAYMENT_PAID ? 'Order summary' : 'Review your payment' }}</h2>
+            <h2 class="text-lg font-black text-[#111111]">{{ $shoppingList->checkout_method === 'quotation' ? 'Quotation request' : ($shoppingList->payment_status === \App\Models\ShoppingList::PAYMENT_PAID ? 'Order summary' : 'Review your payment') }}</h2>
             <p class="mt-1 text-xs text-slate-500">{{ $shoppingList->customer_user_id && auth()->id() === $shoppingList->customer_user_id ? 'This order is also available in your account.' : ($shoppingList->payment_status === \App\Models\ShoppingList::PAYMENT_PAID ? 'Keep this order page open on this device for now.' : 'Check the items and quantities before paying.') }}</p>
             <div class="mt-4 divide-y divide-slate-100 border-y border-slate-100 text-sm">
                 @foreach ($payableItems as $item)
@@ -187,7 +187,25 @@
                 </p>
             @endif
 
-            @if ($shoppingList->status === \App\Models\ShoppingList::STATUS_QUOTED && $shoppingList->estimated_total && $shoppingList->payment_status !== \App\Models\ShoppingList::PAYMENT_PAID && (\App\Support\PaymentMode::demoEnabled() || config('services.online_payment_provider', 'pesapal') === 'flutterwave'))
+            @if ($shoppingList->checkout_method === 'quotation' && $shoppingList->status !== \App\Models\ShoppingList::STATUS_QUOTED)
+                <div role="status" class="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-950">
+                    <h3 class="font-black">Quotation requested</h3>
+                    <p class="mt-1 text-xs leading-5">Our team will review your request and confirm the final item and delivery charges. We will contact you using {{ $shoppingList->phone }}. No payment is due yet.</p>
+                </div>
+            @elseif ($shoppingList->checkout_method === 'cod' && $shoppingList->payment_status !== \App\Models\ShoppingList::PAYMENT_PAID)
+                <div role="status" class="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-950">
+                    <h3 class="font-black">Cash on Delivery</h3>
+                    <p class="mt-1 text-xs leading-5">Your order is recorded. Pay the delivery team when the order arrives. The order will remain unpaid until AddSecurity confirms collection.</p>
+                    <a class="mt-3 inline-flex font-bold text-red-700 underline" href="https://wa.me/256780735606?text={{ rawurlencode('Hello AddSecurity Systems, I have a Cash on Delivery order '.$shoppingList->reference) }}" target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>
+                </div>
+            @elseif ($shoppingList->checkout_method === 'momo' && $shoppingList->payment_status !== \App\Models\ShoppingList::PAYMENT_PAID)
+                <div role="status" class="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-950">
+                    <h3 class="font-black">Pay by Mobile Money</h3>
+                    <p class="mt-2 text-xs leading-5">Send the exact total of <strong>UGX {{ number_format($shoppingList->estimated_total) }}</strong> to one of these merchant accounts:</p>
+                    <ul class="mt-2 list-disc pl-5 text-xs leading-5"><li>MTN MoMo merchant code: <strong>226850</strong></li><li>Airtel Money: <strong>0702682187</strong></li></ul>
+                    <p class="mt-2 text-xs leading-5">Use order reference <strong>{{ $shoppingList->reference }}</strong> as the payment reason, then share the transaction reference with us on <a class="font-bold text-red-700 underline" href="https://wa.me/256780735606?text={{ rawurlencode('Hello AddSecurity Systems, I paid for order '.$shoppingList->reference.'. My Mobile Money transaction reference is: ') }}" target="_blank" rel="noopener noreferrer">WhatsApp +256 780 735606</a>. We verify receipts before marking an order paid or preparing it for delivery.</p>
+                </div>
+            @elseif ($shoppingList->status === \App\Models\ShoppingList::STATUS_QUOTED && $shoppingList->estimated_total && $shoppingList->payment_status !== \App\Models\ShoppingList::PAYMENT_PAID && (\App\Support\PaymentMode::demoEnabled() || config('services.online_payment_provider', 'pesapal') === 'flutterwave'))
                 <form method="POST" action="{{ route('website.quote.pay', $shoppingList->reference) }}" class="mt-5">
                     @csrf
                     <label class="mb-3 flex items-start gap-2 text-xs font-semibold text-slate-700">
@@ -200,7 +218,7 @@
                     @endif
                     <button class="flex w-full justify-center rounded-lg bg-red-600 px-5 py-3 text-sm font-black text-white hover:bg-red-700">{{ \App\Support\PaymentMode::demoEnabled() ? 'Complete demo payment' : 'Pay securely online' }}</button>
                 </form>
-            @elseif ($shoppingList->status === \App\Models\ShoppingList::STATUS_QUOTED && $shoppingList->estimated_total && $shoppingList->payment_status !== \App\Models\ShoppingList::PAYMENT_PAID && config('services.online_payment_provider', 'pesapal') === 'pesapal')
+            @elseif ($shoppingList->checkout_method !== 'momo' && $shoppingList->checkout_method !== 'cod' && $shoppingList->status === \App\Models\ShoppingList::STATUS_QUOTED && $shoppingList->estimated_total && $shoppingList->payment_status !== \App\Models\ShoppingList::PAYMENT_PAID && config('services.online_payment_provider', 'pesapal') === 'pesapal')
                 <div role="status" class="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
                     <h3 class="font-black">Pesapal payment is not available yet</h3>
                     <p class="mt-1 text-xs leading-5">Pesapal is the planned payment provider, but merchant setup is still pending. You can review this invoice; no payment has been requested or collected. We’ll enable online payment here once checkout is configured.</p>

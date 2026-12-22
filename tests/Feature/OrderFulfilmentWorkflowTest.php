@@ -42,7 +42,7 @@ class OrderFulfilmentWorkflowTest extends TestCase
             ->assertSee('I confirm the available quantities above are packed and ready.')
             ->assertSee('Unavailable qty')
             ->assertSee('Confirm packing &amp; assign driver', false)
-            ->assertSee('Mobile Money phone')
+            ->assertSee('Contact phone')
             ->assertSee('data-availability-select', false)
             ->assertSee('data-shortage-fields', false)
             ->assertSee('data-shortage-fields style="display: none;"', false)
@@ -52,7 +52,7 @@ class OrderFulfilmentWorkflowTest extends TestCase
 
         $this->assertLessThan(
             strpos($response->getContent(), 'data-packing-form'),
-            strpos($response->getContent(), 'Mobile Money phone'),
+            strpos($response->getContent(), 'Contact phone'),
             'Customer contact details should appear before the fulfilment form.',
         );
     }

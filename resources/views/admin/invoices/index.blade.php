@@ -104,7 +104,7 @@
                                     </td>
                                     <td class="px-5 py-4">
                                         <p class="font-semibold text-gray-950">{{ $invoice->parent_name }}</p>
-                                        <p class="text-xs text-gray-500">MoMo: {{ $invoice->phone }}</p>
+                                        <p class="text-xs text-gray-500">Contact: {{ $invoice->phone }}</p>
                                         <p class="mt-1 text-xs text-gray-500">{{ $invoice->district?->name ?? 'Delivery address pending' }}</p>
                                     </td>
                                     <td class="px-5 py-4 text-gray-600">{{ $invoice->assignedDriver?->name ?? '-' }}</td>

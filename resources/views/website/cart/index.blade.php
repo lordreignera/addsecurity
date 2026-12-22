@@ -111,12 +111,7 @@
 
                     <form method="POST" action="{{ route('website.cart.submit') }}" class="mt-5 grid gap-4 sm:grid-cols-2">
                         @csrf
-                        @if (! \App\Support\PaymentMode::demoEnabled() && config('services.online_payment_provider', 'pesapal') === 'pesapal')
-                            <div role="status" class="sm:col-span-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
-                                <p class="font-black">Pesapal payment setup is still pending</p>
-                                <p class="mt-1 text-xs leading-5">Online payment setup is pending. Submitting this form records your order without charging you. Our team will confirm the delivery charge and payment steps.</p>
-                            </div>
-                        @elseif (\App\Support\PaymentMode::demoEnabled())
+                        @if (\App\Support\PaymentMode::demoEnabled())
                             <div role="status" class="sm:col-span-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
                                 <p class="font-black">Demo payment mode</p>
                                 <p class="mt-1 text-xs leading-5">Test orders may be marked paid automatically, but no real money is collected.</p>
@@ -138,9 +133,9 @@
                             @error('parent_name') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
                         <div>
-                            <label for="phone" class="text-sm font-bold text-slate-700">Mobile Money phone number</label>
+                            <label for="phone" class="text-sm font-bold text-slate-700">Contact phone number</label>
                             <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" value="{{ old('phone') }}" placeholder="07xx xxx xxx or +256..." required class="mt-1 w-full rounded-md border-[#e5e5e5] text-sm focus:border-red-600 focus:ring-red-600">
-                            <p class="mt-1 text-xs leading-5 text-slate-500">Enter the active MTN MoMo or Airtel Money number you intend to pay with. It is saved on this order; the system does not verify wallet ownership until payment.</p>
+                            <p class="mt-1 text-xs leading-5 text-slate-500">We will use this number to coordinate delivery or payment.</p>
                             @error('phone') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
                         <div>
@@ -150,13 +145,35 @@
                             @error('email') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
                         <x-website.home-delivery-fields :districts="$districts" />
+                        <fieldset class="sm:col-span-2">
+                            <legend class="text-sm font-bold text-slate-700">How would you like to proceed?</legend>
+                            <div class="mt-2 grid gap-3 sm:grid-cols-3">
+                                <label class="cursor-pointer rounded-lg border border-slate-200 p-3 has-[:checked]:border-red-600 has-[:checked]:bg-red-50">
+                                    <input type="radio" name="checkout_method" value="momo" @checked(old('checkout_method', 'momo') === 'momo') required class="text-red-600 focus:ring-red-600">
+                                    <span class="ml-1 text-sm font-black">Mobile Money</span>
+                                    <span class="mt-1 block text-xs leading-5 text-slate-600">Pay using MTN MoMo or Airtel Money. We verify payment before fulfilment.</span>
+                                </label>
+                                <label class="cursor-pointer rounded-lg border border-slate-200 p-3 has-[:checked]:border-red-600 has-[:checked]:bg-red-50">
+                                    <input type="radio" name="checkout_method" value="cod" @checked(old('checkout_method') === 'cod') class="text-red-600 focus:ring-red-600">
+                                    <span class="ml-1 text-sm font-black">Cash on Delivery</span>
+                                    <span class="mt-1 block text-xs leading-5 text-slate-600">Place the order now and pay the delivery team when it arrives.</span>
+                                </label>
+                                <label class="cursor-pointer rounded-lg border border-slate-200 p-3 has-[:checked]:border-red-600 has-[:checked]:bg-red-50">
+                                    <input type="radio" name="checkout_method" value="quotation" @checked(old('checkout_method') === 'quotation') class="text-red-600 focus:ring-red-600">
+                                    <span class="ml-1 text-sm font-black">Request a Quotation</span>
+                                    <span class="mt-1 block text-xs leading-5 text-slate-600">Ask our team to review your items and confirm the final quote before payment.</span>
+                                </label>
+                            </div>
+                            @error('checkout_method') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                            <p class="mt-2 text-xs leading-5 text-slate-500">MTN MoMo merchant code: <strong>226850</strong>. Airtel Money: <strong>0702682187</strong>. WhatsApp help: <a class="font-bold text-red-700 underline" href="https://wa.me/256780735606" target="_blank" rel="noopener noreferrer">+256 780 735606</a>.</p>
+                        </fieldset>
                         <div class="sm:col-span-2">
                             <label for="notes" class="text-sm font-bold text-slate-700">Notes</label>
                             <textarea id="notes" name="notes" rows="3" class="mt-1 w-full rounded-md border-[#e5e5e5] text-sm focus:border-red-600 focus:ring-red-600">{{ old('notes') }}</textarea>
                         </div>
                         <div class="flex flex-col gap-2 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                            <p class="text-xs leading-5 text-slate-500">Your invoice is created now. Review the total and continue to payment on the next screen.</p>
-                            <button class="inline-flex min-h-12 justify-center rounded-lg bg-[#111111] px-5 py-3 text-sm font-bold text-white hover:bg-red-700">{{ $checkoutNow ? 'Continue to payment' : 'Checkout and pay' }}</button>
+                            <p class="text-xs leading-5 text-slate-500">Choose Mobile Money, Cash on Delivery or a quotation request above.</p>
+                            <button class="inline-flex min-h-12 justify-center rounded-lg bg-[#111111] px-5 py-3 text-sm font-bold text-white hover:bg-red-700">{{ $checkoutNow ? 'Place order' : 'Continue' }}</button>
                         </div>
                     </form>
                 </div>

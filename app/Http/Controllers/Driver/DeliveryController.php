@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Driver;
 use App\Http\Controllers\Controller;
 use App\Models\ShoppingList;
 use App\Services\OrderNotificationService;
+use App\Services\ManualOrderPaymentService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,7 +30,7 @@ class DeliveryController extends Controller
                     ->orWhere('parent_name', 'like', "%{$search}%")
                     ->orWhere('phone', 'like', "%{$search}%");
             }))
-            ->when($status === 'ready', fn ($query) => $query->where('payment_status', ShoppingList::PAYMENT_PAID)->where('status', ShoppingList::STATUS_QUOTED)->whereNotNull('packed_at')->whereNull('payment_exception')->whereNull('driver_started_at')->whereNull('customer_received_at'))
+            ->when($status === 'ready', fn ($query) => $query->where(fn ($payment) => $payment->where('payment_status', ShoppingList::PAYMENT_PAID)->orWhere(fn ($cod) => $cod->where('checkout_method', 'cod')->where('payment_status', ShoppingList::PAYMENT_UNPAID)))->where('status', ShoppingList::STATUS_QUOTED)->whereNotNull('packed_at')->whereNull('payment_exception')->whereNull('driver_started_at')->whereNull('customer_received_at'))
             ->when($status === 'waiting', fn ($query) => $query->where('payment_status', '!=', ShoppingList::PAYMENT_PAID)->whereNull('customer_received_at')->whereNull('delivery_confirmed_at'))
             ->when($status === 'in_transit', fn ($query) => $query->whereNotNull('driver_started_at')->whereNull('driver_reached_at')->whereNull('customer_received_at')->whereNull('delivery_confirmed_at'))
             ->when($status === 'reached', fn ($query) => $query->whereNotNull('driver_reached_at')->whereNull('customer_received_at')->whereNull('delivery_confirmed_at'))
@@ -97,6 +98,22 @@ class DeliveryController extends Controller
         return back()->with('status', 'Arrival recorded. The customer can now confirm receipt of the items.');
     }
 
+    public function collectCash(Request $request, ShoppingList $shoppingList, ManualOrderPaymentService $payments): RedirectResponse
+    {
+        $this->authorizeDriver($shoppingList);
+        if ($shoppingList->checkout_method !== 'cod' || ! $shoppingList->driver_reached_at) {
+            return back()->withErrors(['payment' => 'Cash can only be recorded for a Cash on Delivery order after arrival.']);
+        }
+
+        $data = $request->validate([
+            'payment_reference' => ['required', 'string', 'max:160'],
+            'payment_received' => ['accepted'],
+        ]);
+        $payments->confirm($shoppingList, trim($data['payment_reference']), (int) auth()->id());
+
+        return back()->with('status', 'Cash collection recorded. Ask the customer to check the items and confirm receipt.');
+    }
+
     private function authorizeDriver(ShoppingList $shoppingList): void
     {
         $driver = auth()->user()->driver;
@@ -107,7 +124,7 @@ class DeliveryController extends Controller
 
     private function validateJourneyOrder(ShoppingList $shoppingList): ?string
     {
-        if ($shoppingList->payment_status !== ShoppingList::PAYMENT_PAID) {
+        if ($shoppingList->payment_status !== ShoppingList::PAYMENT_PAID && $shoppingList->checkout_method !== 'cod') {
             return 'The customer payment must be verified before starting delivery.';
         }
 

@@ -22,7 +22,7 @@ class DashboardController extends Controller
         $stats = [
             'assigned' => (clone $deliveries)->count(),
             'pending' => (clone $deliveries)->whereNull('customer_received_at')->whereNull('delivery_confirmed_at')->count(),
-            'ready' => (clone $deliveries)->where('payment_status', ShoppingList::PAYMENT_PAID)->where('status', ShoppingList::STATUS_QUOTED)->whereNull('payment_exception')->whereNull('driver_started_at')->whereNull('customer_received_at')->whereNull('delivery_confirmed_at')->count(),
+            'ready' => (clone $deliveries)->where(fn ($payment) => $payment->where('payment_status', ShoppingList::PAYMENT_PAID)->orWhere(fn ($cod) => $cod->where('checkout_method', 'cod')->where('payment_status', ShoppingList::PAYMENT_UNPAID)))->where('status', ShoppingList::STATUS_QUOTED)->whereNull('payment_exception')->whereNull('driver_started_at')->whereNull('customer_received_at')->whereNull('delivery_confirmed_at')->count(),
             'in_transit' => (clone $deliveries)->whereNotNull('driver_started_at')->whereNull('driver_reached_at')->whereNull('customer_received_at')->whereNull('delivery_confirmed_at')->count(),
             'delivered' => (clone $deliveries)->where(function ($query) {
                 $query->whereNotNull('customer_received_at')->orWhereNotNull('delivery_confirmed_at');

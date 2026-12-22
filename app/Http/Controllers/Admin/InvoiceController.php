@@ -113,6 +113,7 @@ class InvoiceController extends Controller
             'estimated_total' => ['nullable', 'integer', 'min:0'],
             'delivery_fee' => ['nullable', 'integer', 'min:0'],
             'assigned_driver_id' => ['nullable', 'exists:drivers,id'],
+            'checkout_method' => ['nullable', Rule::in(['momo', 'cod'])],
         ]);
 
         if ($invoice->source === ShoppingList::SOURCE_UPLOAD && $request->boolean('items_present')) {
@@ -144,6 +145,18 @@ class InvoiceController extends Controller
         }
 
         return back()->with('status', 'Order updated.');
+    }
+
+    public function confirmManualPayment(Request $request, ShoppingList $invoice, \App\Services\ManualOrderPaymentService $payments): RedirectResponse
+    {
+        $data = $request->validate([
+            'payment_reference' => ['required', 'string', 'max:160'],
+            'payment_received' => ['accepted'],
+        ]);
+
+        $payments->confirm($invoice, trim($data['payment_reference']), (int) auth()->id());
+
+        return back()->with('status', 'Payment confirmed and order moved to fulfilment.');
     }
 
     public function resolvePaidStock(ShoppingList $invoice, InvoiceWorkflow $workflow, InventoryService $inventory, SupplierSaleService $supplierSales): RedirectResponse
@@ -272,17 +285,19 @@ class InvoiceController extends Controller
             ->when($issuesOnly, fn ($query) => $query->whereNotNull('payment_exception'))
             ->when($driverId !== '', fn ($query) => $query->where('assigned_driver_id', $driverId))
             ->when($deliveryStatus === 'awaiting_driver_assignment', fn ($query) => $query
-                ->where('payment_status', ShoppingList::PAYMENT_PAID)
+                ->where(fn ($payment) => $payment->where('payment_status', ShoppingList::PAYMENT_PAID)->orWhere(fn ($cod) => $cod->where('checkout_method', 'cod')->where('payment_status', ShoppingList::PAYMENT_UNPAID)))
                 ->whereNull('assigned_driver_id')->whereNull('payment_exception')
                 ->whereHas('lineItems', fn ($items) => $items->where('quantity', '>', 0))
                 ->whereNull('customer_received_at')->whereNull('delivery_confirmed_at'))
             ->when($deliveryStatus === 'unassigned', fn ($query) => $query->whereNull('assigned_driver_id')->whereNull('customer_received_at')->whereNull('delivery_confirmed_at'))
             ->when($deliveryStatus === 'awaiting_payment', fn ($query) => $query->whereNotNull('assigned_driver_id')->where('payment_status', '!=', ShoppingList::PAYMENT_PAID)->whereNull('customer_received_at')->whereNull('delivery_confirmed_at'))
-            ->when($deliveryStatus === 'ready_to_pack', fn ($query) => $query->where('payment_status', ShoppingList::PAYMENT_PAID)
+            ->when($deliveryStatus === 'ready_to_pack', fn ($query) => $query->where(fn ($payment) => $payment->where('payment_status', ShoppingList::PAYMENT_PAID)
+                ->orWhere(fn ($cod) => $cod->where('checkout_method', 'cod')->where('payment_status', ShoppingList::PAYMENT_UNPAID)))
                 ->whereNull('packed_at')->whereNull('assigned_driver_id')->whereNull('payment_exception')
                 ->whereHas('lineItems', fn ($items) => $items->where('quantity', '>', 0))
                 ->whereNull('customer_received_at')->whereNull('delivery_confirmed_at'))
-            ->when($deliveryStatus === 'packed', fn ($query) => $query->where('payment_status', ShoppingList::PAYMENT_PAID)
+            ->when($deliveryStatus === 'packed', fn ($query) => $query->where(fn ($payment) => $payment->where('payment_status', ShoppingList::PAYMENT_PAID)
+                ->orWhere(fn ($cod) => $cod->where('checkout_method', 'cod')->where('payment_status', ShoppingList::PAYMENT_UNPAID)))
                 ->whereNotNull('packed_at')->whereNull('assigned_driver_id')->whereNull('payment_exception')
                 ->whereHas('lineItems', fn ($items) => $items->where('quantity', '>', 0))
                 ->whereNull('customer_received_at')->whereNull('delivery_confirmed_at'))
@@ -292,9 +307,9 @@ class InvoiceController extends Controller
             ->when($deliveryStatus === 'refunded', fn ($query) => $query->where('payment_status', ShoppingList::PAYMENT_REFUNDED))
             ->when($deliveryStatus === 'cancelled', fn ($query) => $query->where('status', ShoppingList::STATUS_CANCELLED)
                 ->where('payment_status', '!=', ShoppingList::PAYMENT_REFUNDED))
-            ->when($deliveryStatus === 'ready_for_delivery', fn ($query) => $query->whereNotNull('assigned_driver_id')->where('payment_status', ShoppingList::PAYMENT_PAID)->whereNotNull('packed_at')->whereNull('payment_exception')->whereNull('driver_started_at')->whereNull('customer_received_at')->whereNull('delivery_confirmed_at'))
+            ->when($deliveryStatus === 'ready_for_delivery', fn ($query) => $query->whereNotNull('assigned_driver_id')->where(fn ($payment) => $payment->where('payment_status', ShoppingList::PAYMENT_PAID)->orWhere(fn ($cod) => $cod->where('checkout_method', 'cod')->where('payment_status', ShoppingList::PAYMENT_UNPAID)))->whereNotNull('packed_at')->whereNull('payment_exception')->whereNull('driver_started_at')->whereNull('customer_received_at')->whereNull('delivery_confirmed_at'))
             ->when($deliveryStatus === 'assigned', fn ($query) => $query->where('status', ShoppingList::STATUS_QUOTED)
-                ->whereNotNull('assigned_driver_id')->where('payment_status', ShoppingList::PAYMENT_PAID)->whereNotNull('packed_at')->whereNull('payment_exception')
+                ->whereNotNull('assigned_driver_id')->where(fn ($payment) => $payment->where('payment_status', ShoppingList::PAYMENT_PAID)->orWhere(fn ($cod) => $cod->where('checkout_method', 'cod')->where('payment_status', ShoppingList::PAYMENT_UNPAID)))->whereNotNull('packed_at')->whereNull('payment_exception')
                 ->whereNull('customer_received_at')->whereNull('delivery_confirmed_at'))
             ->when($deliveryStatus === 'in_transit', fn ($query) => $query->whereNotNull('driver_started_at')->whereNull('driver_reached_at')->whereNull('customer_received_at'))
             ->when($deliveryStatus === 'awaiting_customer_confirmation', fn ($query) => $query->whereNotNull('driver_reached_at')->whereNull('customer_received_at')->whereNull('delivery_confirmed_at'))

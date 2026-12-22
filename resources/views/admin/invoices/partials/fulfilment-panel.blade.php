@@ -1,6 +1,8 @@
 @php
     $lines = $invoice->lineItems;
-    $canPack = $invoice->payment_status === \App\Models\ShoppingList::PAYMENT_PAID
+    $codPending = $invoice->checkout_method === 'cod' && $invoice->payment_status === \App\Models\ShoppingList::PAYMENT_UNPAID;
+    $fulfilmentAllowed = $invoice->payment_status === \App\Models\ShoppingList::PAYMENT_PAID || $codPending;
+    $canPack = $fulfilmentAllowed
         && ($invoice->status === \App\Models\ShoppingList::STATUS_QUOTED || ($invoice->payment_exception_type === 'stock' && $invoice->status === \App\Models\ShoppingList::STATUS_REVIEWING))
         && ! $invoice->driver_started_at && ! $invoice->driver_reached_at
         && ! $invoice->customer_received_at && ! $invoice->delivery_confirmed_at
@@ -20,14 +22,17 @@
         <div class="flex flex-wrap items-start justify-between gap-3 border-b border-red-100 bg-red-50/60 px-5 py-4 sm:px-6">
             <div>
                 <p class="text-xs font-extrabold uppercase tracking-wide text-red-800">Order fulfilment</p>
-                <h2 id="fulfilment-heading" class="mt-1 text-xl font-black text-[#111111]">{{ $invoice->payment_status === \App\Models\ShoppingList::PAYMENT_PAID ? 'Check, pack and assign this order' : 'Products on this order' }}</h2>
+                <h2 id="fulfilment-heading" class="mt-1 text-xl font-black text-[#111111]">{{ $fulfilmentAllowed ? 'Check, pack and assign this order' : 'Products on this order' }}</h2>
                 <p class="mt-1 max-w-3xl text-sm text-slate-600">
-                    @if ($invoice->payment_status === \App\Models\ShoppingList::PAYMENT_PAID)
+                    @if ($fulfilmentAllowed)
                         Mark each item available or unavailable. Confirm available items are packed, then choose the driver — all from this screen.
                     @else
                         Verify these products and quantities before releasing the invoice for payment.
                     @endif
                 </p>
+                @if ($codPending)
+                    <p class="mt-2 rounded border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-900">Cash on Delivery: verify stock, pack and assign a driver. The driver records the cash collection at arrival before handing over the order.</p>
+                @endif
             </div>
             <div class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm">
                 <span class="font-bold text-slate-500">Payment</span>
@@ -35,7 +40,7 @@
             </div>
         </div>
 
-        @if ($invoice->payment_status === \App\Models\ShoppingList::PAYMENT_PAID)
+        @if ($fulfilmentAllowed)
             <ol class="grid gap-2 border-b border-slate-100 p-4 text-sm sm:grid-cols-3 sm:p-5" aria-label="Fulfilment progress">
                 <li class="rounded-md border p-3 {{ $availabilityChecked ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : 'border-red-200 bg-red-50 text-red-950' }}" @if (! $availabilityChecked) aria-current="step" @endif>
                     <span class="flex items-center gap-2 font-extrabold"><span class="grid size-7 shrink-0 place-items-center rounded-full {{ $availabilityChecked ? 'bg-emerald-700 text-white' : 'bg-red-700 text-white' }}">{{ $availabilityChecked ? '✓' : '1' }}</span>Availability {{ $availabilityChecked ? 'checked' : 'to check' }}</span>

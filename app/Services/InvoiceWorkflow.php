@@ -47,7 +47,7 @@ class InvoiceWorkflow
                 ]);
             }
             // Keep unpaid or exceptioned orders out of the driver's fulfilment queue.
-            if ($driverId && $invoice->payment_status !== ShoppingList::PAYMENT_PAID) {
+            if ($driverId && $invoice->payment_status !== ShoppingList::PAYMENT_PAID && $invoice->checkout_method !== 'cod') {
                 throw ValidationException::withMessages([
                     'assigned_driver_id' => 'A driver can only be assigned after the customer payment is verified.',
                 ]);
@@ -89,6 +89,10 @@ class InvoiceWorkflow
                 'assigned_driver_id' => $driverId,
                 'delivery_fee' => $fee,
                 'estimated_total' => $total,
+                'checkout_method' => $data['checkout_method'] ?? $invoice->checkout_method,
+                'payment_provider' => isset($data['checkout_method'])
+                    ? ($data['checkout_method'] === 'momo' ? 'mobile_money' : 'cash_on_delivery')
+                    : $invoice->payment_provider,
                 'reviewed_at' => now(),
                 'reviewed_by' => $adminId,
             ]);
@@ -116,9 +120,10 @@ class InvoiceWorkflow
 
             $resolvingStockException = $order->payment_exception_type === 'stock'
                 && $order->status === ShoppingList::STATUS_REVIEWING;
-            if ($order->payment_status !== ShoppingList::PAYMENT_PAID
+            $cashOnDelivery = $order->checkout_method === 'cod' && $order->payment_status === ShoppingList::PAYMENT_UNPAID;
+            if ((! $cashOnDelivery && $order->payment_status !== ShoppingList::PAYMENT_PAID)
                 || ($order->status !== ShoppingList::STATUS_QUOTED && ! $resolvingStockException)) {
-                throw ValidationException::withMessages(['fulfilment' => 'Only a paid, active order can be packed and assigned.']);
+                throw ValidationException::withMessages(['fulfilment' => 'Only a paid order or an active Cash on Delivery order can be packed and assigned.']);
             }
             if ($order->customer_received_at || $order->delivery_confirmed_at || $order->driver_started_at || $order->driver_reached_at) {
                 throw ValidationException::withMessages(['fulfilment' => 'Packing cannot be changed after the driver has started the delivery.']);
@@ -131,6 +136,10 @@ class InvoiceWorkflow
             }
 
             $lines = $order->lineItems()->lockForUpdate()->get();
+            if ($cashOnDelivery) {
+                $inventory->ensureInvoiceHasDisplayStock($order);
+                $supplierSales->ensureStock($order);
+            }
             if ($lines->isEmpty()) {
                 throw ValidationException::withMessages(['fulfilment' => 'This order has no product lines to pack.']);
             }

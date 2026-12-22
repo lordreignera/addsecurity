@@ -2,8 +2,8 @@
     <div class="flex items-start gap-3">
         <img src="{{ asset('images/log.jpeg') }}" alt="AddTech" class="h-12 w-40 shrink-0 object-contain object-left">
         <div class="min-w-0 flex-1">
-            <p class="font-extrabold text-[#111111]">Install AddTech</p>
-            <p data-pwa-install-message class="mt-1 text-sm leading-5 text-slate-600">Add the shop to your device for quick access.</p>
+            <p class="font-extrabold text-[#111111]">Install AddSecurity</p>
+            <p data-pwa-install-message class="mt-1 text-sm leading-5 text-slate-600">Add AddSecurity Systems to your device for quick access.</p>
         </div>
         <button type="button" data-pwa-install-dismiss class="grid size-8 shrink-0 place-items-center rounded-full text-xl leading-none text-slate-500 hover:bg-red-50 hover:text-red-700" aria-label="Dismiss install message">&times;</button>
     </div>

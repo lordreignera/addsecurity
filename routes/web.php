@@ -109,6 +109,7 @@ Route::middleware([
         Route::get('deliveries', [DriverDeliveryController::class, 'index'])->name('deliveries.index');
         Route::patch('deliveries/{shoppingList}/start', [DriverDeliveryController::class, 'startJourney'])->name('deliveries.start');
         Route::patch('deliveries/{shoppingList}/reached', [DriverDeliveryController::class, 'reached'])->name('deliveries.reached');
+        Route::patch('deliveries/{shoppingList}/collect-cash', [DriverDeliveryController::class, 'collectCash'])->name('deliveries.collect-cash');
     });
 
     Route::middleware('role:supplier')->prefix('supplier')->name('supplier.')->group(function () {
@@ -147,6 +148,7 @@ Route::middleware([
         Route::get('invoices/{invoice}/print', [AdminInvoiceController::class, 'print'])->middleware('permission:invoices.view')->name('invoices.print');
         Route::get('invoices/{invoice}', [AdminInvoiceController::class, 'show'])->middleware('permission:invoices.view')->name('invoices.show');
         Route::patch('invoices/{invoice}', [AdminInvoiceController::class, 'update'])->middleware('permission:invoices.update')->name('invoices.update');
+        Route::patch('invoices/{invoice}/confirm-manual-payment', [AdminInvoiceController::class, 'confirmManualPayment'])->middleware('permission:invoices.update')->name('invoices.confirm-manual-payment');
         Route::patch('invoices/{invoice}/fulfilment', [AdminInvoiceController::class, 'packAndAssign'])->middleware('permission:invoices.update')->name('invoices.fulfilment');
         Route::patch('invoices/{invoice}/manual-refund', [AdminInvoiceController::class, 'recordManualRefund'])->middleware('permission:invoices.update')->name('invoices.manual-refund');
         Route::patch('invoices/{invoice}/resolve-paid-stock', [AdminInvoiceController::class, 'resolvePaidStock'])->middleware('permission:invoices.resolve-stock')->name('invoices.resolve-paid-stock');

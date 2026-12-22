@@ -411,6 +411,7 @@ class WebsiteProductFlowTest extends TestCase
         $invoice = ShoppingList::firstOrFail();
 
         $this->assertSame(ShoppingList::STATUS_QUOTED, $invoice->status);
+        $this->assertSame('momo', $invoice->checkout_method);
         $this->assertSame('+256700123456', $invoice->phone);
         $this->assertSame(ShoppingList::PAYMENT_UNPAID, $invoice->payment_status);
         $this->assertNull($invoice->school_id);
@@ -427,6 +428,55 @@ class WebsiteProductFlowTest extends TestCase
             ->assertSee('Home delivery fee')
             ->assertSee('UGX 60,000')
             ->assertSee('Review your payment');
+    }
+
+    public function test_cash_on_delivery_creates_an_unpaid_order_with_collection_instructions(): void
+    {
+        $district = District::create(['name' => 'Kampala', 'slug' => 'kampala', 'is_active' => true]);
+        $product = Product::create([
+            'name' => 'Door Access Reader', 'slug' => 'door-access-reader', 'sku' => 'ACCESS-1',
+            'price' => 75000, 'stock_quantity' => 2, 'is_active' => true,
+        ]);
+        $this->post(route('website.cart.store', $product), ['quantity' => 1]);
+        $this->post(route('website.cart.submit'), [
+            'parent_name' => 'COD Customer', 'phone' => '0700000001',
+            'email' => 'cod@example.test', 'delivery_preference' => 'home',
+            'district_id' => $district->id, 'delivery_location' => 'Kampala, Ntinda',
+            'checkout_method' => 'cod',
+        ])->assertRedirect();
+
+        $order = ShoppingList::firstOrFail();
+        $this->assertSame('cod', $order->checkout_method);
+        $this->assertSame(ShoppingList::PAYMENT_UNPAID, $order->payment_status);
+        $this->get(route('website.quote.show', $order->reference))
+            ->assertOk()
+            ->assertSee('Cash on Delivery')
+            ->assertSee('Pay the delivery team');
+    }
+
+    public function test_quotation_request_waits_in_staff_queue_without_claiming_payment_is_due(): void
+    {
+        $district = District::create(['name' => 'Kampala', 'slug' => 'kampala', 'is_active' => true]);
+        $product = Product::create([
+            'name' => 'Perimeter Alarm', 'slug' => 'perimeter-alarm', 'sku' => 'ALARM-2',
+            'price' => 99000, 'stock_quantity' => 2, 'is_active' => true,
+        ]);
+        $this->post(route('website.cart.store', $product), ['quantity' => 1]);
+        $this->post(route('website.cart.submit'), [
+            'parent_name' => 'Quote Customer', 'phone' => '0700000002',
+            'email' => 'quote@example.test', 'delivery_preference' => 'home',
+            'district_id' => $district->id, 'delivery_location' => 'Kampala, Ntinda',
+            'checkout_method' => 'quotation',
+        ])->assertRedirect();
+
+        $order = ShoppingList::firstOrFail();
+        $this->assertSame(ShoppingList::STATUS_PENDING, $order->status);
+        $this->assertSame('quotation', $order->checkout_method);
+        $this->assertNull($order->reviewed_at);
+        $this->get(route('website.quote.show', $order->reference))
+            ->assertOk()
+            ->assertSee('Quotation requested')
+            ->assertSee('No payment is due yet');
     }
 
     public function test_cart_supports_legacy_public_product_image_paths(): void
@@ -633,8 +683,10 @@ class WebsiteProductFlowTest extends TestCase
             ->get(route('website.cart.index'))
             ->assertOk()
             ->assertSee('Checkout as a guest')
-            ->assertSee('Pesapal payment setup is still pending')
-            ->assertSee('Continue to payment')
+            ->assertSee('Mobile Money')
+            ->assertSee('Cash on Delivery')
+            ->assertSee('Request a Quotation')
+            ->assertSee('Place order')
             ->assertSee('name="email"', false);
 
         $this->post(route('website.cart.submit'), [
