@@ -12,9 +12,9 @@
             </aside>
 
             <section class="relative min-w-0 overflow-hidden rounded-xl bg-gradient-to-r from-[#240307] via-red-900 to-[#b40915] text-white" data-hero-carousel aria-label="Featured products and promotions" aria-roledescription="carousel">
-                @if ($heroBanners->isNotEmpty() || $newArrivals->isNotEmpty())
+                @if ($heroBanners->isNotEmpty() || $heroProducts->isNotEmpty())
                     @foreach ($heroBanners as $banner)
-                        <article data-hero-slide class="{{ $loop->first ? '' : 'hidden' }} relative min-h-[250px] sm:min-h-[320px]" aria-roledescription="slide" aria-label="Slide {{ $loop->iteration }} of {{ $heroBanners->count() + min(4, $newArrivals->count()) }}" aria-hidden="{{ $loop->first ? 'false' : 'true' }}">
+                        <article data-hero-slide class="{{ $loop->first ? '' : 'hidden' }} relative min-h-[250px] sm:min-h-[320px]" aria-roledescription="slide" aria-label="Slide {{ $loop->iteration }} of {{ $heroBanners->count() + $heroProducts->count() }}" aria-hidden="{{ $loop->first ? 'false' : 'true' }}">
                             <picture class="absolute inset-0">
                                 @if ($banner->mobile_image_path)<source media="(max-width: 639px)" srcset="{{ $banner->imageUrl(true) }}">@endif
                                 <img src="{{ $banner->imageUrl() }}" alt="" class="h-full w-full object-cover" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif>
@@ -28,14 +28,15 @@
                             </div>
                         </article>
                     @endforeach
-                    @foreach ($newArrivals->take(4) as $product)
-                        <article data-hero-slide class="{{ $loop->first && $heroBanners->isEmpty() ? '' : 'hidden' }} relative min-h-[250px] sm:min-h-[320px]" aria-roledescription="slide" aria-label="Slide {{ $heroBanners->count() + $loop->iteration }} of {{ $heroBanners->count() + min(4, $newArrivals->count()) }}" aria-hidden="{{ $loop->first && $heroBanners->isEmpty() ? 'false' : 'true' }}">
+                    @foreach ($heroProducts as $product)
+                        @php($slideNumber = $heroBanners->count() + $loop->iteration)
+                        <article data-hero-slide class="{{ $slideNumber === 1 ? '' : 'hidden' }} relative min-h-[250px] sm:min-h-[320px]" aria-roledescription="slide" aria-label="Slide {{ $slideNumber }} of {{ $heroBanners->count() + $heroProducts->count() }}" aria-hidden="{{ $slideNumber === 1 ? 'false' : 'true' }}">
                             <div class="flex min-h-[250px] items-center gap-2 p-6 pb-12 sm:min-h-[320px] sm:gap-5 sm:p-9">
                                 <div class="relative z-10 max-w-[57%]">
                                     <p class="text-[10px] font-black uppercase tracking-[.2em] text-red-200">New arrival</p>
                                     <h2 class="mt-2 line-clamp-3 text-2xl font-black leading-tight sm:text-4xl">{{ $product->name }}</h2>
                                     <p class="mt-3 text-sm font-bold">{{ $product->marketplace_price > 0 ? 'UGX '.number_format($product->marketplace_price) : 'Price on request' }}</p>
-                                    <a href="{{ route('website.products.show', $product) }}" class="mt-5 inline-flex min-h-10 items-center rounded-md bg-white px-4 text-xs font-extrabold text-red-700 hover:bg-red-50 sm:text-sm">Shop now <span class="ml-2" aria-hidden="true">→</span></a>
+                                    <a href="{{ route('website.products.show', $product) }}" class="mt-5 inline-flex min-h-10 items-center rounded-md bg-white px-4 text-xs font-extrabold text-red-700 hover:bg-red-50 sm:text-sm">Shop now <span class="ml-2" aria-hidden="true">&rarr;</span></a>
                                 </div>
                                 <div class="ml-auto aspect-square w-[42%] overflow-hidden rounded-xl bg-white/95 p-2 shadow-2xl sm:w-[38%]"><x-ui.responsive-image :src="$product->image_url" :alt="$product->name" :label="$product->name" fallback-class="grid h-full w-full place-items-center px-3 text-center text-xs font-bold text-slate-500" /></div>
                             </div>
@@ -72,7 +73,7 @@
         </div>
 
         <section id="products" class="scroll-mt-28 pt-7">
-            <div class="mb-4 flex items-center justify-between gap-3"><div><p class="text-xs font-extrabold uppercase tracking-wide text-red-700">Shop AddTech</p><h2 class="text-2xl font-black sm:text-3xl">Explore products</h2></div><a href="{{ route('website.products.index') }}" class="text-xs font-extrabold text-red-700 hover:underline">View all →</a></div>
+            <div class="mb-4 flex items-center justify-between gap-3"><div><p class="text-xs font-extrabold uppercase tracking-wide text-red-700">Shop AddTech</p><h2 class="text-2xl font-black sm:text-3xl">Explore products</h2><p class="mt-1 text-xs text-slate-600">{{ number_format($activeProductCount) }} products available</p></div><a href="{{ route('website.products.index') }}" class="text-xs font-extrabold text-red-700 hover:underline">View all →</a></div>
             <form method="GET" action="{{ route('website.products.index') }}" class="mb-4 flex flex-wrap gap-2" aria-label="Filter all products">
                 <label class="sr-only" for="home-sort">Sort products</label><select id="home-sort" name="sort" class="rounded-md border-slate-300 py-2 text-xs"><option value="latest">Sort: Newest</option><option value="price_low">Price: Low to high</option><option value="price_high">Price: High to low</option></select>
                 <label class="sr-only" for="home-category">Category</label><select id="home-category" name="category" class="rounded-md border-slate-300 py-2 text-xs"><option value="">All categories</option>@foreach ($categories as $category)<option value="{{ $category->slug }}">{{ $category->name }}</option>@endforeach</select>

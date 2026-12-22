@@ -26,13 +26,14 @@
     </div>
 
     <div>
-        <label class="text-sm font-medium text-gray-700" for="{{ $prefix }}-cost-price">Wholesale cost (UGX)</label>
+        <label class="text-sm font-medium text-gray-700" for="{{ $prefix }}-cost-price">Wholesale / supplier cost (UGX)</label>
         <input id="{{ $prefix }}-cost-price" name="cost_price" type="number" min="0" step="1" value="{{ old('cost_price', $product->cost_price ?? 0) }}" required class="mt-1 w-full rounded border-gray-300 text-sm focus:border-orange-600 focus:ring-orange-600">
         @error('cost_price') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
 
     <div>
-        <label class="text-sm font-medium text-gray-700" for="{{ $prefix }}-price">Customer price (UGX)</label>
+        <label class="text-sm font-medium text-gray-700" for="{{ $prefix }}-price">Customer selling price (UGX)</label>
+        <p class="mt-1 text-xs text-gray-500">This is the price customers see on the website. Supplier cost stays private.</p>
         <input id="{{ $prefix }}-price" name="price" type="number" min="0" step="1" value="{{ old('price', $product->price) }}" required class="mt-1 w-full rounded border-gray-300 text-sm focus:border-orange-600 focus:ring-orange-600">
         @error('price') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>

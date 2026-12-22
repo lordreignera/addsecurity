@@ -56,7 +56,7 @@
         <div id="product-results" class="min-w-0" aria-live="polite" aria-busy="false">
             <div class="mb-4 flex flex-col gap-3 rounded-md border border-[#e5e5e5] bg-white px-4 py-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-sm font-bold text-slate-600">
-                    Browse products
+                    {{ number_format($products->total()) }} products
                     @if ($search)
                         for <span class="text-[#111111]">{{ $search }}</span>
                     @endif
@@ -70,7 +70,14 @@
 
             <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 2xl:grid-cols-6">
                 @forelse ($products as $product)
-                    <article class="group min-w-0 overflow-hidden rounded-md border border-[#e5e5e5] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                    <article class="group relative min-w-0 overflow-hidden rounded-md border border-[#e5e5e5] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                        @if ($product->marketplace_stock_quantity > 0 && $product->marketplace_price > 0)
+                            <form method="POST" action="{{ route('website.cart.store', $product) }}" class="absolute right-2 top-2 z-10">
+                                @csrf
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" aria-label="Add {{ $product->name }} to cart" title="Add to cart" class="grid size-10 place-items-center rounded-full bg-[#303030] text-2xl font-medium leading-none text-white shadow-md transition hover:scale-105 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2">+</button>
+                            </form>
+                        @endif
                         <a href="{{ route('website.products.show', $product) }}" class="relative block aspect-square bg-slate-100">
                             <span class="absolute left-2 top-2 z-10 rounded bg-white/95 px-2 py-1 text-[10px] font-black uppercase text-red-700 shadow-sm">{{ $product->category?->name ?? 'Supply' }}</span>
                             <x-ui.responsive-image
@@ -88,13 +95,10 @@
                             <p class="mt-2 text-[14px] font-black text-slate-950 sm:mt-3 sm:text-[16px]">{{ $product->marketplace_price > 0 ? 'UGX '.number_format($product->marketplace_price) : 'Price on request' }}</p>
                             <div class="mt-4">
                                 @if ($product->marketplace_stock_quantity > 0 && $product->marketplace_price > 0)
-                                    <form method="POST" action="{{ route('website.cart.store', $product) }}" class="grid grid-cols-2 gap-2">
-                                        @csrf
-                                        <label class="sr-only" for="product-quantity-{{ $product->id }}">Quantity</label>
-                                        <input id="product-quantity-{{ $product->id }}" name="quantity" type="number" min="1" max="{{ $product->marketplace_stock_quantity }}" value="1" class="col-span-2 h-11 w-full rounded-md border-[#e5e5e5] text-center text-sm font-bold text-[#111111] focus:border-red-600 focus:ring-red-600">
-                                        <button class="min-h-11 min-w-0 rounded-md bg-red-600 px-2 py-2 text-[11px] font-extrabold text-white hover:bg-red-700 sm:text-xs" aria-label="Add {{ $product->name }} to cart"><span class="sm:hidden">Add</span><span class="hidden sm:inline">Add to cart</span></button>
-                                        <button name="checkout" value="1" class="min-h-11 min-w-0 rounded-md bg-[#111111] px-2 py-2 text-[11px] font-extrabold text-white hover:bg-red-700 sm:text-xs" aria-label="Buy {{ $product->name }} now"><span class="sm:hidden">Buy now</span><span class="hidden sm:inline">Checkout</span></button>
-                                    </form>
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <a href="{{ route('website.products.show', $product) }}" class="inline-flex min-h-9 items-center text-xs font-bold text-red-700 hover:underline">View product details</a>
+                                        <a href="{{ route('website.cart.index') }}" class="inline-flex min-h-9 items-center text-xs font-bold text-slate-700 hover:text-red-700">Checkout</a>
+                                    </div>
                                 @elseif ($product->marketplace_price <= 0)
                                     <a href="{{ route('website.home') }}#contact" class="grid min-h-10 place-items-center rounded-md bg-red-50 px-3 py-2 text-xs font-extrabold text-red-800 hover:bg-red-100">Request a quote</a>
                                 @else

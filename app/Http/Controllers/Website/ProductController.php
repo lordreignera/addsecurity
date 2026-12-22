@@ -52,7 +52,7 @@ class ProductController extends Controller
     {
         $search = mb_substr(trim((string) $request->query('search')), 0, 100);
 
-        if ($search === '') {
+        if (mb_strlen($search) < 1) {
             return response()->json(['products' => []]);
         }
 

@@ -7,6 +7,8 @@
                 <a href="{{ route('website.track-order') }}" class="inline-flex items-center gap-1 hover:underline"><x-ui.icon name="map-pin" size="size-3.5" /> Track order</a>
                 <span aria-hidden="true" class="text-white/50">|</span>
                 <a href="{{ route('website.home') }}#contact" class="inline-flex items-center gap-1 hover:underline"><x-ui.icon name="phone" size="size-3.5" /> Help &amp; support</a>
+                <span aria-hidden="true" class="text-white/50">|</span>
+                <a href="{{ route('login') }}" class="hover:underline">Staff sign in</a>
             </nav>
         </div>
     </div>
@@ -15,11 +17,12 @@
         <a href="{{ route('website.home') }}" aria-label="AddTech home" class="flex w-fit items-center">
             <img src="{{ asset('images/log.jpeg') }}" alt="AddTech" class="h-10 w-auto max-w-[175px] object-contain sm:h-12">
         </a>
-        <form method="GET" action="{{ route('website.products.index') }}" role="search" class="order-3 col-span-2 flex min-w-0 overflow-hidden rounded-lg border border-slate-300 bg-white shadow-sm focus-within:border-red-600 focus-within:ring-2 focus-within:ring-red-100 lg:order-none lg:col-span-1">
+        <form method="GET" action="{{ route('website.products.index') }}" role="search" class="relative order-3 col-span-2 flex min-w-0 rounded-lg border border-slate-300 bg-white shadow-sm focus-within:border-red-600 focus-within:ring-2 focus-within:ring-red-100 lg:order-none lg:col-span-1">
             <label for="site-product-search" class="sr-only">Search products</label>
             <span class="grid w-11 shrink-0 place-items-center text-slate-500"><x-ui.icon name="search" size="size-5" /></span>
-            <input id="site-product-search" name="search" type="search" maxlength="100" value="{{ request('search', '') }}" placeholder="Search electronics, security cameras, tablets..." class="min-h-11 min-w-0 flex-1 border-0 px-0 text-sm focus:ring-0" autocomplete="off">
+            <input id="site-product-search" name="search" type="search" maxlength="100" value="{{ request('search', '') }}" data-suggest-url="{{ route('website.products.suggest') }}" placeholder="Search electronics, security cameras, tablets..." class="min-h-11 min-w-0 flex-1 border-0 px-0 text-sm focus:ring-0" autocomplete="off" aria-controls="site-product-suggestions" aria-expanded="false">
             <button class="min-h-11 shrink-0 bg-red-700 px-4 text-xs font-extrabold text-white hover:bg-red-800 sm:px-6 sm:text-sm">Search</button>
+            <div id="site-product-suggestions" class="absolute inset-x-0 top-full z-50 mt-1 hidden max-h-80 overflow-y-auto rounded-lg border border-slate-200 bg-white p-1 text-sm shadow-xl" role="listbox" aria-label="Product suggestions"></div>
         </form>
         <div class="flex items-center justify-end gap-1 sm:gap-3">
             <details class="group relative">
@@ -34,6 +37,7 @@
                         <a href="{{ route('login') }}" class="rounded-lg bg-red-700 px-3 py-2.5 text-center font-bold text-white hover:bg-red-800">Sign in</a>
                         <a href="{{ route('customer.register') }}" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">Create account</a>
                     @endauth
+                    <a href="{{ route('login') }}" class="rounded-lg px-3 py-2.5 font-semibold text-red-700 hover:bg-red-50">Staff sign in · Admin dashboard</a>
                     <a href="{{ route('website.track-order') }}" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">Track an order</a>
                 </div>
             </details>
@@ -72,3 +76,65 @@
     <a href="{{ route('website.cart.index') }}" class="grid min-h-14 place-items-center gap-0.5 py-1 text-[10px] font-bold text-slate-700"><x-ui.icon name="cart" size="size-5" /> Cart @if ($cartCount > 0)<span class="sr-only">, {{ $cartCount }} items</span>@endif</a>
     <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="grid min-h-14 place-items-center gap-0.5 py-1 text-[10px] font-bold text-slate-700"><x-ui.icon name="user" size="size-5" /> Account</a>
 </nav>
+
+@push('scripts')
+<script>
+(() => {
+    const input = document.getElementById('site-product-search');
+    const panel = document.getElementById('site-product-suggestions');
+    if (!input || !panel) return;
+    let timer;
+    let controller;
+    const close = () => {
+        panel.replaceChildren();
+        panel.classList.add('hidden');
+        input.setAttribute('aria-expanded', 'false');
+    };
+    input.addEventListener('input', () => {
+        const term = input.value.trim();
+        clearTimeout(timer);
+        controller?.abort();
+        if (!term) { close(); return; }
+        timer = setTimeout(async () => {
+            controller = new AbortController();
+            const url = new URL(input.dataset.suggestUrl, window.location.origin);
+            url.searchParams.set('search', term);
+            try {
+                const response = await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } });
+                if (!response.ok) throw new Error('Suggestions unavailable');
+                const data = await response.json();
+                if (input.value.trim() !== term) return;
+                panel.replaceChildren();
+                data.products.forEach((product) => {
+                    const link = document.createElement('a');
+                    link.href = product.url;
+                    link.setAttribute('role', 'option');
+                    link.className = 'flex items-center justify-between gap-3 rounded-md px-3 py-2.5 hover:bg-red-50';
+                    const name = document.createElement('span');
+                    name.className = 'min-w-0 truncate font-semibold text-slate-800';
+                    name.textContent = product.name;
+                    const price = document.createElement('span');
+                    price.className = 'shrink-0 text-xs font-bold text-red-700';
+                    price.textContent = product.price;
+                    link.append(name, price);
+                    panel.append(link);
+                });
+                if (!data.products.length) {
+                    const empty = document.createElement('p');
+                    empty.className = 'px-3 py-3 text-xs text-slate-500';
+                    empty.textContent = 'No matching products';
+                    panel.append(empty);
+                }
+                panel.classList.remove('hidden');
+                input.setAttribute('aria-expanded', 'true');
+            } catch (error) {
+                if (error.name !== 'AbortError') close();
+            }
+        }, 100);
+    });
+    input.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+    document.addEventListener('click', (event) => { if (!event.target.closest('#site-product-search') && !panel.contains(event.target)) close(); });
+    input.addEventListener('search', close);
+})();
+</script>
+@endpush

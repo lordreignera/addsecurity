@@ -27,7 +27,7 @@ The seeders are repeatable: they preserve edited product prices, stock and descr
 
 ## First production deployment
 
-Configure a real email and a unique password of at least 16 characters as private deployment secrets:
+Configure a valid, deliverable email address and a unique password of at least 8 characters as private deployment secrets:
 
 ```dotenv
 ADDSECURITY_BOOTSTRAP_ADMIN_EMAIL=owner@example.com

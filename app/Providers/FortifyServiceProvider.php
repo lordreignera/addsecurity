@@ -49,7 +49,7 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::redirectUserForTwoFactorAuthenticationUsing(RedirectIfTwoFactorAuthenticatable::class);
 
-        Password::defaults(fn () => Password::min(12)
+        Password::defaults(fn () => Password::min(8)
             ->mixedCase()
             ->numbers()
             ->symbols());

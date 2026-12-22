@@ -41,6 +41,25 @@ class InitialAdminSeederTest extends TestCase
         $this->get(route('admin.dashboard'))->assertOk();
     }
 
+    public function test_production_bootstrap_accepts_an_eight_character_password_and_normal_email(): void
+    {
+        config([
+            'edukit.seed_demo_accounts' => false,
+            'addsecurity.bootstrap_admin_email' => 'security.manager@example.com',
+            'addsecurity.bootstrap_admin_password' => 'Secure8!',
+        ]);
+        $this->app['env'] = 'production';
+
+        app(RolesAndSuperAdminSeeder::class)->run();
+        app(InitialAdminSeeder::class)->run();
+
+        $this->assertDatabaseHas('users', [
+            'email' => 'security.manager@example.com',
+            'is_active' => true,
+            'must_change_password' => true,
+        ]);
+    }
+
     public function test_reseeding_preserves_admin_password_and_product_edits(): void
     {
         config([

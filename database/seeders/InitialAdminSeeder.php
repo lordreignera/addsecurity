@@ -34,8 +34,8 @@ class InitialAdminSeeder extends Seeder
             throw new RuntimeException('The bootstrap administrator needs a real email address outside the reserved .test domain.');
         }
 
-        if (mb_strlen($password) < 16) {
-            throw new RuntimeException('The bootstrap administrator password must contain at least 16 characters.');
+        if (mb_strlen($password) < 8) {
+            throw new RuntimeException('The bootstrap administrator password must contain at least 8 characters.');
         }
 
         $user = User::where('email', $email)->first();

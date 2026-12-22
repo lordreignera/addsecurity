@@ -58,8 +58,9 @@ class WebsiteProductFlowTest extends TestCase
             ->assertOk()
             ->assertSee('min-h-11 min-w-0', false)
             ->assertSee('grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 2xl:grid-cols-6', false)
-            ->assertSee('col-span-2 h-11 w-full', false)
-            ->assertSee('Buy now');
+            ->assertSee('aria-label="Add ', false)
+            ->assertSee('View product details')
+            ->assertSee('Checkout');
     }
 
     public function test_homepage_displays_featured_admin_products(): void
@@ -132,6 +133,19 @@ class WebsiteProductFlowTest extends TestCase
             ->assertOk()
             ->assertJsonCount(1, 'products')
             ->assertJsonPath('products.0.name', 'Black School Shoes');
+    }
+
+    public function test_live_suggestions_work_from_a_single_typed_character_and_clear_returns_no_suggestions(): void
+    {
+        Product::create(['name' => 'Biometric Access Reader', 'slug' => 'biometric-access-reader', 'sku' => 'AS-BIOMETRIC', 'price' => 0, 'is_active' => true]);
+
+        $this->getJson(route('website.products.suggest', ['search' => 'b']))
+            ->assertOk()
+            ->assertJsonPath('products.0.name', 'Biometric Access Reader');
+
+        $this->getJson(route('website.products.suggest', ['search' => '']))
+            ->assertOk()
+            ->assertExactJson(['products' => []]);
     }
 
     public function test_product_catalogue_can_sort_by_lowest_price(): void
