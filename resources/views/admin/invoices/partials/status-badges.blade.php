@@ -2,21 +2,21 @@
     $invoiceTone = match ($invoice->status) {
         \App\Models\ShoppingList::STATUS_PENDING => 'bg-amber-50 text-amber-700',
         \App\Models\ShoppingList::STATUS_REVIEWING => 'bg-blue-50 text-blue-700',
-        \App\Models\ShoppingList::STATUS_QUOTED => 'bg-orange-50 text-orange-700',
-        \App\Models\ShoppingList::STATUS_FULFILLED => 'bg-orange-50 text-orange-700',
+        \App\Models\ShoppingList::STATUS_QUOTED => 'bg-red-50 text-red-700',
+        \App\Models\ShoppingList::STATUS_FULFILLED => 'bg-red-50 text-red-700',
         \App\Models\ShoppingList::STATUS_REJECTED, \App\Models\ShoppingList::STATUS_CANCELLED => 'bg-red-50 text-red-700',
         default => 'bg-slate-100 text-slate-700',
     };
     $paymentTone = match ($invoice->payment_status) {
-        \App\Models\ShoppingList::PAYMENT_PAID => 'bg-orange-50 text-orange-700',
+        \App\Models\ShoppingList::PAYMENT_PAID => 'bg-red-50 text-red-700',
         \App\Models\ShoppingList::PAYMENT_PENDING => 'bg-blue-50 text-blue-700',
         \App\Models\ShoppingList::PAYMENT_FAILED, \App\Models\ShoppingList::PAYMENT_REFUNDED => 'bg-red-50 text-red-700',
         default => 'bg-amber-50 text-amber-700',
     };
     $deliveryTone = match ($invoice->deliveryStatus()) {
-        'delivered' => 'bg-orange-50 text-orange-700',
+        'delivered' => 'bg-red-50 text-red-700',
         'ready_for_delivery', 'in_transit', 'packed' => 'bg-blue-50 text-blue-700',
-        'ready_to_pack' => 'bg-orange-50 text-orange-800',
+        'ready_to_pack' => 'bg-red-50 text-red-800',
         'refund_pending' => 'bg-red-50 text-red-700',
         'refunded', 'cancelled' => 'bg-slate-100 text-slate-700',
         'awaiting_customer_confirmation' => 'bg-amber-50 text-amber-700',

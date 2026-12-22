@@ -4,6 +4,8 @@ namespace Database\Seeders;
 
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\InventoryBatch;
+use App\Services\InventoryService;
 use App\Services\ProductCodeGenerator;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
@@ -57,6 +59,7 @@ class AddSecurityProductSeeder extends Seeder
         $cataloguePath = database_path('seeders/data/addsecurity_catalogue.json');
         $catalogue = json_decode(File::get($cataloguePath), true, flags: JSON_THROW_ON_ERROR);
         $codes = app(ProductCodeGenerator::class);
+        $inventory = app(InventoryService::class);
         foreach ($catalogue['categories'] as $category) {
             ProductCategory::firstOrCreate(
                 ['slug' => Str::slug($category)],
@@ -68,12 +71,14 @@ class AddSecurityProductSeeder extends Seeder
             $category = ProductCategory::where('slug', Str::slug($item['category']))->firstOrFail();
             $slug = Str::slug($item['name']);
             $imagePath = public_path($item['image_path']);
+            $supplierCost = (int) ($item['supplier_cost'] ?? 0);
+            $customerPrice = $supplierCost > 0 ? (int) (round($supplierCost * 1.3 / 1000) * 1000) : 0;
 
             if (! is_file($imagePath)) {
                 throw new \RuntimeException('Catalogue image not found: '.$item['image_path']);
             }
 
-            Product::firstOrCreate(
+            $product = Product::firstOrCreate(
                 ['slug' => $slug],
                 [
                     'product_category_id' => $category->id,
@@ -83,16 +88,34 @@ class AddSecurityProductSeeder extends Seeder
                     'color' => $item['color'] ?? null,
                     'description' => $item['description'],
                     'unit' => $item['unit'] ?? 'Piece',
-                    'cost_price' => $item['supplier_cost'] ?? 0,
-                    'price' => 0,
+                    'cost_price' => $supplierCost,
+                    'price' => $customerPrice,
                     'warehouse_stock_quantity' => 0,
                     'stock_quantity' => 0,
                     'reorder_level' => 0,
                     'image_path' => $item['image_path'],
-                    'is_active' => true,
+                    'is_active' => $customerPrice > 0,
                     'is_featured' => false,
                 ],
             );
+
+            // One-time, costed demo stock for fresh databases and empty legacy rows.
+            // Existing inventory (including exhausted batches) is never replenished
+            // by rerunning the catalogue seeder.
+            if ($product->price > 0
+                && $product->cost_price > 0
+                && (int) $product->stock_quantity === 0
+                && (int) $product->warehouse_stock_quantity === 0
+                && ! InventoryBatch::query()->where('product_id', $product->id)->exists()) {
+                $inventory->recordOpeningStock($product, [
+                    'warehouse_quantity' => 10,
+                    'display_quantity' => 10,
+                    'unit_cost' => (float) $product->cost_price,
+                    'unit_price' => (float) $product->price,
+                    'occurred_at' => now()->toDateString(),
+                    'notes' => 'Initial demo inventory seeded for AddSecurity catalogue dry run.',
+                ]);
+            }
         }
     }
 }

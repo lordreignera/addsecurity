@@ -403,7 +403,7 @@ class InventoryController extends Controller
                 });
 
             fclose($output);
-        }, 'edukit-inventory-'.now()->format('Ymd-His').'.csv', [
+        }, 'addsecurity-inventory-'.now()->format('Ymd-His').'.csv', [
             'Content-Type' => 'text/csv',
         ]);
     }
@@ -418,7 +418,7 @@ class InventoryController extends Controller
             }
 
             fclose($output);
-        }, 'edukit-inventory-template.csv', [
+        }, 'addsecurity-inventory-template.csv', [
             'Content-Type' => 'text/csv',
         ]);
     }
@@ -439,7 +439,7 @@ class InventoryController extends Controller
 
         foreach ($invoices as $invoice) {
             foreach ($invoice->fulfilmentItems() as $item) {
-                if (($item['fulfilment_source'] ?? 'edukit') !== 'edukit') {
+                if (($item['fulfilment_source'] ?? 'addsecurity') !== 'addsecurity') {
                     continue;
                 }
                 $productId = (int) ($item['product_id'] ?? 0);

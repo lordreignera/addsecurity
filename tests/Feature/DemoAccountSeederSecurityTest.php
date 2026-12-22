@@ -14,7 +14,7 @@ class DemoAccountSeederSecurityTest extends TestCase
 
     public function test_reseeding_does_not_reset_a_changed_demo_password(): void
     {
-        config(['edukit.seed_demo_accounts' => true]);
+        config(['addsecurity.seed_demo_accounts' => true]);
 
         app(RolesAndSuperAdminSeeder::class)->run();
         $admin = User::where('email', 'superadmin@addsecurity.test')->firstOrFail();
@@ -29,28 +29,28 @@ class DemoAccountSeederSecurityTest extends TestCase
         $this->assertFalse($admin->fresh()->must_change_password);
     }
 
-    public function test_reseeding_renames_legacy_demo_login_and_updates_its_temporary_password(): void
+    public function test_reseeding_reuses_the_demo_account_and_updates_its_temporary_password(): void
     {
-        config(['edukit.seed_demo_accounts' => true]);
+        config(['addsecurity.seed_demo_accounts' => true]);
         $legacy = User::factory()->create([
-            'email' => 'superadmin@edukit.test',
+            'email' => 'superadmin@addsecurity.test',
             'must_change_password' => true,
         ]);
 
         app(RolesAndSuperAdminSeeder::class)->run();
 
-        $renamed = User::where('email', 'superadmin@addsecurity.test')->firstOrFail();
-        $this->assertSame($legacy->id, $renamed->id);
-        $this->assertDatabaseMissing('users', ['email' => 'superadmin@edukit.test']);
-        $this->assertTrue(Hash::check('AddSecurity@Super2026!Secure', $renamed->password));
+        $seeded = User::where('email', 'superadmin@addsecurity.test')->firstOrFail();
+        $this->assertSame($legacy->id, $seeded->id);
+        $this->assertDatabaseHas('users', ['email' => 'superadmin@addsecurity.test']);
+        $this->assertTrue(Hash::check('AddSecurity@Super2026!Secure', $seeded->password));
     }
 
-    public function test_legacy_bootstrap_settings_do_not_create_an_extra_account(): void
+    public function test_bootstrap_configuration_is_handled_by_the_initial_admin_seeder(): void
     {
         config([
-            'edukit.seed_demo_accounts' => true,
-            'edukit.initial_admin_email' => 'owner@example.test',
-            'edukit.initial_admin_password' => 'A-unique-setup-secret-12345',
+            'addsecurity.seed_demo_accounts' => true,
+            'addsecurity.bootstrap_admin_email' => 'owner@example.test',
+            'addsecurity.bootstrap_admin_password' => 'A-unique-setup-secret-12345',
         ]);
 
         app(RolesAndSuperAdminSeeder::class)->run();
@@ -61,7 +61,7 @@ class DemoAccountSeederSecurityTest extends TestCase
 
     public function test_demo_accounts_require_local_opt_in(): void
     {
-        config(['edukit.seed_demo_accounts' => false]);
+        config(['addsecurity.seed_demo_accounts' => false]);
 
         app(RolesAndSuperAdminSeeder::class)->run();
 
@@ -70,7 +70,7 @@ class DemoAccountSeederSecurityTest extends TestCase
 
     public function test_demo_credentials_cannot_sign_in_outside_local_or_testing_even_if_database_was_copied(): void
     {
-        config(['edukit.seed_demo_accounts' => true]);
+        config(['addsecurity.seed_demo_accounts' => true]);
         app(RolesAndSuperAdminSeeder::class)->run();
 
         $this->app['env'] = 'production';
@@ -96,8 +96,8 @@ class DemoAccountSeederSecurityTest extends TestCase
     public function test_demo_credentials_can_sign_in_online_when_explicitly_enabled(): void
     {
         config([
-            'edukit.seed_demo_accounts' => true,
-            'edukit.allow_demo_accounts_online' => true,
+            'addsecurity.seed_demo_accounts' => true,
+            'addsecurity.allow_demo_accounts_online' => true,
         ]);
         $this->app['env'] = 'production';
         $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class);

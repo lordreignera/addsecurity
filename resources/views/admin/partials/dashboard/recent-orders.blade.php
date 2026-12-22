@@ -5,7 +5,7 @@
                 <h2 id="recent-orders-title" class="text-base font-extrabold text-[#111111]">Recent orders</h2>
                 <p class="mt-0.5 text-xs text-slate-500">Latest security product orders.</p>
             </div>
-            <a href="{{ route('admin.invoices.index') }}" class="text-sm font-bold text-orange-700 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600">View all orders <span aria-hidden="true">→</span></a>
+            <a href="{{ route('admin.invoices.index') }}" class="text-sm font-bold text-red-700 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">View all orders <span aria-hidden="true">→</span></a>
         </div>
 
         <p class="px-4 pt-3 text-xs text-slate-500 md:hidden">Swipe horizontally to see all order details.</p>
@@ -26,9 +26,9 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($latestOrders as $order)
-                        <tr class="hover:bg-orange-50/30">
+                        <tr class="hover:bg-red-50/30">
                             <td class="whitespace-nowrap px-4 py-3">
-                                <a href="{{ route('admin.invoices.show', $order) }}" class="font-bold text-[#111111] hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">{{ $order->reference }}</a>
+                                <a href="{{ route('admin.invoices.show', $order) }}" class="font-bold text-[#111111] hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-600">{{ $order->reference }}</a>
                                 <span class="mt-0.5 block text-xs text-slate-500">{{ $order->source === \App\Models\ShoppingList::SOURCE_CART ? 'Cart order' : 'Security product request' }}</span>
                             </td>
                             <td class="max-w-56 px-4 py-3">
@@ -53,7 +53,7 @@
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-right font-bold tabular-nums text-slate-800">{{ $order->estimated_total !== null ? 'UGX '.number_format($order->estimated_total) : 'Not quoted' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-xs text-slate-500">{{ $order->created_at?->format('d M Y, H:i') }}</td>
-                            <td class="whitespace-nowrap px-4 py-3 text-right"><a href="{{ route('admin.invoices.show', $order) }}" class="rounded px-2 py-1 text-xs font-bold text-orange-700 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">Open<span class="sr-only"> {{ $order->reference }}</span></a></td>
+                            <td class="whitespace-nowrap px-4 py-3 text-right"><a href="{{ route('admin.invoices.show', $order) }}" class="rounded px-2 py-1 text-xs font-bold text-red-700 hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-600">Open<span class="sr-only"> {{ $order->reference }}</span></a></td>
                         </tr>
                     @empty
                         <tr><td colspan="8" class="px-4 py-10 text-center"><p class="text-sm font-semibold text-slate-700">No orders yet</p><p class="mt-1 text-xs text-slate-500">New security product orders will appear here.</p></td></tr>

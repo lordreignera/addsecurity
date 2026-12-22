@@ -134,7 +134,7 @@
                         @php
                             $productName = data_get($item, 'product_name') ?? data_get($item, 'name', 'Order item');
                             $productImage = data_get($item, 'product.image_url') ?? data_get($item, 'image_url');
-                            $fulfilmentSource = data_get($item, 'fulfilment_source', 'edukit');
+                            $fulfilmentSource = data_get($item, 'fulfilment_source', 'addsecurity');
                         @endphp
                         <tr>
                             <td>

@@ -188,7 +188,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
         ]);
     }
 
-    public function test_customer_submits_home_delivery_cart_and_receives_reviewed_invoice(): void
+    public function test_customer_submits_home_delivery_cart_and_receives_payable_invoice(): void
     {
         Role::findOrCreate('super-admin');
         $admin = User::factory()->create();
@@ -244,28 +244,18 @@ class OnboardingAndShoppingListFlowTest extends TestCase
         $this->assertSame($district->id, $shoppingList->district_id);
         $this->assertSame(0, $shoppingList->delivery_fee);
         $this->assertSame(120000, $shoppingList->estimated_total);
-        $this->assertSame(ShoppingList::STATUS_REVIEWING, $shoppingList->status);
+        $this->assertSame(ShoppingList::STATUS_QUOTED, $shoppingList->status);
         $this->assertSame(2, $shoppingList->cart_items[0]['quantity']);
         $this->assertSame(ShoppingList::PAYMENT_UNPAID, $shoppingList->payment_status);
         $this->assertFalse(session()->has('cart'));
 
-        $this->actingAs($admin)
-            ->patch(route('admin.invoices.update', $shoppingList), [
-                'status' => ShoppingList::STATUS_QUOTED,
-                'delivery_fee' => 15000,
-                'estimated_total' => 135000,
-            ])->assertRedirect();
-
-        $shoppingList->refresh();
-
-        $this->assertSame(15000, $shoppingList->delivery_fee);
-        $this->assertSame(135000, $shoppingList->estimated_total);
         $this->assertNull($shoppingList->assigned_driver_id);
 
         $this->actingAs($customer)->get(route('website.quote.show', $shoppingList->reference))
             ->assertOk()
-            ->assertSee('UGX 135,000')
+            ->assertSee('UGX 120,000')
             ->assertDontSee('John Driver')
+            ->assertSee('Home delivery fee')
             ->assertSee('Pesapal payment is not available yet');
     }
 
@@ -430,7 +420,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
             'api.flutterwave.com/v3/payments' => Http::response([
                 'status' => 'success',
                 'data' => [
-                    'link' => 'https://checkout.flutterwave.com/pay/edukit-test',
+                    'link' => 'https://checkout.flutterwave.com/pay/addsecurity-test',
                 ],
             ]),
         ]);
@@ -460,7 +450,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
 
         $this->withSession(['invoice_access' => [$shoppingList->id => true]])
             ->post(route('website.quote.pay', $shoppingList->reference), ['confirm_items' => '1'])
-            ->assertRedirect('https://checkout.flutterwave.com/pay/edukit-test');
+            ->assertRedirect('https://checkout.flutterwave.com/pay/addsecurity-test');
 
         $shoppingList->refresh();
 

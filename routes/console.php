@@ -26,5 +26,5 @@ $generateVapidKeys = function (): int {
 Artisan::command('addsecurity:generate-vapid-keys', $generateVapidKeys)
     ->purpose('Generate a VAPID key pair for installed-app push notifications');
 
-Artisan::command('edukit:generate-vapid-keys', $generateVapidKeys)
+Artisan::command('addsecurity:generate-vapid-keys', $generateVapidKeys)
     ->purpose('Compatibility alias for AddSecurity push key generation');

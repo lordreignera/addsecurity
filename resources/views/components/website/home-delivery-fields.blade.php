@@ -1,6 +1,6 @@
 @props([
     'districts',
-    'inputClass' => 'mt-1 w-full rounded-md border-[#e5e5e5] text-sm focus:border-orange-600 focus:ring-orange-600',
+    'inputClass' => 'mt-1 w-full rounded-md border-[#e5e5e5] text-sm focus:border-red-600 focus:ring-red-600',
 ])
 
 <input type="hidden" name="delivery_preference" value="home">

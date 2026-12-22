@@ -56,20 +56,26 @@ class ProductController extends Controller
             return response()->json(['products' => []]);
         }
 
-        $query = Product::query()->active();
+        $query = Product::query()->active()->with('category', 'approvedSupplierOffers.supplier');
         $this->matchSearch($query, $search);
+        $total = (clone $query)->count();
 
         $products = $query
             ->orderBy('name')
-            ->limit(6)
+            ->limit(100)
             ->get();
 
-        return response()->json(['products' => $products->map(fn (Product $product) => [
+        return response()->json(['total' => $total, 'products' => $products->map(fn (Product $product) => [
             'name' => $product->name,
             'url' => route('website.products.show', $product),
+            'cart_url' => route('website.cart.store', $product),
+            'image' => $product->image_url,
+            'category' => $product->category?->name ?? 'AddSecurity product',
+            'brand' => $product->brand,
             'price' => $product->marketplace_price > 0
                 ? 'UGX '.number_format($product->marketplace_price)
                 : 'Price on request',
+            'in_stock' => $product->marketplace_stock_quantity > 0 && $product->marketplace_price > 0,
         ])]);
     }
 

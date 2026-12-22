@@ -11,6 +11,7 @@ use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\ShoppingList;
 use App\Models\User;
+use Database\Seeders\AddSecurityProductSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -20,6 +21,61 @@ use Tests\TestCase;
 class GoLiveResetTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_online_reset_switch_allows_super_admin_to_restore_demo_inventory_without_deleting_orders(): void
+    {
+        config([
+            'app.env' => 'production',
+            'addsecurity.allow_demo_inventory_reset_online' => true,
+        ]);
+        $this->seed(AddSecurityProductSeeder::class);
+        $product = Product::query()->where('stock_quantity', '>', 0)->firstOrFail();
+        $order = ShoppingList::create([
+            'parent_name' => 'Keep Demo Order',
+            'phone' => '+256700000001',
+            'source' => ShoppingList::SOURCE_CART,
+            'reference' => 'AS-KEEP-DEMO-ORDER',
+            'status' => ShoppingList::STATUS_QUOTED,
+            'payment_status' => ShoppingList::PAYMENT_UNPAID,
+        ]);
+        $product->forceFill(['price' => 1, 'cost_price' => 1, 'stock_quantity' => 0, 'warehouse_stock_quantity' => 0])->save();
+
+        $admin = $this->userWithRole('super-admin');
+        $this->actingAs($admin)
+            ->post(route('admin.inventory.demo-reset.store'), [
+                'confirm_demo_reset' => '1',
+                'confirmation_phrase' => 'RESET DEMO INVENTORY',
+                'current_password' => 'password',
+            ])
+            ->assertRedirect(route('admin.inventory.index'))
+            ->assertSessionHas('status');
+
+        $product->refresh();
+        $this->assertSame(10, (int) $product->stock_quantity);
+        $this->assertSame(10, (int) $product->warehouse_stock_quantity);
+        $this->assertGreaterThan(0, (int) $product->cost_price);
+        $this->assertGreaterThan((int) $product->cost_price, (int) $product->price);
+        $this->assertDatabaseHas('shopping_lists', ['id' => $order->id]);
+        $this->assertDatabaseHas('inventory_movements', [
+            'product_id' => $product->id,
+            'type' => InventoryMovement::TYPE_OPENING_STOCK,
+        ]);
+    }
+
+    public function test_demo_inventory_reset_is_unavailable_when_demo_payments_are_off(): void
+    {
+        $admin = $this->userWithRole('super-admin');
+        $this->actingAs($admin)
+            ->get(route('admin.inventory.demo-reset'))
+            ->assertOk()
+            ->assertSee('ADDSECURITY_ALLOW_DEMO_INVENTORY_RESET_ONLINE=true');
+
+        $this->post(route('admin.inventory.demo-reset.store'), [
+            'confirm_demo_reset' => '1',
+            'confirmation_phrase' => 'RESET DEMO INVENTORY',
+            'current_password' => 'password',
+        ])->assertNotFound();
+    }
 
     public function test_reset_page_is_super_admin_only_and_disabled_by_default(): void
     {
@@ -43,7 +99,7 @@ class GoLiveResetTest extends TestCase
             ->post(route('admin.inventory.go-live-reset.store'), $this->confirmationData())
             ->assertNotFound();
 
-        config(['edukit.go_live_reset_enabled' => true]);
+        config(['addsecurity.go_live_reset_enabled' => true]);
         $product = $this->productWithStock();
 
         $this->post(route('admin.inventory.go-live-reset.store'), [
@@ -59,7 +115,7 @@ class GoLiveResetTest extends TestCase
     {
         Storage::fake('local');
         config(['filesystems.documents_disk' => 'local']);
-        config(['edukit.go_live_reset_enabled' => true]);
+        config(['addsecurity.go_live_reset_enabled' => true]);
 
         $admin = $this->userWithRole('super-admin');
         $product = $this->productWithStock();
@@ -150,7 +206,7 @@ class GoLiveResetTest extends TestCase
 
     public function test_reset_cannot_be_run_a_second_time(): void
     {
-        config(['edukit.go_live_reset_enabled' => true]);
+        config(['addsecurity.go_live_reset_enabled' => true]);
         $admin = $this->userWithRole('super-admin');
         $this->actingAs($admin)->post(route('admin.inventory.go-live-reset.store'), $this->confirmationData());
 

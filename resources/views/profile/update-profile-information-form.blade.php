@@ -69,13 +69,13 @@
                 <p class="text-sm mt-2">
                     {{ __('Your email address is unverified.') }}
 
-                    <button type="button" class="rounded-md text-sm font-semibold text-slate-600 underline hover:text-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2" wire:click.prevent="sendEmailVerification">
+                    <button type="button" class="rounded-md text-sm font-semibold text-slate-600 underline hover:text-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2" wire:click.prevent="sendEmailVerification">
                         {{ __('Click here to re-send the verification email.') }}
                     </button>
                 </p>
 
                 @if ($this->verificationLinkSent)
-                    <p class="mt-2 font-medium text-sm text-orange-600">
+                    <p class="mt-2 font-medium text-sm text-red-600">
                         {{ __('A new verification link has been sent to your email address.') }}
                     </p>
                 @endif

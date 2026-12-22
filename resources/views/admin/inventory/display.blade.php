@@ -2,13 +2,13 @@
     <x-slot name="header">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-                <p class="text-sm font-bold uppercase tracking-wide text-orange-700">Inventory / AddSecurity Systems display</p>
+                <p class="text-sm font-bold uppercase tracking-wide text-red-700">Inventory / AddSecurity Systems display</p>
                 <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Display Stock</h1>
                 <p class="mt-1 text-sm text-slate-500">AddSecurity Systems-owned units on display. Active catalogue products may also have separate supplier stock online.</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <a href="{{ route('admin.inventory.warehouse') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">Open warehouse stock</a>
-                <a href="{{ route('admin.inventory.index') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-orange-300 px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50">Stock overview</a>
+                <a href="{{ route('admin.inventory.index') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-red-300 px-4 py-2 text-sm font-bold text-red-800 hover:bg-red-50">Stock overview</a>
             </div>
         </div>
     </x-slot>
@@ -16,7 +16,7 @@
     <div class="px-4 py-6 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-[1500px] space-y-5">
             @if (session('status'))
-                <div class="rounded-md border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-bold text-orange-800">{{ session('status') }}</div>
+                <div class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-bold text-red-800">{{ session('status') }}</div>
             @endif
             @if ($errors->any())
                 <div class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{{ $errors->first() }}</div>
@@ -29,9 +29,9 @@
             </section>
 
             <form method="GET" action="{{ route('admin.inventory.display') }}" class="filter-bar">
-                <input name="q" value="{{ $search }}" maxlength="100" aria-label="Search display stock products" placeholder="Search product, SKU or brand" class="h-10 min-w-0 rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
-                <select name="category" class="h-10 min-w-0 rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600"><option value="">All categories</option>@foreach ($categories as $category)<option value="{{ $category->id }}" @selected($categoryId === (string) $category->id)>{{ $category->name }}</option>@endforeach</select>
-                <button class="h-10 rounded bg-[#111111] px-5 text-sm font-bold text-white hover:bg-orange-700">Filter</button>
+                <input name="q" value="{{ $search }}" maxlength="100" aria-label="Search display stock products" placeholder="Search product, SKU or brand" class="h-10 min-w-0 rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                <select name="category" class="h-10 min-w-0 rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600"><option value="">All categories</option>@foreach ($categories as $category)<option value="{{ $category->id }}" @selected($categoryId === (string) $category->id)>{{ $category->name }}</option>@endforeach</select>
+                <button class="h-10 rounded bg-[#111111] px-5 text-sm font-bold text-white hover:bg-red-700">Filter</button>
                 <a href="{{ route('admin.inventory.display') }}" class="grid h-10 place-items-center rounded border border-slate-300 px-4 text-sm font-bold text-slate-600 hover:bg-slate-50">Clear</a>
             </form>
 
@@ -58,7 +58,7 @@
                                     <td class="px-5 py-4"><span class="inline-flex rounded border px-2 py-1 text-xs font-bold {{ $product->is_active ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-slate-100 text-slate-600' }}">{{ $product->is_active ? 'Active listing' : 'Hidden listing' }}</span></td>
                                     <td class="px-5 py-4"><div class="flex min-w-[180px] flex-wrap gap-2">
                                         @can('inventory.manage')
-                                            <button type="button" @click="$dispatch('open-admin-modal', 'transfer-product-{{ $product->id }}')" @disabled($product->transferable_warehouse_quantity < 1) class="rounded border border-orange-300 px-3 py-2 text-xs font-bold text-orange-800 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-50">Move to display</button>
+                                            <button type="button" @click="$dispatch('open-admin-modal', 'transfer-product-{{ $product->id }}')" @disabled($product->transferable_warehouse_quantity < 1) class="rounded border border-red-300 px-3 py-2 text-xs font-bold text-red-800 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50">Move to display</button>
                                         @endcan
                                         @can('products.view')<a href="{{ route('admin.products.show', $product) }}" class="rounded border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Product details</a>@endcan
                                     </div></td>

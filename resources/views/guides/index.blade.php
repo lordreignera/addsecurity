@@ -15,13 +15,13 @@
         <x-slot name="header">
             <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                    <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">AddSecurity Systems help</p>
+                    <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-red-700">AddSecurity Systems help</p>
                     <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">User guide</h1>
                     <p class="mt-1 text-sm text-slate-500">Follow the workflow for your administrator workspace.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 print:hidden">
-                    <button type="button" onclick="window.print()" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-orange-300 px-4 text-sm font-extrabold text-orange-700 hover:bg-orange-50">Print / save as PDF</button>
-                    <a href="{{ route('user-guide.download') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md bg-orange-700 px-4 text-sm font-extrabold text-white hover:bg-orange-800">Download guide</a>
+                    <button type="button" onclick="window.print()" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-red-300 px-4 text-sm font-extrabold text-red-700 hover:bg-red-50">Print / save as PDF</button>
+                    <a href="{{ route('user-guide.download') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md bg-red-700 px-4 text-sm font-extrabold text-white hover:bg-red-800">Download guide</a>
                 </div>
             </div>
         </x-slot>
@@ -34,17 +34,17 @@
         </div>
     </x-admin-layout>
 @else
-    <x-portal-layout title="User Guide" :portal-name="$guide['portalName']" :navigation="$guide['navigation']" theme="orange">
+    <x-portal-layout title="User Guide" :portal-name="$guide['portalName']" :navigation="$guide['navigation']">
         <x-slot name="header">
             <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                    <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">AddSecurity Systems help</p>
+                    <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-red-700">AddSecurity Systems help</p>
                     <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">User guide</h1>
                     <p class="mt-1 text-sm text-slate-500">Follow the workflow for your {{ strtolower($guide['portalName']) }}.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 print:hidden">
-                    <button type="button" onclick="window.print()" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-orange-300 px-4 text-sm font-extrabold text-orange-700 hover:bg-orange-50">Print / save as PDF</button>
-                    <a href="{{ route('user-guide.download') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md bg-orange-700 px-4 text-sm font-extrabold text-white hover:bg-orange-800">Download guide</a>
+                    <button type="button" onclick="window.print()" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-red-300 px-4 text-sm font-extrabold text-red-700 hover:bg-red-50">Print / save as PDF</button>
+                    <a href="{{ route('user-guide.download') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md bg-red-700 px-4 text-sm font-extrabold text-white hover:bg-red-800">Download guide</a>
                 </div>
             </div>
         </x-slot>

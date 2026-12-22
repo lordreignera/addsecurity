@@ -14,7 +14,7 @@ return new class extends Migration
             $table->foreignId('product_id')->nullable()->constrained('products')->nullOnDelete();
             $table->foreignId('supplier_offer_id')->nullable()->constrained('supplier_offers')->nullOnDelete();
             $table->foreignId('supplier_id')->nullable()->constrained('suppliers')->nullOnDelete();
-            $table->string('fulfilment_source')->default('edukit');
+            $table->string('fulfilment_source')->default('addsecurity');
             $table->string('product_name');
             $table->string('sku')->nullable();
             $table->unsignedInteger('quantity');

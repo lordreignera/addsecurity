@@ -29,7 +29,7 @@ class HomeDeliveryService
         $data['class_level'] = null;
         $data['delivery_preference'] = 'home';
 
-        // Delivery cost is confirmed by the team against the entered address.
+        // AddSecurity delivery rates are not configured yet, so checkout currently charges UGX 0.
         // Supplier-direct fees remain calculated separately by the checkout.
         $data['delivery_fee'] = 0;
 

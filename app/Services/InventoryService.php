@@ -846,7 +846,7 @@ class InventoryService
     {
         $items = $shoppingList->fulfilmentItems()
             ->filter(fn (array $item): bool => (int) ($item['quantity'] ?? 0) > 0)
-            ->filter(fn (array $item): bool => ($item['fulfilment_source'] ?? 'edukit') === 'edukit')
+            ->filter(fn (array $item): bool => ($item['fulfilment_source'] ?? 'addsecurity') === 'addsecurity')
             ->values();
 
         if ($items->isEmpty()) {

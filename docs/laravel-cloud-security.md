@@ -27,14 +27,14 @@ SESSION_SECURE_COOKIE=true
 SESSION_HTTP_ONLY=true
 SESSION_SAME_SITE=lax
 
-EDUKIT_PAYMENT_MODE=flutterwave
+ADDSECURITY_PAYMENT_MODE=flutterwave
 # Keep false in production; enable only for a controlled dry run with demo payment mode.
-EDUKIT_ALLOW_DEMO_PAYMENTS_ONLINE=false
+ADDSECURITY_ALLOW_DEMO_PAYMENTS_ONLINE=false
 
 # Set for the first seed only, then remove and rebuild the config cache.
 ADDSECURITY_BOOTSTRAP_ADMIN_EMAIL=owner@example.com
 ADDSECURITY_BOOTSTRAP_ADMIN_PASSWORD=your-unique-long-password
-EDUKIT_SEED_DEMO_ACCOUNTS=false
+ADDSECURITY_SEED_DEMO_ACCOUNTS=false
 
 FLUTTERWAVE_PUBLIC_KEY=...
 FLUTTERWAVE_SECRET_KEY=...
@@ -43,9 +43,9 @@ FLUTTERWAVE_SECRET_HASH=...
 
 Laravel Cloud should generate and retain `APP_KEY`. Rotate it only with a planned key-rotation procedure using `APP_PREVIOUS_KEYS`, because changing it invalidates encrypted data and sessions.
 
-The demo account seeder and online demo payments are disabled in production by default. For a controlled dry run only, explicitly set `EDUKIT_PAYMENT_MODE=demo` and `EDUKIT_ALLOW_DEMO_PAYMENTS_ONLINE=true`, use test stock, and switch both settings back before real operations. The first seed provisions the production super administrator from the two private bootstrap secrets. Remove those secrets after success, change the temporary password at first sign in, and enable two-factor authentication or a passkey.
+The demo account seeder and online demo payments are disabled in production by default. For a controlled dry run only, explicitly set `ADDSECURITY_PAYMENT_MODE=demo` and `ADDSECURITY_ALLOW_DEMO_PAYMENTS_ONLINE=true`, use test stock, and switch both settings back before real operations. The first seed provisions the production super administrator from the two private bootstrap secrets. Remove those secrets after success, change the temporary password at first sign in, and enable two-factor authentication or a passkey.
 
-Use private object storage for uploaded shopping lists and partner documents. Set `DOCUMENTS_DISK` to the private Cloud storage disk. Product images may use the public disk.
+Use private object storage for partner documents. Set `DOCUMENTS_DISK` to the private Cloud storage disk. Product images may use the public disk.
 
 ## Operations
 

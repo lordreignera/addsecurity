@@ -27,7 +27,7 @@
             @elseif (! $resetEnabled)
                 <section class="rounded-md border border-amber-300 bg-amber-50 p-5">
                     <h2 class="font-extrabold text-amber-950">Reset is safely disabled</h2>
-                    <p class="mt-1 text-sm leading-6 text-amber-900">Testing can continue without risk. For the supervised pre-launch cutover only, set <code class="rounded bg-white px-1.5 py-0.5">EDUKIT_GO_LIVE_RESET_ENABLED=true</code>, clear Laravel’s cached configuration, and turn the flag off again after completion.</p>
+                    <p class="mt-1 text-sm leading-6 text-amber-900">Testing can continue without risk. For the supervised pre-launch cutover only, set <code class="rounded bg-white px-1.5 py-0.5">ADDSECURITY_GO_LIVE_RESET_ENABLED=true</code>, clear Laravel’s cached configuration, and turn the flag off again after completion.</p>
                 </section>
             @endif
 

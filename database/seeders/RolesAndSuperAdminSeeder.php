@@ -44,33 +44,29 @@ class RolesAndSuperAdminSeeder extends Seeder
         $this->call(PermissionSeeder::class);
 
         // Demo accounts require an explicit opt-in. Online use additionally
-        // requires EDUKIT_ALLOW_DEMO_ACCOUNTS_ONLINE=true.
+        // requires ADDSECURITY_ALLOW_DEMO_ACCOUNTS_ONLINE=true.
         $accounts = DemoAccountAccess::shouldSeed() ? [
             [
                 'name' => 'AddSecurity Systems Super Admin',
                 'email' => 'superadmin@addsecurity.test',
-                'legacy_email' => 'superadmin@edukit.test',
                 'password' => 'AddSecurity@Super2026!Secure',
                 'role' => 'super-admin',
             ],
             [
                 'name' => 'AddSecurity Systems Administrator',
                 'email' => 'admin@addsecurity.test',
-                'legacy_email' => 'admin@edukit.test',
                 'password' => 'AddSecurity@Admin2026!Secure',
                 'role' => 'admin',
             ],
             [
                 'name' => 'Finance Administrator',
                 'email' => 'finance@addsecurity.test',
-                'legacy_email' => 'finance@edukit.test',
                 'password' => 'AddSecurity@Finance2026!Secure',
                 'role' => 'finance-admin',
             ],
             [
                 'name' => 'AddSecurity Systems Supplier',
                 'email' => 'supplier@addsecurity.test',
-                'legacy_email' => 'supplier@edukit.test',
                 'password' => 'AddSecurity@Supplier2026!Secure',
                 'role' => 'supplier',
                 'profile' => 'supplier',
@@ -78,7 +74,6 @@ class RolesAndSuperAdminSeeder extends Seeder
             [
                 'name' => 'AddSecurity Systems Driver',
                 'email' => 'driver@addsecurity.test',
-                'legacy_email' => 'driver@edukit.test',
                 'password' => 'AddSecurity@Driver2026!Secure',
                 // This is the role used by routes/web.php for the driver workspace.
                 'role' => 'delivery-person',
@@ -89,10 +84,6 @@ class RolesAndSuperAdminSeeder extends Seeder
             foreach ($accounts as $account) {
                 $email = Str::lower($account['email']);
                 $user = User::where('email', $email)->first();
-
-                if (! $user && isset($account['legacy_email'])) {
-                    $user = User::where('email', Str::lower($account['legacy_email']))->first();
-                }
 
                 $user ??= new User(['email' => $email]);
 

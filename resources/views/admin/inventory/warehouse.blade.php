@@ -2,20 +2,20 @@
     <x-slot name="header">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-                <p class="text-sm font-bold uppercase tracking-wide text-orange-700">Inventory / Warehouse</p>
+                <p class="text-sm font-bold uppercase tracking-wide text-red-700">Inventory / Warehouse</p>
                 <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Warehouse Stock</h1>
                 <p class="mt-1 text-sm text-slate-500">Stock in storage. It is not available to customers until moved to display stock.</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <a href="{{ route('admin.inventory.index') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">Stock overview</a>
                 @can('inventory.import')
-                    <button type="button" @click="$dispatch('open-admin-modal', 'import-inventory')" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-orange-300 px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50"><x-ui.icon name="upload" size="size-4" /> Import CSV</button>
+                    <button type="button" @click="$dispatch('open-admin-modal', 'import-inventory')" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-red-300 px-4 py-2 text-sm font-bold text-red-800 hover:bg-red-50"><x-ui.icon name="upload" size="size-4" /> Import CSV</button>
                 @endcan
                 @can('inventory.export')
-                    <a href="{{ route('admin.inventory.export') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-orange-300 px-4 py-2 text-sm font-bold text-orange-800 hover:bg-orange-50"><x-ui.icon name="download" size="size-4" /> Export CSV</a>
+                    <a href="{{ route('admin.inventory.export') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-red-300 px-4 py-2 text-sm font-bold text-red-800 hover:bg-red-50"><x-ui.icon name="download" size="size-4" /> Export CSV</a>
                 @endcan
                 @can('products.create')
-                    <a href="{{ route('admin.products.create') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"><x-ui.icon name="plus" size="size-4" /> Add product</a>
+                    <a href="{{ route('admin.products.create') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md bg-red-700 px-4 py-2 text-sm font-bold text-white hover:bg-red-800"><x-ui.icon name="plus" size="size-4" /> Add product</a>
                 @endcan
             </div>
         </div>
@@ -24,23 +24,23 @@
     <div class="px-4 py-6 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-[1500px] space-y-5">
             @if (session('status'))
-                <div class="rounded-md border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-bold text-orange-800">{{ session('status') }}</div>
+                <div class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-bold text-red-800">{{ session('status') }}</div>
             @endif
             @if ($errors->any())
                 <div class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{{ $errors->first() }}</div>
             @endif
 
             <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Warehouse stock summary">
-                <article class="rounded-md border border-orange-200 bg-white p-4"><p class="text-xs font-bold uppercase text-orange-800">Warehouse units</p><p class="mt-2 text-3xl font-extrabold text-slate-950">{{ number_format($stats['units']) }}</p><p class="mt-1 text-xs text-slate-500">All products; table filters do not change this total</p></article>
+                <article class="rounded-md border border-red-200 bg-white p-4"><p class="text-xs font-bold uppercase text-red-800">Warehouse units</p><p class="mt-2 text-3xl font-extrabold text-slate-950">{{ number_format($stats['units']) }}</p><p class="mt-1 text-xs text-slate-500">All products; table filters do not change this total</p></article>
                 <article class="rounded-md border border-slate-200 bg-white p-4"><p class="text-xs font-bold uppercase text-slate-500">Products with stock</p><p class="mt-2 text-3xl font-extrabold text-slate-950">{{ number_format($stats['products']) }}</p><p class="mt-1 text-xs text-slate-500">Product lines across the full catalogue</p></article>
                 <article class="rounded-md border border-slate-200 bg-white p-4"><p class="text-xs font-bold uppercase text-slate-500">Costed warehouse value</p><p class="mt-2 text-2xl font-extrabold text-slate-950">UGX {{ number_format($stats['stock_value']) }}</p><p class="mt-1 text-xs text-slate-500">Remaining batch quantities at recorded cost, all products</p></article>
                 <article class="rounded-md border border-red-200 bg-red-50 p-4"><p class="text-xs font-bold uppercase text-red-800">Empty warehouse lines</p><p class="mt-2 text-3xl font-extrabold text-red-900">{{ number_format($stats['empty_products']) }}</p><p class="mt-1 text-xs text-red-700">Product lines across the full catalogue</p></article>
             </section>
 
             <form method="GET" action="{{ route('admin.inventory.warehouse') }}" class="filter-bar">
-                <input name="q" value="{{ $search }}" maxlength="100" aria-label="Search warehouse products" placeholder="Search product, SKU or brand" class="h-10 min-w-0 rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
-                <select name="category" class="h-10 min-w-0 rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600"><option value="">All categories</option>@foreach ($categories as $category)<option value="{{ $category->id }}" @selected($categoryId === (string) $category->id)>{{ $category->name }}</option>@endforeach</select>
-                <button class="h-10 rounded bg-[#111111] px-5 text-sm font-bold text-white hover:bg-orange-700">Filter</button>
+                <input name="q" value="{{ $search }}" maxlength="100" aria-label="Search warehouse products" placeholder="Search product, SKU or brand" class="h-10 min-w-0 rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                <select name="category" class="h-10 min-w-0 rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600"><option value="">All categories</option>@foreach ($categories as $category)<option value="{{ $category->id }}" @selected($categoryId === (string) $category->id)>{{ $category->name }}</option>@endforeach</select>
+                <button class="h-10 rounded bg-[#111111] px-5 text-sm font-bold text-white hover:bg-red-700">Filter</button>
                 <a href="{{ route('admin.inventory.warehouse') }}" class="grid h-10 place-items-center rounded border border-slate-300 px-4 text-sm font-bold text-slate-600 hover:bg-slate-50">Clear</a>
             </form>
 
@@ -63,8 +63,8 @@
                                         @endif
                                         @can('inventory.manage')
                                             @if (! $product->has_opening_stock)<button type="button" @click="$dispatch('open-admin-modal', 'opening-product-{{ $product->id }}')" class="rounded border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Opening stock</button>@endif
-                                            <button type="button" @click="$dispatch('open-admin-modal', 'intake-product-{{ $product->id }}')" class="rounded bg-orange-700 px-3 py-2 text-xs font-bold text-white hover:bg-orange-800">Receive stock</button>
-                                            <button type="button" @click="$dispatch('open-admin-modal', 'transfer-product-{{ $product->id }}')" @disabled($product->transferable_warehouse_quantity < 1) class="rounded border border-orange-300 px-3 py-2 text-xs font-bold text-orange-800 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-50">Move to display</button>
+                                            <button type="button" @click="$dispatch('open-admin-modal', 'intake-product-{{ $product->id }}')" class="rounded bg-red-700 px-3 py-2 text-xs font-bold text-white hover:bg-red-800">Receive stock</button>
+                                            <button type="button" @click="$dispatch('open-admin-modal', 'transfer-product-{{ $product->id }}')" @disabled($product->transferable_warehouse_quantity < 1) class="rounded border border-red-300 px-3 py-2 text-xs font-bold text-red-800 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50">Move to display</button>
                                         @endcan
                                         @can('products.view')<a href="{{ route('admin.products.show', $product) }}" class="rounded border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Product details</a>@endcan
                                     </div></td>

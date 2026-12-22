@@ -8,7 +8,7 @@
 
     <div class="py-8">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="mb-5 border-l-4 border-orange-500 bg-orange-50 px-4 py-3 text-sm leading-6 text-orange-950">Open an order to review its invoice, monitor payment, resolve stock issues, and assign an approved available driver. Drivers can start delivery after payment is verified.</div>
+            <div class="mb-5 border-l-4 border-red-500 bg-red-50 px-4 py-3 text-sm leading-6 text-red-950">Open an order to review its invoice, monitor payment, resolve stock issues, and assign an approved available driver. Drivers can start delivery after payment is verified.</div>
             <div class="mb-3 flex justify-end">
                 <a href="{{ route('admin.invoices.export', array_filter([
                     'q' => $search !== '' ? $search : null,
@@ -22,37 +22,37 @@
                     'from' => $dateFrom !== '' ? $dateFrom : null,
                     'to' => $dateTo !== '' ? $dateTo : null,
                     'exclude_demo' => $excludeDemo ? 1 : null,
-                ], fn ($value) => $value !== null && $value !== '')) }}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-orange-300 bg-orange-50 px-4 py-2 text-sm font-bold text-orange-800 transition hover:border-orange-500 hover:bg-orange-100 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                ], fn ($value) => $value !== null && $value !== '')) }}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-red-300 bg-red-50 px-4 py-2 text-sm font-bold text-red-800 transition hover:border-red-500 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-500">
                     <x-ui.icon name="download" size="size-4" /> Export filtered orders CSV
                 </a>
             </div>
             <form method="GET" action="{{ route('admin.invoices.index') }}" class="filter-bar mb-6">
-                <input name="q" value="{{ $search }}" placeholder="Search order, phone, customer or delivery address" class="rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
-                <select name="status" class="rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+                <input name="q" value="{{ $search }}" placeholder="Search order, phone, customer or delivery address" class="rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                <select name="status" class="rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                     <option value="">Any order status</option>
                     @foreach ($statuses as $value => $label)
                         <option value="{{ $value }}" @selected($selectedStatus === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
-                <select name="payment_status" class="rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+                <select name="payment_status" class="rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                     <option value="">Any payment</option>
                     @foreach ($paymentStatuses as $value => $label)
                         <option value="{{ $value }}" @selected($selectedPaymentStatus === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
-                <select name="delivery_status" class="rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+                <select name="delivery_status" class="rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                     <option value="">Any delivery</option>
                     @foreach ($deliveryStatuses as $value => $label)
                         <option value="{{ $value }}" @selected($selectedDeliveryStatus === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
-                <select name="driver_id" class="rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+                <select name="driver_id" class="rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                     <option value="">Any driver</option>
                     @foreach ($drivers as $driver)
                         <option value="{{ $driver->id }}" @selected((string) $driver->id === $selectedDriverId)>{{ $driver->name }}</option>
                     @endforeach
                 </select>
-                <select name="source" class="rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+                <select name="source" class="rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                     <option value="">Any source</option>
                     <option value="cart" @selected($selectedSource === 'cart')>Cart</option>
                     <option value="upload" @selected($selectedSource === 'upload')>Manual request</option>
@@ -60,7 +60,7 @@
                 <label class="flex items-center gap-2 text-xs font-bold text-red-700"><input type="checkbox" name="issues" value="1" @checked($issuesOnly) class="rounded border-red-300">Payment issues</label>
                 <div class="grid gap-2 sm:grid-cols-2 xl:col-span-4 xl:grid-cols-4">
                     <label class="block text-xs font-semibold text-slate-600">Date is
-                        <select name="date_field" class="mt-1 block w-full rounded-md border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+                        <select name="date_field" class="mt-1 block w-full rounded-md border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                             <option value="" @selected($dateField === '')>Any date</option>
                             <option value="created" @selected($dateField === 'created')>Order received</option>
                             <option value="paid" @selected($dateField === 'paid')>Payment date</option>
@@ -68,14 +68,14 @@
                         </select>
                     </label>
                     <label class="block text-xs font-semibold text-slate-600">From
-                        <input type="date" name="from" value="{{ $dateFrom }}" class="mt-1 block w-full rounded-md border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+                        <input type="date" name="from" value="{{ $dateFrom }}" class="mt-1 block w-full rounded-md border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                     </label>
                     <label class="block text-xs font-semibold text-slate-600">To
-                        <input type="date" name="to" value="{{ $dateTo }}" class="mt-1 block w-full rounded-md border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+                        <input type="date" name="to" value="{{ $dateTo }}" class="mt-1 block w-full rounded-md border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                     </label>
                     <div class="flex items-end justify-between gap-3">
-                        <label class="flex items-center gap-2 pb-2 text-xs font-semibold text-slate-600"><input type="checkbox" name="exclude_demo" value="1" @checked($excludeDemo) class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">Exclude demo payments</label>
-                        <button class="rounded-md bg-[#111111] px-5 py-2 text-sm font-bold text-white hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">Filter</button>
+                        <label class="flex items-center gap-2 pb-2 text-xs font-semibold text-slate-600"><input type="checkbox" name="exclude_demo" value="1" @checked($excludeDemo) class="rounded border-slate-300 text-red-600 focus:ring-red-500">Exclude demo payments</label>
+                        <button class="rounded-md bg-[#111111] px-5 py-2 text-sm font-bold text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">Filter</button>
                     </div>
                 </div>
             </form>
@@ -125,7 +125,7 @@
                                         @endif
                                     </td>
                                     <td class="px-5 py-4 text-right">
-                                        <a href="{{ route('admin.invoices.show', $invoice) }}" class="rounded bg-orange-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-800">Open order</a>
+                                        <a href="{{ route('admin.invoices.show', $invoice) }}" class="rounded bg-red-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-800">Open order</a>
                                     </td>
                                 </tr>
                             @empty

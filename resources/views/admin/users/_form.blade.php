@@ -5,12 +5,12 @@
 <div class="grid gap-5 sm:grid-cols-2">
     <div>
         <label for="name" class="text-sm font-bold text-slate-700">Full name</label>
-        <input id="name" name="name" value="{{ old('name', $user->name) }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+        <input id="name" name="name" value="{{ old('name', $user->name) }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
         @error('name') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
     <div>
         <label for="email" class="text-sm font-bold text-slate-700">Email address</label>
-        <input id="email" name="email" type="email" value="{{ old('email', $user->email) }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+        <input id="email" name="email" type="email" value="{{ old('email', $user->email) }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
         @error('email') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
     @php($selectedRoles = old('roles', $user->exists ? $user->roles->pluck('name')->all() : []))
@@ -20,8 +20,8 @@
         <div class="mt-3 grid gap-2 sm:grid-cols-2">
             @foreach ($roles as $value => $label)
                 @php($roleId = 'role_'.str_replace(['-', '.'], '_', $value))
-                <label for="{{ $roleId }}" class="flex cursor-pointer items-start gap-3 rounded-md border border-slate-200 px-3 py-3 transition hover:border-orange-300 hover:bg-orange-50">
-                    <input id="{{ $roleId }}" type="checkbox" name="roles[]" value="{{ $value }}" @checked(in_array($value, (array) $selectedRoles, true)) class="mt-0.5 rounded border-slate-300 text-orange-600 focus:ring-orange-600">
+                <label for="{{ $roleId }}" class="flex cursor-pointer items-start gap-3 rounded-md border border-slate-200 px-3 py-3 transition hover:border-red-300 hover:bg-red-50">
+                    <input id="{{ $roleId }}" type="checkbox" name="roles[]" value="{{ $value }}" @checked(in_array($value, (array) $selectedRoles, true)) class="mt-0.5 rounded border-slate-300 text-red-600 focus:ring-red-600">
                     <span><span class="block text-sm font-bold text-slate-800">{{ $label }}</span><span class="block text-xs text-slate-500">{{ $value }}</span></span>
                 </label>
             @endforeach
@@ -32,12 +32,12 @@
     @unless ($user->exists)
         <div>
             <label for="password" class="text-sm font-bold text-slate-700">Temporary password</label>
-            <input id="password" name="password" type="password" required autocomplete="new-password" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+            <input id="password" name="password" type="password" required autocomplete="new-password" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
             @error('password') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
         </div>
         <div>
             <label for="password_confirmation" class="text-sm font-bold text-slate-700">Confirm password</label>
-            <input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+            <input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
         </div>
         <div class="sm:col-span-2 border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
             Share this temporary password securely. The user will be sent to their profile to change it after signing in.
@@ -45,7 +45,7 @@
     @endunless
     <label class="sm:col-span-2 flex items-start gap-3 border border-slate-200 bg-slate-50 p-4">
         <input type="hidden" name="is_active" value="0">
-        <input name="is_active" type="checkbox" value="1" @checked(old('is_active', $user->is_active)) class="mt-0.5 rounded border-slate-300 text-orange-600 focus:ring-orange-600">
+        <input name="is_active" type="checkbox" value="1" @checked(old('is_active', $user->is_active)) class="mt-0.5 rounded border-slate-300 text-red-600 focus:ring-red-600">
         <span><span class="block text-sm font-bold text-slate-800">Active account</span><span class="mt-1 block text-xs leading-5 text-slate-500">Only active accounts can sign in. Deactivation also ends existing web sessions.</span></span>
     </label>
 </div>

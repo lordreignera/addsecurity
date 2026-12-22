@@ -32,7 +32,7 @@ Configure a valid, deliverable email address and a unique password of at least 8
 ```dotenv
 ADDSECURITY_BOOTSTRAP_ADMIN_EMAIL=owner@example.com
 ADDSECURITY_BOOTSTRAP_ADMIN_PASSWORD=your-unique-long-password
-EDUKIT_SEED_DEMO_ACCOUNTS=false
+ADDSECURITY_SEED_DEMO_ACCOUNTS=false
 ```
 
 Run `php artisan migrate --force` and `php artisan db:seed --force`. The seeder creates one verified super administrator with a required password change at first sign in. Repeating the seed does not reset its password or overwrite edited products. If the account already exists with another role, seeding stops instead of promoting it. After successful bootstrap, remove the two bootstrap secrets from the deployment environment and rebuild the Laravel config cache. Keep demo accounts disabled online. The admin signs in at `/login` and reaches `/admin`.

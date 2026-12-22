@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DeliveryFeeReportController as AdminDeliveryFeeRe
 use App\Http\Controllers\Admin\DriverController as AdminDriverController;
 use App\Http\Controllers\Admin\InventoryController as AdminInventoryController;
 use App\Http\Controllers\Admin\GoLiveResetController as AdminGoLiveResetController;
+use App\Http\Controllers\Admin\DemoInventoryResetController as AdminDemoInventoryResetController;
 use App\Http\Controllers\Admin\InvoiceController as AdminInvoiceController;
 use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
 use App\Http\Controllers\PushSubscriptionController;
@@ -55,14 +56,14 @@ Route::get('/quote/{reference}', [WebsiteCartController::class, 'quote'])->name(
 Route::post('/quote/{reference}/pay', [WebsiteCartController::class, 'pay'])->middleware('throttle:5,1')->name('website.quote.pay');
 Route::post('/quote/{reference}/received', [WebsiteTrackOrderController::class, 'acknowledgeReceipt'])->middleware('throttle:10,1')->name('website.quote.received');
 Route::get('/payments/flutterwave/callback', [WebsiteCartController::class, 'flutterwaveCallback'])->middleware('throttle:60,1')->name('website.payments.flutterwave.callback');
-Route::redirect('/upload-list', '/#contact')->name('website.upload-list');
+Route::get('/upload-list', fn () => redirect('/#contact'))->name('website.upload-list');
 Route::post('/upload-list', fn () => redirect('/#contact')->with('status', 'Please send a security assessment request using the form below.'))->middleware('throttle:5,1')->name('website.upload-list.store');
 Route::get('/track-order', [WebsiteTrackOrderController::class, 'index'])->name('website.track-order');
 Route::get('/customer/register', [CustomerRegistrationController::class, 'create'])->middleware('guest')->name('customer.register');
 Route::post('/customer/register', [CustomerRegistrationController::class, 'store'])->middleware(['guest', 'throttle:5,1'])->name('customer.register.store');
-Route::redirect('/for-suppliers', '/#contact')->name('website.suppliers');
+Route::get('/for-suppliers', fn () => redirect('/#contact'))->name('website.suppliers');
 Route::post('/for-suppliers', fn () => redirect('/#contact'))->middleware('throttle:5,1')->name('website.suppliers.store');
-Route::redirect('/for-drivers', '/#contact')->name('website.drivers');
+Route::get('/for-drivers', fn () => redirect('/#contact'))->name('website.drivers');
 Route::post('/for-drivers', fn () => redirect('/#contact'))->middleware('throttle:5,1')->name('website.drivers.store');
 Route::view('/join', 'website.join')->name('website.join');
 Route::get('/register', fn () => redirect()->route('website.join'));
@@ -153,6 +154,8 @@ Route::middleware([
         Route::get('inventory', [AdminInventoryController::class, 'index'])->middleware('permission:inventory.view')->name('inventory.index');
         Route::get('inventory/go-live-reset', [AdminGoLiveResetController::class, 'index'])->middleware('role:super-admin')->name('inventory.go-live-reset');
         Route::post('inventory/go-live-reset', [AdminGoLiveResetController::class, 'store'])->middleware('role:super-admin')->name('inventory.go-live-reset.store');
+        Route::get('inventory/demo-reset', [AdminDemoInventoryResetController::class, 'index'])->middleware('role:super-admin')->name('inventory.demo-reset');
+        Route::post('inventory/demo-reset', [AdminDemoInventoryResetController::class, 'store'])->middleware('role:super-admin')->name('inventory.demo-reset.store');
         Route::get('inventory/warehouse', [AdminInventoryController::class, 'warehouse'])->middleware('permission:inventory.view')->name('inventory.warehouse');
         Route::get('inventory/display', [AdminInventoryController::class, 'display'])->middleware('permission:inventory.view')->name('inventory.display');
         Route::get('inventory/sales', [AdminInventoryController::class, 'sales'])->middleware('permission:inventory.view')->name('inventory.sales');

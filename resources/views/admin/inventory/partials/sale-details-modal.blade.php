@@ -7,7 +7,7 @@
     maxWidth="max-w-2xl"
 >
     <div class="space-y-5">
-        <section class="flex items-center gap-4 rounded-lg border border-orange-100 bg-orange-50/60 p-4">
+        <section class="flex items-center gap-4 rounded-lg border border-red-100 bg-red-50/60 p-4">
             <div class="size-20 shrink-0 overflow-hidden rounded-md border border-slate-200 bg-white p-1">
                 @if ($saleProduct?->image_url)
                     <x-ui.responsive-image :src="$saleProduct->image_url" :alt="$saleProduct->name" :label="$saleProduct->category?->name ?? 'Product'" image-class="h-full w-full object-contain" />
@@ -16,7 +16,7 @@
                 @endif
             </div>
             <div class="min-w-0">
-                <p class="text-xs font-bold uppercase tracking-wide text-orange-700">{{ $saleProduct?->category?->name ?? 'Product sale' }}</p>
+                <p class="text-xs font-bold uppercase tracking-wide text-red-700">{{ $saleProduct?->category?->name ?? 'Product sale' }}</p>
                 <h3 class="mt-1 text-lg font-extrabold leading-tight text-[#111111]">{{ $movement->product_name ?? $saleProduct?->name ?? 'Deleted product' }}</h3>
                 <p class="mt-1 text-sm text-slate-600">SKU: {{ $movement->sku ?? $saleProduct?->sku ?? 'Not recorded' }}</p>
             </div>
@@ -39,7 +39,7 @@
                     <div class="flex justify-between gap-3"><dt class="text-slate-500">Sold</dt><dd class="text-right font-semibold text-slate-800">{{ $movement->occurred_at?->format('d M Y, H:i') ?? 'Not recorded' }}</dd></div>
                     <div class="flex justify-between gap-3"><dt class="text-slate-500">Order</dt><dd class="text-right font-semibold text-slate-800">
                         @if ($movement->shoppingList && auth()->user()->can('invoices.view'))
-                            <a href="{{ route('admin.invoices.show', $movement->shoppingList) }}" class="text-orange-700 hover:underline">{{ $movement->shoppingList->reference }}</a>
+                            <a href="{{ route('admin.invoices.show', $movement->shoppingList) }}" class="text-red-700 hover:underline">{{ $movement->shoppingList->reference }}</a>
                         @else
                             {{ $movement->shoppingList?->reference ?? $movement->reference ?? 'Not linked' }}
                         @endif
@@ -60,7 +60,7 @@
                         <div class="flex justify-between gap-3"><dt class="text-slate-500">Unit</dt><dd class="text-right font-semibold text-slate-800">{{ $saleProduct->unit ?: 'Not set' }}</dd></div>
                         <div class="flex justify-between gap-3"><dt class="text-slate-500">Current display stock</dt><dd class="text-right font-semibold text-slate-800">{{ number_format($saleProduct->stock_quantity) }}</dd></div>
                         @can('products.view')
-                            <div class="pt-1"><a href="{{ route('admin.products.show', $saleProduct) }}" class="font-bold text-orange-700 hover:underline">Open full product record</a></div>
+                            <div class="pt-1"><a href="{{ route('admin.products.show', $saleProduct) }}" class="font-bold text-red-700 hover:underline">Open full product record</a></div>
                         @endcan
                     </dl>
                 @else

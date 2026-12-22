@@ -73,7 +73,7 @@
         </div>
 
         <section id="products" class="scroll-mt-28 pt-7">
-            <div class="mb-4 flex items-center justify-between gap-3"><div><p class="text-xs font-extrabold uppercase tracking-wide text-red-700">Shop AddTech</p><h2 class="text-2xl font-black sm:text-3xl">Explore products</h2><p class="mt-1 text-xs text-slate-600">{{ number_format($activeProductCount) }} products available</p></div><a href="{{ route('website.products.index') }}" class="text-xs font-extrabold text-red-700 hover:underline">View all →</a></div>
+            <div class="mb-4 flex items-center justify-between gap-3"><div><p class="text-xs font-extrabold uppercase tracking-wide text-red-700">Shop AddTech</p><h2 data-live-product-heading class="text-2xl font-black sm:text-3xl">Explore products</h2><p data-live-product-count class="mt-1 text-xs text-slate-600">{{ number_format($activeProductCount) }} products available</p></div><a href="{{ route('website.products.index') }}" class="text-xs font-extrabold text-red-700 hover:underline">View all →</a></div>
             <form method="GET" action="{{ route('website.products.index') }}" class="mb-4 flex flex-wrap gap-2" aria-label="Filter all products">
                 <label class="sr-only" for="home-sort">Sort products</label><select id="home-sort" name="sort" class="rounded-md border-slate-300 py-2 text-xs"><option value="latest">Sort: Newest</option><option value="price_low">Price: Low to high</option><option value="price_high">Price: High to low</option></select>
                 <label class="sr-only" for="home-category">Category</label><select id="home-category" name="category" class="rounded-md border-slate-300 py-2 text-xs"><option value="">All categories</option>@foreach ($categories as $category)<option value="{{ $category->slug }}">{{ $category->name }}</option>@endforeach</select>
@@ -81,22 +81,23 @@
                 <label class="sr-only" for="home-availability">Availability</label><select id="home-availability" name="availability" class="rounded-md border-slate-300 py-2 text-xs"><option value="">All availability</option><option value="in_stock">In stock</option></select>
                 <button class="rounded-md bg-slate-900 px-4 text-xs font-bold text-white hover:bg-red-700">Apply</button>
             </form>
-            <div class="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4 2xl:grid-cols-6">
+            <div data-live-product-default class="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4 2xl:grid-cols-6">
                 @forelse ($products as $product) @include('website.partials.home.product-card', ['product' => $product]) @empty <p class="col-span-full rounded-xl border border-slate-200 bg-white p-8 text-sm">Our product catalogue is being prepared.</p> @endforelse
             </div>
+            <div data-live-product-grid hidden aria-live="polite" class="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4 2xl:grid-cols-6"></div>
         </section>
 
-        <section id="new-arrivals" class="scroll-mt-28 pt-10">
+        <section id="new-arrivals" data-live-product-hide class="scroll-mt-28 pt-10">
             <div class="mb-4 flex items-center justify-between"><h2 class="text-xl font-black sm:text-2xl">New Arrivals</h2><a href="{{ route('website.products.index', ['sort' => 'latest']) }}" class="text-xs font-extrabold text-red-700 hover:underline">View all →</a></div>
             <div class="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4 2xl:grid-cols-6">@forelse ($newArrivals as $product) @include('website.partials.home.product-card', ['product' => $product]) @empty <p class="col-span-full text-sm text-slate-600">New products will appear here.</p> @endforelse</div>
         </section>
 
-        <section id="featured-products" class="scroll-mt-28 pt-10">
+        <section id="featured-products" data-live-product-hide class="scroll-mt-28 pt-10">
             <div class="mb-4 flex items-center justify-between"><h2 class="text-xl font-black sm:text-2xl">Featured Products</h2><a href="{{ route('website.products.index') }}" class="text-xs font-extrabold text-red-700 hover:underline">View all →</a></div>
             <div class="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4 2xl:grid-cols-6">@forelse ($featuredProducts as $product) @include('website.partials.home.product-card', ['product' => $product]) @empty <p class="col-span-full rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600">Featured products will appear here soon. <a href="{{ route('website.products.index') }}" class="font-bold text-red-700 hover:underline">Browse all products</a></p> @endforelse</div>
         </section>
 
-        <section id="shop-by-category" class="scroll-mt-28 pt-10">
+        <section id="shop-by-category" data-live-product-hide class="scroll-mt-28 pt-10">
             <h2 class="mb-4 text-xl font-black sm:text-2xl">Shop by Category</h2>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
                 @foreach ($categories as $category)
@@ -109,7 +110,7 @@
             </div>
         </section>
 
-        <section id="special-offers" class="scroll-mt-28 pt-10">
+        <section id="special-offers" data-live-product-hide class="scroll-mt-28 pt-10">
             <h2 class="mb-4 text-xl font-black sm:text-2xl">Special Offers</h2>
             @if ($promotionBanners->isNotEmpty())
                 <div class="grid gap-3 sm:grid-cols-2">

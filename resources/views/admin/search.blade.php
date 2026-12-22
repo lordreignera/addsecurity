@@ -11,8 +11,8 @@
         <div class="mx-auto max-w-5xl space-y-4">
             <form method="GET" action="{{ route('admin.search') }}" class="filter-bar">
                 <label for="global-search-query" class="sr-only">Search orders, products, suppliers and delivery partners</label>
-                <input id="global-search-query" name="q" value="{{ $term }}" minlength="2" maxlength="100" required autofocus placeholder="Search orders, products, suppliers, delivery partners..." class="h-11 min-w-0 flex-1 rounded-md border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
-                <button class="h-11 rounded-md bg-orange-600 px-5 text-sm font-bold text-white transition hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">Search</button>
+                <input id="global-search-query" name="q" value="{{ $term }}" minlength="2" maxlength="100" required autofocus placeholder="Search orders, products, suppliers, delivery partners..." class="h-11 min-w-0 flex-1 rounded-md border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                <button class="h-11 rounded-md bg-red-600 px-5 text-sm font-bold text-white transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">Search</button>
             </form>
 
             <p class="px-1 text-sm text-slate-500">Showing matches for <span class="font-bold text-slate-800">&quot;{{ $term }}&quot;</span></p>
@@ -30,9 +30,9 @@
                             <h2 class="border-b border-slate-100 px-4 py-3 text-sm font-extrabold text-[#111111]">{{ $group }} <span class="ml-1 text-xs font-semibold text-slate-400">{{ $results->count() }}</span></h2>
                             <ul class="divide-y divide-slate-100">
                                 @foreach ($results as $result)
-                                    <li><a href="{{ $result['url'] }}" class="flex min-h-14 items-center justify-between gap-4 px-4 py-3 transition hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-orange-600">
+                                    <li><a href="{{ $result['url'] }}" class="flex min-h-14 items-center justify-between gap-4 px-4 py-3 transition hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-red-600">
                                         <span class="min-w-0"><span class="block truncate text-sm font-bold text-slate-800">{{ $result['title'] }}</span><span class="mt-0.5 block truncate text-xs text-slate-500">{{ $result['detail'] }}</span></span>
-                                        <span class="shrink-0 text-sm font-bold text-orange-700" aria-hidden="true">→</span>
+                                        <span class="shrink-0 text-sm font-bold text-red-700" aria-hidden="true">→</span>
                                     </a></li>
                                 @endforeach
                             </ul>

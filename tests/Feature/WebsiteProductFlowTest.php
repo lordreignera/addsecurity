@@ -132,7 +132,9 @@ class WebsiteProductFlowTest extends TestCase
         $this->getJson(route('website.products.suggest', ['search' => 'shoes']))
             ->assertOk()
             ->assertJsonCount(1, 'products')
-            ->assertJsonPath('products.0.name', 'Black School Shoes');
+            ->assertJsonPath('products.0.name', 'Black School Shoes')
+            ->assertJsonPath('products.0.in_stock', true)
+            ->assertJsonPath('products.0.cart_url', route('website.cart.store', ['product' => 'black-school-shoes']));
     }
 
     public function test_live_suggestions_work_from_a_single_typed_character_and_clear_returns_no_suggestions(): void
@@ -376,7 +378,7 @@ class WebsiteProductFlowTest extends TestCase
         $this->assertDatabaseCount('shopping_lists', 0);
     }
 
-    public function test_cart_checkout_uses_home_delivery_and_waits_for_staff_review(): void
+    public function test_cart_checkout_creates_a_payable_invoice_without_staff_quotation(): void
     {
         $district = District::create([
             'name' => 'Wakiso',
@@ -408,7 +410,7 @@ class WebsiteProductFlowTest extends TestCase
 
         $invoice = ShoppingList::firstOrFail();
 
-        $this->assertSame(ShoppingList::STATUS_REVIEWING, $invoice->status);
+        $this->assertSame(ShoppingList::STATUS_QUOTED, $invoice->status);
         $this->assertSame('+256700123456', $invoice->phone);
         $this->assertSame(ShoppingList::PAYMENT_UNPAID, $invoice->payment_status);
         $this->assertNull($invoice->school_id);
@@ -416,6 +418,7 @@ class WebsiteProductFlowTest extends TestCase
         $this->assertSame(60000, $invoice->items_subtotal);
         $this->assertSame(0, $invoice->delivery_fee);
         $this->assertSame(60000, $invoice->estimated_total);
+        $this->assertNotNull($invoice->reviewed_at);
         $this->assertSame($customer->id, $invoice->customer_user_id);
 
         $this->get(route('website.quote.show', $invoice->reference))
@@ -423,7 +426,7 @@ class WebsiteProductFlowTest extends TestCase
             ->assertSee('Wakiso, Gayaza, House 8')
             ->assertSee('Home delivery fee')
             ->assertSee('UGX 60,000')
-            ->assertSee('Your order is with our team');
+            ->assertSee('Review your payment');
     }
 
     public function test_cart_supports_legacy_public_product_image_paths(): void
@@ -450,7 +453,7 @@ class WebsiteProductFlowTest extends TestCase
         Storage::fake('s3');
         config([
             'filesystems.product_images_disk' => 's3',
-            'filesystems.disks.s3.url' => 'https://cdn.edukit.test',
+            'filesystems.disks.s3.url' => 'https://cdn.addsecurity.test',
         ]);
 
         Storage::disk('s3')->put('products/seed/cloud-only-product.png', 'image');
@@ -631,7 +634,7 @@ class WebsiteProductFlowTest extends TestCase
             ->assertOk()
             ->assertSee('Checkout as a guest')
             ->assertSee('Pesapal payment setup is still pending')
-            ->assertSee('Place order for review')
+            ->assertSee('Continue to payment')
             ->assertSee('name="email"', false);
 
         $this->post(route('website.cart.submit'), [
@@ -644,15 +647,16 @@ class WebsiteProductFlowTest extends TestCase
         ])->assertRedirect();
 
         $order = ShoppingList::firstOrFail();
+        $this->assertSame(ShoppingList::STATUS_QUOTED, $order->status);
         $this->assertNull($order->customer_user_id);
         $this->assertSame('claim.buyer@example.test', $order->email);
         $this->get(route('website.quote.show', $order->reference))
             ->assertOk()
-            ->assertSee('Your order is with our team')
+            ->assertSee('Review your payment')
             ->assertSee('Want to track this order later?')
             ->assertSee('c***@example.test')
             ->assertDontSee('claim.buyer@example.test')
-            ->assertDontSee('Pay now');
+            ->assertSee('Want to track this order later?');
 
         $this->post(route('customer.register.store'), [
             'name' => 'Guest Buyer',

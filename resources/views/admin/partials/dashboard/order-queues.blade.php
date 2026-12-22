@@ -12,20 +12,20 @@
                 <p class="mt-0.5 text-xs text-slate-500">Live queues that need review or a next step.</p>
             </div>
             @can('invoices.view')
-                <a href="{{ route('admin.invoices.index') }}" class="text-sm font-bold text-orange-700 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600">All orders <span aria-hidden="true">→</span></a>
+                <a href="{{ route('admin.invoices.index') }}" class="text-sm font-bold text-red-700 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">All orders <span aria-hidden="true">→</span></a>
             @endcan
         </div>
 
         @if ($visibleActionQueues->isNotEmpty())
             <div class="grid gap-x-6 px-4 sm:grid-cols-2">
                 @foreach ($visibleActionQueues as $queue)
-                    <a href="{{ $queue['route'] }}" class="group flex min-h-[68px] items-center gap-3 border-b border-slate-100 py-3 last:border-b-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500">
-                        <span class="grid size-9 shrink-0 place-items-center rounded-md bg-orange-50 text-orange-700"><x-ui.icon name="chevron-right" size="size-4" /></span>
+                    <a href="{{ $queue['route'] }}" class="group flex min-h-[68px] items-center gap-3 border-b border-slate-100 py-3 last:border-b-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-red-500">
+                        <span class="grid size-9 shrink-0 place-items-center rounded-md bg-red-50 text-red-700"><x-ui.icon name="chevron-right" size="size-4" /></span>
                         <span class="min-w-0 flex-1">
-                            <span class="block truncate text-sm font-bold text-slate-800 group-hover:text-orange-800">{{ $queue['label'] }}</span>
+                            <span class="block truncate text-sm font-bold text-slate-800 group-hover:text-red-800">{{ $queue['label'] }}</span>
                             <span class="mt-0.5 block text-xs text-slate-500">{{ $queue['description'] }}</span>
                         </span>
-                        <span class="min-w-9 rounded-full bg-orange-50 px-2.5 py-1 text-center text-sm font-extrabold tabular-nums text-orange-800">{{ number_format($queue['count']) }}</span>
+                        <span class="min-w-9 rounded-full bg-red-50 px-2.5 py-1 text-center text-sm font-extrabold tabular-nums text-red-800">{{ number_format($queue['count']) }}</span>
                     </a>
                 @endforeach
             </div>

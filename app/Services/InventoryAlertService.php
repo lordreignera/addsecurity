@@ -43,7 +43,7 @@ class InventoryAlertService
                 'title' => 'Low stock: '.$crossing['name'],
                 'body' => $crossing['stock_quantity'].' units remain; reorder level is '.$crossing['reorder_level'].'.',
                 'url' => route('admin.inventory.index', ['q' => $crossing['sku']]),
-                'tag' => 'edukit-low-stock-'.$crossing['product_id'],
+                'tag' => 'addsecurity-low-stock-'.$crossing['product_id'],
             ]);
         } catch (Throwable $exception) {
             report($exception);

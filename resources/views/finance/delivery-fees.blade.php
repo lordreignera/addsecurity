@@ -5,7 +5,7 @@
     ];
 @endphp
 
-<x-portal-layout title="Completed-order fees" portal-name="Finance Portal" :navigation="$navigation" theme="orange">
+<x-portal-layout title="Completed-order fees" portal-name="Finance Portal" :navigation="$navigation">
     <x-slot name="header">
         <div>
             <h1 class="text-2xl font-extrabold text-[#111111]">Completed-order fees</h1>

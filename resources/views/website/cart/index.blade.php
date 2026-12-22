@@ -106,7 +106,7 @@
                             <span class="font-black text-[#111111]">Estimated total</span>
                             <span class="font-black text-[#111111]" data-grand-total>UGX {{ number_format($subtotal) }}</span>
                         </div>
-                        <p class="mt-3 text-xs leading-5 text-slate-500">Home delivery is available. Any delivery charge for your address will be confirmed by our team before payment.</p>
+                        <p class="mt-3 text-xs leading-5 text-slate-500">AddSecurity home delivery is currently UGX 0. Supplier-direct delivery fees are included when applicable.</p>
                     </div>
 
                     <form method="POST" action="{{ route('website.cart.submit') }}" class="mt-5 grid gap-4 sm:grid-cols-2">
@@ -155,8 +155,8 @@
                             <textarea id="notes" name="notes" rows="3" class="mt-1 w-full rounded-md border-[#e5e5e5] text-sm focus:border-red-600 focus:ring-red-600">{{ old('notes') }}</textarea>
                         </div>
                         <div class="flex flex-col gap-2 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                            <p class="text-xs leading-5 text-slate-500">Your order is saved first. Our team confirms the home delivery fee and prepares the invoice before payment.</p>
-                            <button class="inline-flex min-h-12 justify-center rounded-lg bg-[#111111] px-5 py-3 text-sm font-bold text-white hover:bg-red-700">{{ $checkoutNow ? 'Place order for review' : 'Submit order for review' }}</button>
+                            <p class="text-xs leading-5 text-slate-500">Your invoice is created now. Review the total and continue to payment on the next screen.</p>
+                            <button class="inline-flex min-h-12 justify-center rounded-lg bg-[#111111] px-5 py-3 text-sm font-bold text-white hover:bg-red-700">{{ $checkoutNow ? 'Continue to payment' : 'Checkout and pay' }}</button>
                         </div>
                     </form>
                 </div>

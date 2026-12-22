@@ -12,6 +12,5 @@ doc/*.docx filter=lfs diff=lfs merge=lfs -text
 public/images/products/*.xlsx filter=lfs diff=lfs merge=lfs -text
 public/images/products/graphite-art-pencils.png filter=lfs diff=lfs merge=lfs -text
 public/images/products/dove-deodorant.png filter=lfs diff=lfs merge=lfs -text
-public/images/website/edukit-hero.png filter=lfs diff=lfs merge=lfs -text
 public/images/products/dashbord[[:space:]]ui.png filter=lfs diff=lfs merge=lfs -text
 public/images/products/fogg-body-spray.png filter=lfs diff=lfs merge=lfs -text

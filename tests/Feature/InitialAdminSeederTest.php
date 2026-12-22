@@ -21,7 +21,7 @@ class InitialAdminSeederTest extends TestCase
     public function test_fresh_seed_creates_usable_super_admin_and_catalogue(): void
     {
         config([
-            'edukit.seed_demo_accounts' => false,
+            'addsecurity.seed_demo_accounts' => false,
             'addsecurity.bootstrap_admin_email' => 'owner@example.com',
             'addsecurity.bootstrap_admin_password' => 'A-unique-setup-secret-12345',
         ]);
@@ -44,7 +44,7 @@ class InitialAdminSeederTest extends TestCase
     public function test_production_bootstrap_accepts_an_eight_character_password_and_normal_email(): void
     {
         config([
-            'edukit.seed_demo_accounts' => false,
+            'addsecurity.seed_demo_accounts' => false,
             'addsecurity.bootstrap_admin_email' => 'security.manager@example.com',
             'addsecurity.bootstrap_admin_password' => 'Secure8!',
         ]);
@@ -63,7 +63,7 @@ class InitialAdminSeederTest extends TestCase
     public function test_reseeding_preserves_admin_password_and_product_edits(): void
     {
         config([
-            'edukit.seed_demo_accounts' => false,
+            'addsecurity.seed_demo_accounts' => false,
             'addsecurity.bootstrap_admin_email' => 'owner@example.com',
             'addsecurity.bootstrap_admin_password' => 'A-unique-setup-secret-12345',
         ]);
@@ -95,7 +95,7 @@ class InitialAdminSeederTest extends TestCase
     public function test_production_seed_fails_without_usable_admin_credentials(): void
     {
         config([
-            'edukit.seed_demo_accounts' => false,
+            'addsecurity.seed_demo_accounts' => false,
             'addsecurity.bootstrap_admin_email' => null,
             'addsecurity.bootstrap_admin_password' => null,
         ]);
@@ -110,7 +110,7 @@ class InitialAdminSeederTest extends TestCase
     public function test_production_bootstrap_admin_can_sign_in_while_demo_accounts_remain_blocked(): void
     {
         config([
-            'edukit.seed_demo_accounts' => false,
+            'addsecurity.seed_demo_accounts' => false,
             'addsecurity.bootstrap_admin_email' => 'owner@example.com',
             'addsecurity.bootstrap_admin_password' => 'A-unique-setup-secret-12345',
         ]);

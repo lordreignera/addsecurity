@@ -16,10 +16,10 @@
 @endphp
 
 @if ($lines->isNotEmpty())
-    <section class="mx-auto mb-6 max-w-7xl rounded-lg border border-orange-200 bg-white shadow-sm" aria-labelledby="fulfilment-heading">
-        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-orange-100 bg-orange-50/60 px-5 py-4 sm:px-6">
+    <section class="mx-auto mb-6 max-w-7xl rounded-lg border border-red-200 bg-white shadow-sm" aria-labelledby="fulfilment-heading">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-red-100 bg-red-50/60 px-5 py-4 sm:px-6">
             <div>
-                <p class="text-xs font-extrabold uppercase tracking-wide text-orange-800">Order fulfilment</p>
+                <p class="text-xs font-extrabold uppercase tracking-wide text-red-800">Order fulfilment</p>
                 <h2 id="fulfilment-heading" class="mt-1 text-xl font-black text-[#111111]">{{ $invoice->payment_status === \App\Models\ShoppingList::PAYMENT_PAID ? 'Check, pack and assign this order' : 'Products on this order' }}</h2>
                 <p class="mt-1 max-w-3xl text-sm text-slate-600">
                     @if ($invoice->payment_status === \App\Models\ShoppingList::PAYMENT_PAID)
@@ -37,8 +37,8 @@
 
         @if ($invoice->payment_status === \App\Models\ShoppingList::PAYMENT_PAID)
             <ol class="grid gap-2 border-b border-slate-100 p-4 text-sm sm:grid-cols-3 sm:p-5" aria-label="Fulfilment progress">
-                <li class="rounded-md border p-3 {{ $availabilityChecked ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : 'border-orange-200 bg-orange-50 text-orange-950' }}" @if (! $availabilityChecked) aria-current="step" @endif>
-                    <span class="flex items-center gap-2 font-extrabold"><span class="grid size-7 shrink-0 place-items-center rounded-full {{ $availabilityChecked ? 'bg-emerald-700 text-white' : 'bg-orange-700 text-white' }}">{{ $availabilityChecked ? '✓' : '1' }}</span>Availability {{ $availabilityChecked ? 'checked' : 'to check' }}</span>
+                <li class="rounded-md border p-3 {{ $availabilityChecked ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : 'border-red-200 bg-red-50 text-red-950' }}" @if (! $availabilityChecked) aria-current="step" @endif>
+                    <span class="flex items-center gap-2 font-extrabold"><span class="grid size-7 shrink-0 place-items-center rounded-full {{ $availabilityChecked ? 'bg-emerald-700 text-white' : 'bg-red-700 text-white' }}">{{ $availabilityChecked ? '✓' : '1' }}</span>Availability {{ $availabilityChecked ? 'checked' : 'to check' }}</span>
                     <span class="mt-1 block pl-9 text-xs">{{ $availabilityChecked ? 'Saved '.$invoice->packed_at->format('d M, H:i') : 'Review every product below.' }}</span>
                 </li>
                 <li class="rounded-md border p-3 {{ $itemsPacked ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : ($allItemsUnavailable ? 'border-slate-200 bg-slate-50 text-slate-600' : 'border-slate-200 bg-white text-slate-700') }}" @if (! $itemsPacked && ! $allItemsUnavailable) aria-current="step" @endif>
@@ -72,7 +72,7 @@
                         <article class="grid gap-3 rounded-md border border-slate-200 p-3 sm:p-4 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.85fr)] lg:items-center" data-product-row data-ordered-quantity="{{ $orderedQuantity }}">
                             <div class="flex gap-3">
                                 @if ($itemImage)
-                                    <button type="button" class="size-20 shrink-0 overflow-hidden rounded-md border border-slate-200 bg-slate-50 p-1 hover:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500" data-image-preview data-image-url="{{ $itemImage }}" data-image-name="{{ $item->product_name }}" aria-label="View full image of {{ $item->product_name }}"><x-ui.responsive-image :src="$itemImage" :alt="$item->product_name" label="Product image unavailable" image-class="h-full w-full object-contain" /></button>
+                                    <button type="button" class="size-20 shrink-0 overflow-hidden rounded-md border border-slate-200 bg-slate-50 p-1 hover:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500" data-image-preview data-image-url="{{ $itemImage }}" data-image-name="{{ $item->product_name }}" aria-label="View full image of {{ $item->product_name }}"><x-ui.responsive-image :src="$itemImage" :alt="$item->product_name" label="Product image unavailable" image-class="h-full w-full object-contain" /></button>
                                 @else
                                     <div class="size-20 shrink-0 overflow-hidden rounded-md border border-slate-200 bg-slate-50 p-1"><x-ui.responsive-image :src="$itemImage" :alt="$item->product_name" label="Product image unavailable" image-class="h-full w-full object-contain" /></div>
                                 @endif
@@ -85,7 +85,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700" for="availability_{{ $item->id }}">Availability</label>
-                                <select id="availability_{{ $item->id }}" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600" data-availability-select>
+                                <select id="availability_{{ $item->id }}" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600" data-availability-select>
                                     <option value="available" @selected($availability === 'available')>Available</option>
                                     @if ($orderedQuantity > 1)<option value="partial" @selected($availability === 'partial')>Partially unavailable</option>@endif
                                     <option value="unavailable" @selected($availability === 'unavailable')>Unavailable</option>
@@ -94,11 +94,11 @@
                             <div class="mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] gap-2 border-t border-red-100 pt-3 sm:col-span-2" data-shortage-fields style="{{ (int) $unavailableValue === 0 ? 'display: none;' : '' }}">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700" for="unavailable_{{ $item->id }}">Unavailable qty</label>
-                                    <input id="unavailable_{{ $item->id }}" name="items[{{ $item->id }}][unavailable_quantity]" type="number" min="0" max="{{ $orderedQuantity }}" value="{{ $unavailableValue }}" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600" data-unavailable-quantity>
+                                    <input id="unavailable_{{ $item->id }}" name="items[{{ $item->id }}][unavailable_quantity]" type="number" min="0" max="{{ $orderedQuantity }}" value="{{ $unavailableValue }}" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600" data-unavailable-quantity>
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-red-800" for="reason_{{ $item->id }}">Why is it unavailable?</label>
-                                    <select id="reason_{{ $item->id }}" name="items[{{ $item->id }}][unavailable_reason]" class="mt-1 w-full rounded border-red-200 text-sm focus:border-orange-600 focus:ring-orange-600" data-unavailable-reason>
+                                    <select id="reason_{{ $item->id }}" name="items[{{ $item->id }}][unavailable_reason]" class="mt-1 w-full rounded border-red-200 text-sm focus:border-red-600 focus:ring-red-600" data-unavailable-reason>
                                         <option value="">Choose a reason</option>
                                         @foreach (\App\Models\ShoppingListItem::unavailableReasons() as $reason => $reasonLabel)
                                             <option value="{{ $reason }}" @selected(old("items.{$item->id}.unavailable_reason", $item->unavailable_reason) === $reason)>{{ $reasonLabel }}</option>
@@ -107,7 +107,7 @@
                                 </div>
                                 <div class="col-span-2">
                                     <label class="block text-xs font-bold text-slate-700" for="note_{{ $item->id }}">Note for customer <span class="font-normal text-slate-500">(optional)</span></label>
-                                    <input id="note_{{ $item->id }}" name="items[{{ $item->id }}][unavailable_note]" maxlength="500" value="{{ old("items.{$item->id}.unavailable_note", $item->unavailable_note) }}" placeholder="Short explanation" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+                                    <input id="note_{{ $item->id }}" name="items[{{ $item->id }}][unavailable_note]" maxlength="500" value="{{ old("items.{$item->id}.unavailable_note", $item->unavailable_note) }}" placeholder="Short explanation" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                                 </div>
                             </div>
                             @error("items.{$item->id}.unavailable_reason") <p class="mt-2 text-xs font-bold text-red-700">{{ $message }}</p> @enderror
@@ -118,12 +118,12 @@
                 <div class="mt-4 grid gap-4 border-t border-slate-100 pt-4 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
                     <div class="rounded-md border border-slate-200 bg-slate-50 p-3" data-pack-confirmation-wrap>
                         <p class="text-xs font-extrabold uppercase tracking-wide text-slate-500">Step 2 · Pack</p>
-                        <label class="mt-2 flex cursor-pointer items-start gap-2 text-sm font-semibold text-slate-800"><input type="checkbox" name="packed_items_confirmed" value="1" @checked(old('packed_items_confirmed', $invoice->packed_at)) class="mt-0.5 rounded border-slate-300 text-orange-600 focus:ring-orange-500" data-pack-confirmation><span>I confirm the available quantities above are packed and ready.</span></label>
+                        <label class="mt-2 flex cursor-pointer items-start gap-2 text-sm font-semibold text-slate-800"><input type="checkbox" name="packed_items_confirmed" value="1" @checked(old('packed_items_confirmed', $invoice->packed_at)) class="mt-0.5 rounded border-slate-300 text-red-600 focus:ring-red-500" data-pack-confirmation><span>I confirm the available quantities above are packed and ready.</span></label>
                         @error('packed_items_confirmed') <p class="mt-1 text-xs font-bold text-red-700">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label class="block text-sm font-bold text-slate-800" for="fulfilment_driver">Step 3 · Assign driver</label>
-                        <select id="fulfilment_driver" name="assigned_driver_id" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600 sm:max-w-xl" data-driver-select>
+                        <select id="fulfilment_driver" name="assigned_driver_id" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600 sm:max-w-xl" data-driver-select>
                             <option value="">Select approved and available driver</option>
                             @foreach ($drivers as $driver)
                                 <option value="{{ $driver->id }}" @selected((int) old('assigned_driver_id', $invoice->assigned_driver_id) === $driver->id)>{{ $driver->name }}{{ $driver->phone ? ' · '.$driver->phone : '' }}</option>
@@ -132,7 +132,7 @@
                         @error('assigned_driver_id') <p class="mt-1 text-xs font-bold text-red-700">{{ $message }}</p> @enderror
                         <p class="mt-1 text-xs text-slate-500" data-driver-hint>Choose an approved, available driver for packed items.</p>
                     </div>
-                    <button class="min-h-11 rounded-md bg-orange-700 px-5 py-3 text-sm font-extrabold text-white hover:bg-orange-800 focus:outline-none focus:ring-2 focus:ring-orange-600 focus:ring-offset-2 disabled:cursor-wait disabled:opacity-70" data-packing-submit data-delivery-label="{{ $invoice->packed_at ? 'Update packing & driver' : 'Confirm packing & assign driver' }}">{{ $invoice->packed_at ? 'Update packing & driver' : 'Confirm packing & assign driver' }}</button>
+                    <button class="min-h-11 rounded-md bg-red-700 px-5 py-3 text-sm font-extrabold text-white hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 disabled:cursor-wait disabled:opacity-70" data-packing-submit data-delivery-label="{{ $invoice->packed_at ? 'Update packing & driver' : 'Confirm packing & assign driver' }}">{{ $invoice->packed_at ? 'Update packing & driver' : 'Confirm packing & assign driver' }}</button>
                 </div>
                 @error('fulfilment') <p class="mt-3 rounded border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-800">{{ $message }}</p> @enderror
             </form>
@@ -187,7 +187,7 @@
                 @foreach ($lines as $item)
                     <article class="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
                         @if ($item->product?->image_url)
-                            <button type="button" class="size-16 shrink-0 overflow-hidden rounded border border-slate-200 bg-slate-50 p-1 hover:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500" data-image-preview data-image-url="{{ $item->product->image_url }}" data-image-name="{{ $item->product_name }}" aria-label="View full image of {{ $item->product_name }}"><x-ui.responsive-image :src="$item->product->image_url" :alt="$item->product_name" label="Product image unavailable" image-class="h-full w-full object-contain" /></button>
+                            <button type="button" class="size-16 shrink-0 overflow-hidden rounded border border-slate-200 bg-slate-50 p-1 hover:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500" data-image-preview data-image-url="{{ $item->product->image_url }}" data-image-name="{{ $item->product_name }}" aria-label="View full image of {{ $item->product_name }}"><x-ui.responsive-image :src="$item->product->image_url" :alt="$item->product_name" label="Product image unavailable" image-class="h-full w-full object-contain" /></button>
                         @else
                             <div class="size-16 shrink-0 overflow-hidden rounded border border-slate-200 bg-slate-50 p-1"><x-ui.responsive-image :src="null" :alt="$item->product_name" label="Product image unavailable" image-class="h-full w-full object-contain" /></div>
                         @endif
@@ -216,12 +216,12 @@
                         @if ($invoice->payment_provider === 'demo')<p class="mt-1 font-semibold">No money was collected or returned in demo mode.</p>@endif
                     </div>
                 @elseif ($invoice->packed_at)
-                    <form method="POST" action="{{ route('admin.invoices.manual-refund', $invoice) }}" class="grid gap-3 rounded-md border border-orange-200 bg-orange-50 p-4 sm:grid-cols-[1fr_auto] sm:items-end">
+                    <form method="POST" action="{{ route('admin.invoices.manual-refund', $invoice) }}" class="grid gap-3 rounded-md border border-red-200 bg-red-50 p-4 sm:grid-cols-[1fr_auto] sm:items-end">
                         @csrf
                         @method('PATCH')
                         <div>
-                            <h3 class="font-extrabold text-orange-950">Record refund made outside AddSecurity Systems</h3>
-                            <p class="mt-1 text-sm text-orange-900">
+                            <h3 class="font-extrabold text-red-950">Record refund made outside AddSecurity Systems</h3>
+                            <p class="mt-1 text-sm text-red-900">
                                 @if ($invoice->payment_provider === 'demo')
                                     Dry-run refund record: <strong>UGX {{ number_format($invoice->manualRefundOutstanding()) }}</strong>. No money was collected or returned.
                                 @else
@@ -229,22 +229,22 @@
                                 @endif
                                 Partial deliveries keep the convenience fee; it is included only when no products can be delivered.
                             </p>
-                            <label for="manual_refund_reference" class="mt-3 block text-xs font-bold text-orange-950">{{ $invoice->payment_provider === 'demo' ? 'Dry-run refund reference' : 'Mobile Money / external transaction reference' }}</label>
-                            <input id="manual_refund_reference" name="manual_refund_reference" required maxlength="160" value="{{ old('manual_refund_reference') }}" class="mt-1 w-full rounded border-orange-300 text-sm focus:border-orange-600 focus:ring-orange-600 sm:max-w-xl">
+                            <label for="manual_refund_reference" class="mt-3 block text-xs font-bold text-red-950">{{ $invoice->payment_provider === 'demo' ? 'Dry-run refund reference' : 'Mobile Money / external transaction reference' }}</label>
+                            <input id="manual_refund_reference" name="manual_refund_reference" required maxlength="160" value="{{ old('manual_refund_reference') }}" class="mt-1 w-full rounded border-red-300 text-sm focus:border-red-600 focus:ring-red-600 sm:max-w-xl">
                             @error('manual_refund_reference') <p class="mt-1 text-xs font-bold text-red-700">{{ $message }}</p> @enderror
                             @error('refund') <p class="mt-1 text-xs font-bold text-red-700">{{ $message }}</p> @enderror
                         </div>
                         <button class="rounded-md bg-[#111111] px-5 py-3 text-sm font-extrabold text-white hover:bg-[#a30013]">{{ $invoice->payment_provider === 'demo' ? 'Record dry-run refund' : 'Confirm refund sent' }}</button>
                     </form>
                 @else
-                    <p class="rounded-md border border-orange-200 bg-orange-50 p-3 text-sm text-orange-950">Once the packing quantities are saved, record the {{ $invoice->payment_provider === 'demo' ? 'dry-run refund' : 'manual refund' }} here. Current amount: <strong>UGX {{ number_format($invoice->manualRefundOutstanding()) }}</strong>.</p>
+                    <p class="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-950">Once the packing quantities are saved, record the {{ $invoice->payment_provider === 'demo' ? 'dry-run refund' : 'manual refund' }} here. Current amount: <strong>UGX {{ number_format($invoice->manualRefundOutstanding()) }}</strong>.</p>
                 @endif
             </div>
         @endif
         <dialog class="w-[min(96vw,70rem)] max-w-none rounded-xl border border-slate-200 bg-white p-0 shadow-2xl backdrop:bg-slate-950/80" data-product-image-dialog aria-labelledby="product-image-caption">
             <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
                 <p id="product-image-caption" class="font-bold text-slate-900" data-product-image-caption>Product image</p>
-                <button type="button" class="rounded border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-orange-500" data-close-product-image>Close</button>
+                <button type="button" class="rounded border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-red-500" data-close-product-image>Close</button>
             </div>
             <div class="grid min-h-64 max-h-[80vh] place-items-center bg-slate-50 p-4 sm:p-8"><img src="" alt="" class="max-h-[72vh] max-w-full object-contain" data-product-image-large></div>
         </dialog>

@@ -20,7 +20,7 @@ class DemoPaymentTest extends TestCase
     public function test_demo_payment_requires_item_confirmation_and_records_stock_once_without_provider_call(): void
     {
         Mail::fake();
-        config(['edukit.payment_mode' => 'demo', 'app.env' => 'testing']);
+        config(['addsecurity.payment_mode' => 'demo', 'app.env' => 'testing']);
         Http::fake();
 
         $product = Product::create([
@@ -38,7 +38,7 @@ class DemoPaymentTest extends TestCase
             'delivery_preference' => 'school',
             'cart_items' => [[
                 'product_id' => $product->id, 'name' => $product->name,
-                'sku' => $product->sku, 'fulfilment_source' => 'edukit',
+                'sku' => $product->sku, 'fulfilment_source' => 'addsecurity',
                 'quantity' => 1, 'unit_price' => 45000, 'line_total' => 45000,
             ]],
             'items_subtotal' => 45000, 'delivery_fee' => 5000,
@@ -71,7 +71,7 @@ class DemoPaymentTest extends TestCase
 
     public function test_demo_mode_is_disabled_in_production(): void
     {
-        config(['edukit.payment_mode' => 'demo', 'app.env' => 'production']);
+        config(['addsecurity.payment_mode' => 'demo', 'app.env' => 'production']);
 
         $this->assertFalse(\App\Support\PaymentMode::demoEnabled());
     }
@@ -79,18 +79,18 @@ class DemoPaymentTest extends TestCase
     public function test_demo_mode_can_be_explicitly_enabled_for_an_online_dry_run(): void
     {
         config([
-            'edukit.payment_mode' => 'demo',
-            'edukit.allow_demo_payments_online' => true,
+            'addsecurity.payment_mode' => 'demo',
+            'addsecurity.allow_demo_payments_online' => true,
             'app.env' => 'production',
         ]);
 
         $this->assertTrue(\App\Support\PaymentMode::demoEnabled());
     }
 
-    public function test_guest_direct_checkout_creates_unpaid_home_delivery_order_for_review(): void
+    public function test_guest_direct_checkout_creates_a_payable_invoice_and_completes_demo_payment(): void
     {
         Mail::fake();
-        config(['edukit.payment_mode' => 'demo', 'app.env' => 'testing']);
+        config(['addsecurity.payment_mode' => 'demo', 'app.env' => 'testing']);
 
         $product = Product::create([
             'name' => 'Direct Checkout Shoes', 'slug' => 'direct-checkout-shoes', 'sku' => 'SHOE-DIRECT',
@@ -117,7 +117,8 @@ class DemoPaymentTest extends TestCase
 
         $invoice = ShoppingList::firstOrFail();
         $this->assertSame(ShoppingList::PAYMENT_UNPAID, $invoice->fresh()->payment_status);
-        $this->assertSame(ShoppingList::STATUS_REVIEWING, $invoice->fresh()->status);
+        $this->assertSame(ShoppingList::STATUS_QUOTED, $invoice->fresh()->status);
+        $this->assertNotNull($invoice->fresh()->reviewed_at);
         $this->assertNull($invoice->fresh()->customer_user_id);
         $this->assertSame('direct.buyer@example.test', $invoice->fresh()->email);
         $this->assertNull($invoice->fresh()->payment_provider);
@@ -127,6 +128,19 @@ class DemoPaymentTest extends TestCase
         Mail::assertNotSent(OrderPaidThankYouMail::class);
         Mail::assertSent(OrderReceivedMail::class, fn (OrderReceivedMail $mail): bool => $mail->order->is($invoice)
             && $mail->hasTo('direct.buyer@example.test'));
+        $this->withSession(['invoice_access' => [$invoice->id => true]])
+            ->get(route('website.quote.show', $invoice->reference))
+            ->assertOk()
+            ->assertSee('Complete demo payment');
+
+        $this->withSession(['invoice_access' => [$invoice->id => true]])
+            ->post(route('website.quote.pay', $invoice->reference), ['confirm_items' => '1'])
+            ->assertRedirect(route('website.quote.show', $invoice->reference));
+
+        $this->assertSame(ShoppingList::PAYMENT_PAID, $invoice->fresh()->payment_status);
+        $this->assertSame('demo', $invoice->fresh()->payment_provider);
+        $this->assertSame(1, $invoice->paymentAttempts()->count());
+        Http::assertNothingSent();
         $this->assertFalse(session()->has('cart'));
         $this->assertFalse(session()->has('checkout_now'));
     }

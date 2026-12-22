@@ -46,7 +46,7 @@ class PartnerPerformanceReportController extends Controller
              SUM(quantity) as units_sold,
              SUM(line_total) as sales,
              SUM(supplier_payable) as supplier_payable,
-             SUM(profit_total) as edukit_margin,
+             SUM(profit_total) as addsecurity_margin,
              SUM(CASE WHEN settlement_status = \'earned\' THEN supplier_payable ELSE 0 END) as earned,
              SUM(CASE WHEN settlement_status = \'earned\' THEN 0 ELSE supplier_payable END) as reserved'
         )->first();
@@ -170,7 +170,7 @@ class PartnerPerformanceReportController extends Controller
             }
 
             fclose($output);
-        }, 'edukit-driver-performance-'.now()->format('Ymd-His').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+        }, 'addsecurity-driver-performance-'.now()->format('Ymd-His').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
     public function exportSuppliers(Request $request): StreamedResponse
@@ -192,12 +192,12 @@ class PartnerPerformanceReportController extends Controller
                     (int) $row->supplier_payable,
                     (int) $row->earned,
                     (int) $row->reserved,
-                    (int) $row->edukit_margin,
+                    (int) $row->addsecurity_margin,
                 ]);
             }
 
             fclose($output);
-        }, 'edukit-supplier-performance-'.now()->format('Ymd-His').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+        }, 'addsecurity-supplier-performance-'.now()->format('Ymd-His').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
     public function exportPayouts(Request $request): StreamedResponse
@@ -230,7 +230,7 @@ class PartnerPerformanceReportController extends Controller
             });
 
             fclose($output);
-        }, 'edukit-driver-payouts-'.now()->format('Ymd-His').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+        }, 'addsecurity-driver-payouts-'.now()->format('Ymd-His').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
     private function filters(Request $request, bool $includeDemo = true): array
@@ -293,7 +293,7 @@ class PartnerPerformanceReportController extends Controller
                 SUM(quantity) as units_sold,
                 SUM(line_total) as sales,
                 SUM(supplier_payable) as supplier_payable,
-                SUM(profit_total) as edukit_margin,
+                SUM(profit_total) as addsecurity_margin,
                 SUM(CASE WHEN settlement_status = \'earned\' THEN supplier_payable ELSE 0 END) as earned,
                 SUM(CASE WHEN settlement_status = \'earned\' THEN 0 ELSE supplier_payable END) as reserved')
             ->groupBy('supplier_id')

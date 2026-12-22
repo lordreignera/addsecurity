@@ -4,8 +4,8 @@
         <p id="session-idle-message" class="mt-1 text-sm">For your security, AddSecurity Systems will sign you out in <strong data-session-countdown>60 seconds</strong> because of inactivity.</p>
     </div>
     <div class="flex shrink-0 flex-wrap gap-2">
-        <button type="button" data-session-stay-active class="rounded-lg bg-[#111111] px-4 py-2 text-sm font-bold text-white hover:bg-[#111111] focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">Stay signed in</button>
-        <button type="button" data-session-sign-out class="rounded-lg border border-amber-400 bg-white px-4 py-2 text-sm font-bold text-amber-950 hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">Sign out now</button>
+        <button type="button" data-session-stay-active class="rounded-lg bg-[#111111] px-4 py-2 text-sm font-bold text-white hover:bg-[#111111] focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">Stay signed in</button>
+        <button type="button" data-session-sign-out class="rounded-lg border border-amber-400 bg-white px-4 py-2 text-sm font-bold text-amber-950 hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">Sign out now</button>
     </div>
 </section>
 
@@ -14,5 +14,5 @@
         <p class="font-bold">You have been signed out.</p>
         <p data-session-expired-message class="mt-1 text-sm">Your secure session expired. Sign in again to continue.</p>
     </div>
-    <a data-session-expired-login href="{{ route('login') }}" class="shrink-0 rounded-lg bg-[#111111] px-4 py-2 text-center text-sm font-bold text-white hover:bg-[#111111] focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">Sign in again</a>
+    <a data-session-expired-login href="{{ route('login') }}" class="shrink-0 rounded-lg bg-[#111111] px-4 py-2 text-center text-sm font-bold text-white hover:bg-[#111111] focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">Sign in again</a>
 </div>

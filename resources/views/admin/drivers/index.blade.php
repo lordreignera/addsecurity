@@ -5,7 +5,7 @@
                 <h2 class="text-xl font-extrabold leading-tight text-slate-900">Drivers</h2>
                 <p class="mt-1 text-sm text-slate-500">Add delivery people and approve them before assigning delivery jobs.</p>
             </div>
-            <button type="button" @click="$dispatch('open-admin-modal', 'create-driver')" class="rounded bg-orange-700 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-800">Add delivery partner</button>
+            <button type="button" @click="$dispatch('open-admin-modal', 'create-driver')" class="rounded bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800">Add delivery partner</button>
         </div>
     </x-slot>
 
@@ -15,17 +15,17 @@
                 <div class="mb-5 border border-red-200 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{{ $errors->first() }}</div>
             @endif
             <form method="GET" class="filter-bar mb-5">
-                <input name="q" value="{{ $search }}" placeholder="Search name, email or vehicle" class="h-10 rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
-                <select name="status" class="h-10 rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600"><option value="">All statuses</option><option value="pending" @selected($status === 'pending')>Pending</option><option value="approved" @selected($status === 'approved')>Approved</option></select>
-                <select name="availability" class="h-10 rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600"><option value="">Any availability</option><option value="available" @selected($availability === 'available')>Available</option><option value="unavailable" @selected($availability === 'unavailable')>Unavailable</option></select>
-                <select name="source" class="h-10 rounded border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600"><option value="">All sources</option><option value="website" @selected($source === 'website')>Website</option><option value="admin" @selected($source === 'admin')>Admin</option></select>
+                <input name="q" value="{{ $search }}" placeholder="Search name, email or vehicle" class="h-10 rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                <select name="status" class="h-10 rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600"><option value="">All statuses</option><option value="pending" @selected($status === 'pending')>Pending</option><option value="approved" @selected($status === 'approved')>Approved</option></select>
+                <select name="availability" class="h-10 rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600"><option value="">Any availability</option><option value="available" @selected($availability === 'available')>Available</option><option value="unavailable" @selected($availability === 'unavailable')>Unavailable</option></select>
+                <select name="source" class="h-10 rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600"><option value="">All sources</option><option value="website" @selected($source === 'website')>Website</option><option value="admin" @selected($source === 'admin')>Admin</option></select>
                 <button class="h-10 rounded bg-[#111111] px-5 text-sm font-bold text-white hover:bg-[#a30013]">Filter</button>
                 <a href="{{ route('admin.drivers.index') }}" class="grid h-10 place-items-center rounded border border-slate-300 px-4 text-sm font-bold text-slate-600 hover:bg-slate-50">Clear</a>
             </form>
             <section class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
                 <div class="border-b border-slate-100 px-5 py-4">
                     @if (session('status'))
-                        <p class="text-sm font-medium text-orange-700">{{ session('status') }}</p>
+                        <p class="text-sm font-medium text-red-700">{{ session('status') }}</p>
                     @else
                         <p class="text-sm text-slate-500">For this first version, a delivery can later be completed when the assigned driver confirms delivery.</p>
                     @endif
@@ -43,7 +43,7 @@
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @forelse ($drivers as $driver)
-                                <tr class="transition-colors hover:bg-orange-50/30">
+                                <tr class="transition-colors hover:bg-red-50/30">
                                     <td class="px-5 py-4">
                                         <p class="font-semibold text-slate-900">{{ $driver->name }}</p>
                                         <p class="text-xs text-slate-500">{{ $driver->phone ?? $driver->email ?? 'No phone/email' }}</p>
@@ -54,13 +54,13 @@
                                     </td>
                                     <td class="px-5 py-4 text-slate-600">{{ $driver->district ?? '-' }}</td>
                                     <td class="px-5 py-4">
-                                        <span class="rounded px-2 py-1 text-xs font-semibold {{ $driver->is_approved ? 'bg-orange-50 text-orange-700' : 'bg-amber-50 text-amber-700' }}">
+                                        <span class="rounded px-2 py-1 text-xs font-semibold {{ $driver->is_approved ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700' }}">
                                             {{ $driver->is_approved ? 'Approved' : 'Pending' }}
                                         </span>
                                         @unless ($driver->is_available)
                                             <span class="ml-1 rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-600">Unavailable</span>
                                         @endunless
-                                        <p class="mt-2 text-xs {{ $driver->user?->is_active ? 'text-orange-700' : 'text-slate-500' }}">{{ $driver->user ? ($driver->user->is_active ? 'Account active' : 'Account inactive') : 'No account yet' }}</p>
+                                        <p class="mt-2 text-xs {{ $driver->user?->is_active ? 'text-red-700' : 'text-slate-500' }}">{{ $driver->user ? ($driver->user->is_active ? 'Account active' : 'Account inactive') : 'No account yet' }}</p>
                                         @if ($driver->availability_updated_at)
                                             <p class="mt-1 text-xs text-slate-500">Updated {{ $driver->availability_updated_at->diffForHumans() }}</p>
                                         @endif
@@ -78,20 +78,20 @@
                                                 <form method="POST" action="{{ route('admin.drivers.approve', $driver) }}">
                                                     @csrf
                                                     @method('PATCH')
-                                                    <button class="rounded bg-orange-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-800">Approve</button>
+                                                    <button class="rounded bg-red-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-800">Approve</button>
                                                 </form>
                                             @endunless
                                             @if ($driver->is_available)
                                                 <form method="POST" action="{{ route('admin.drivers.unavailable', $driver) }}">
                                                     @csrf
                                                     @method('PATCH')
-                                                    <button class="rounded border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-orange-300 hover:bg-orange-50">Unavailable</button>
+                                                    <button class="rounded border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-red-300 hover:bg-red-50">Unavailable</button>
                                                 </form>
                                             @elseif ($driver->is_approved && $driver->user?->is_active)
                                                 <form method="POST" action="{{ route('admin.drivers.available', $driver) }}">
                                                     @csrf
                                                     @method('PATCH')
-                                                    <button class="rounded border border-orange-300 px-3 py-1.5 text-xs font-semibold text-orange-700 hover:bg-orange-50">Available</button>
+                                                    <button class="rounded border border-red-300 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50">Available</button>
                                                 </form>
                                             @endif
                                         </div>

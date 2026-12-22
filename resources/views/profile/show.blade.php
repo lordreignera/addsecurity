@@ -36,7 +36,7 @@
     <x-admin-layout>
         <x-slot name="header">
             <div>
-                <p class="text-sm font-bold text-orange-700">Account</p>
+                <p class="text-sm font-bold text-red-700">Account</p>
                 <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Profile settings</h1>
                 <p class="mt-1 text-sm text-slate-500">Update your account details and security settings.</p>
             </div>
@@ -48,7 +48,7 @@
     <x-portal-layout title="Profile settings" :portal-name="$portalName" :navigation="$navigation">
         <x-slot name="header">
             <div>
-                <p class="text-sm font-bold text-orange-700">Account</p>
+                <p class="text-sm font-bold text-red-700">Account</p>
                 <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Profile settings</h1>
                 <p class="mt-1 text-sm text-slate-500">Update your account details and security settings.</p>
             </div>

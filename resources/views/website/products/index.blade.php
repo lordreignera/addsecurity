@@ -55,7 +55,7 @@
 
         <div id="product-results" class="min-w-0" aria-live="polite" aria-busy="false">
             <div class="mb-4 flex flex-col gap-3 rounded-md border border-[#e5e5e5] bg-white px-4 py-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-                <p class="text-sm font-bold text-slate-600">
+                <p data-live-product-count class="text-sm font-bold text-slate-600">
                     {{ number_format($products->total()) }} products
                     @if ($search)
                         for <span class="text-[#111111]">{{ $search }}</span>
@@ -68,7 +68,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 2xl:grid-cols-6">
+            <div data-live-product-grid class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 2xl:grid-cols-6">
                 @forelse ($products as $product)
                     <article class="group relative min-w-0 overflow-hidden rounded-md border border-[#e5e5e5] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                         @if ($product->marketplace_stock_quantity > 0 && $product->marketplace_price > 0)
@@ -114,7 +114,7 @@
                 @endforelse
             </div>
 
-            <div class="mt-8">
+            <div data-live-product-pagination class="mt-8">
                 {{ $products->links() }}
             </div>
         </div>

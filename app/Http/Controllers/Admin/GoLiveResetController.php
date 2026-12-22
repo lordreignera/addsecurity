@@ -14,13 +14,13 @@ class GoLiveResetController extends Controller
     {
         return view('admin.inventory.go-live-reset', [
             'preview' => $reset->preview(),
-            'resetEnabled' => (bool) config('edukit.go_live_reset_enabled'),
+            'resetEnabled' => (bool) config('addsecurity.go_live_reset_enabled'),
         ]);
     }
 
     public function store(Request $request, GoLiveResetService $reset): RedirectResponse
     {
-        abort_unless((bool) config('edukit.go_live_reset_enabled'), 404);
+        abort_unless((bool) config('addsecurity.go_live_reset_enabled'), 404);
 
         $request->validate([
             'confirm_all_orders_are_test' => ['required', 'accepted'],

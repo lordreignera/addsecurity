@@ -21,13 +21,13 @@ class ProfitReportExportTest extends TestCase
 
         for ($index = 1; $index <= 21; $index++) {
             $this->addItem($this->paidOrder(['payment_provider' => 'flutterwave', 'paid_at' => '2026-11-03 09:00:00']), [
-                'fulfilment_source' => 'edukit', 'product_name' => "Counter Book {$index}", 'sku' => "EDK-{$index}",
+                'fulfilment_source' => 'addsecurity', 'product_name' => "Counter Book {$index}", 'sku' => "EDK-{$index}",
                 'quantity' => 2, 'unit_price' => 5000, 'line_total' => 10000,
                 'cost_total' => 6000, 'profit_total' => 4000,
             ]);
         }
         $this->addItem($this->paidOrder(['payment_provider' => 'demo', 'paid_at' => '2026-11-03 10:00:00']), [
-            'fulfilment_source' => 'edukit', 'product_name' => 'Dry-run Pen', 'sku' => 'EDK-102',
+            'fulfilment_source' => 'addsecurity', 'product_name' => 'Dry-run Pen', 'sku' => 'EDK-102',
             'quantity' => 1, 'unit_price' => 2000, 'line_total' => 2000,
             'cost_total' => 1000, 'profit_total' => 1000,
         ]);
@@ -37,13 +37,13 @@ class ProfitReportExportTest extends TestCase
             'cost_total' => 2000, 'profit_total' => 1000,
         ]);
         $this->addItem($this->paidOrder(['payment_provider' => 'flutterwave', 'paid_at' => '2026-10-31 23:59:00']), [
-            'fulfilment_source' => 'edukit', 'product_name' => 'Outside Date Book', 'sku' => 'EDK-104',
+            'fulfilment_source' => 'addsecurity', 'product_name' => 'Outside Date Book', 'sku' => 'EDK-104',
             'quantity' => 1, 'unit_price' => 9000, 'line_total' => 9000,
             'cost_total' => 5000, 'profit_total' => 4000,
         ]);
 
         $filters = [
-            'source' => 'edukit',
+            'source' => 'addsecurity',
             'from' => '2026-11-01',
             'to' => '2026-11-30',
             'include_demo' => 1,
@@ -68,7 +68,7 @@ class ProfitReportExportTest extends TestCase
         $this->assertStringNotContainsString('Outside Date Book', $csv);
 
         $withoutDemo = $this->get(route('admin.reports.profit.export', [
-            'source' => 'edukit', 'from' => '2026-11-01', 'to' => '2026-11-30',
+            'source' => 'addsecurity', 'from' => '2026-11-01', 'to' => '2026-11-30',
         ]))->streamedContent();
         $this->assertStringNotContainsString('Dry-run Pen', $withoutDemo);
     }
@@ -80,7 +80,7 @@ class ProfitReportExportTest extends TestCase
         $financeUser = User::factory()->create();
         $financeUser->assignRole($role);
         $this->addItem($this->paidOrder(['payment_provider' => 'demo', 'paid_at' => '2026-11-03 10:00:00']), [
-            'fulfilment_source' => 'edukit', 'product_name' => 'Test-only Product', 'quantity' => 1,
+            'fulfilment_source' => 'addsecurity', 'product_name' => 'Test-only Product', 'quantity' => 1,
             'unit_price' => 2000, 'line_total' => 2000, 'cost_total' => 1000, 'profit_total' => 1000,
         ]);
 

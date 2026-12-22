@@ -207,8 +207,9 @@ class CartController extends Controller
                 'cart_items' => $items->all(),
                 'items_subtotal' => $itemsSubtotal,
                 'estimated_total' => $itemsSubtotal + $data['delivery_fee'],
-                'status' => ShoppingList::STATUS_REVIEWING,
+                'status' => ShoppingList::STATUS_QUOTED,
                 'payment_status' => ShoppingList::PAYMENT_UNPAID,
+                'reviewed_at' => now(),
             ]);
 
             $shoppingList->lineItems()->createMany($items->map(fn (array $item): array => [
@@ -237,7 +238,7 @@ class CartController extends Controller
 
         return redirect()
             ->route('website.quote.show', $shoppingList->reference)
-            ->with('status', 'Your order was received. Our team will confirm the home delivery fee and prepare your invoice before payment.');
+            ->with('status', 'Your invoice is ready. Review the order total and continue to payment.');
     }
 
     public function quote(string $reference): View

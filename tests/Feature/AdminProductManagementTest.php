@@ -10,7 +10,7 @@ use App\Models\PushSubscription;
 use App\Models\User;
 use App\Notifications\ProductAvailableNotification;
 use App\Services\PushNotificationService;
-use Database\Seeders\EduKitProductSeeder;
+use Database\Seeders\AddSecurityProductSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -40,7 +40,7 @@ class AdminProductManagementTest extends TestCase
             'name' => 'P.7 Integrated Science Revision Book',
             'sku' => 'MANUAL-CODE-SHOULD-BE-IGNORED',
             'description' => 'Revision book for Ugandan primary candidates.',
-            'brand' => 'EduKit Books',
+            'brand' => 'AddSecurity Books',
             'color' => 'Blue and white',
             'unit' => 'Book',
             'cost_price' => 22000,
@@ -194,7 +194,7 @@ class AdminProductManagementTest extends TestCase
             'status' => \App\Models\ShoppingList::STATUS_QUOTED,
         ]);
         $item = $invoice->lineItems()->create([
-            'product_id' => $product->id, 'fulfilment_source' => 'edukit',
+            'product_id' => $product->id, 'fulfilment_source' => 'addsecurity',
             'product_name' => $product->name, 'quantity' => 1,
             'unit_price' => 5000, 'line_total' => 5000,
         ]);
@@ -586,7 +586,7 @@ class AdminProductManagementTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.inventory.template'))
             ->assertOk()
-            ->assertDownload('edukit-inventory-template.csv');
+            ->assertDownload('addsecurity-inventory-template.csv');
 
         $this->actingAs($admin)
             ->get(route('admin.inventory.export'))
@@ -603,30 +603,30 @@ class AdminProductManagementTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_seeded_products_use_client_images_and_preserve_admin_edits(): void
+    public function test_seeded_security_products_keep_supplier_cost_private_and_preserve_admin_edits(): void
     {
-        $this->seed(EduKitProductSeeder::class);
+        $this->seed(AddSecurityProductSeeder::class);
 
-        $product = Product::where('slug', 'oxford-mathematical-set')->firstOrFail();
+        $product = Product::where('name', 'Tapo C230 3K 5MP Pan/Tilt Indoor Security Camera')->firstOrFail();
 
-        $this->assertSame(18000, (int) $product->price);
+        $this->assertSame(234000, (int) $product->price);
+        $this->assertSame(180000, (int) $product->cost_price);
         $this->assertMatchesRegularExpression('/^ADS\d{9}$/', $product->sku);
-        $this->assertSame('products/seed/oxford-math-set.png', $product->image_path);
-        $this->assertStringContainsString('/images/products/oxford-math-set.png', $product->image_url);
-        Storage::disk('public')->assertExists($product->image_path);
+        $this->assertSame('images/products/Tapo C230 3K 5MP PanTilt Indoor Security Camera.jpeg', $product->image_path);
+        $this->assertStringContainsString('/images/products/Tapo C230', $product->image_url);
+        $this->assertFileExists(public_path($product->image_path));
 
         $product->update([
-            'price' => 20000,
+            'price' => 220000,
             'description' => 'Admin updated this product after the initial seed.',
-            'image_path' => '/images/products/oxford-math-set.png',
         ]);
 
-        $this->seed(EduKitProductSeeder::class);
+        $this->seed(AddSecurityProductSeeder::class);
 
         $product->refresh();
 
-        $this->assertSame(20000, (int) $product->price);
+        $this->assertSame(220000, (int) $product->price);
         $this->assertSame('Admin updated this product after the initial seed.', $product->description);
-        $this->assertSame('products/seed/oxford-math-set.png', $product->image_path);
+        $this->assertSame('images/products/Tapo C230 3K 5MP PanTilt Indoor Security Camera.jpeg', $product->image_path);
     }
 }

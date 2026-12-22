@@ -16,7 +16,7 @@ const idleWarningMs = Math.min(
     Number(document.body?.dataset.sessionWarningMs || 60_000),
     Math.max(0, idleTimeoutMs - 1_000),
 );
-const idleActivityKey = 'edukit:last-user-activity';
+const idleActivityKey = 'addsecurity:last-user-activity';
 
 if (sessionHeartbeatUrl && sessionExpiryNotice) {
     const heartbeatEveryMs = 4 * 60 * 1000;
@@ -189,7 +189,7 @@ if (sessionHeartbeatUrl && sessionExpiryNotice) {
     if (idleTimeoutMs) {
         try {
             // A page request means the user has just returned to an authenticated
-            // workspace; share that activity with other open EduKit tabs.
+            // workspace; share that activity with other open AddSecurity tabs.
             window.localStorage.setItem(idleActivityKey, String(lastUserActivityAt));
             lastSharedActivityWriteAt = Date.now();
         } catch (error) {
@@ -292,7 +292,7 @@ const installPanel = document.querySelector('[data-pwa-install]');
 const installAction = installPanel?.querySelector('[data-pwa-install-action]');
 const installMessage = installPanel?.querySelector('[data-pwa-install-message]');
 const installDismissButtons = installPanel?.querySelectorAll('[data-pwa-install-dismiss]');
-const installDismissKey = 'edukit-pwa-install-dismissed';
+const installDismissKey = 'addsecurity-pwa-install-dismissed';
 let deferredInstallPrompt = null;
 
 const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches

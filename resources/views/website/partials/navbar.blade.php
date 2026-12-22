@@ -83,6 +83,15 @@
     const input = document.getElementById('site-product-search');
     const panel = document.getElementById('site-product-suggestions');
     if (!input || !panel) return;
+    const liveGrid = document.querySelector('[data-live-product-grid]');
+    const defaultGrid = document.querySelector('[data-live-product-default]');
+    const count = document.querySelector('[data-live-product-count]');
+    const heading = document.querySelector('[data-live-product-heading]');
+    const pagination = document.querySelector('[data-live-product-pagination]');
+    const hiddenSections = [...document.querySelectorAll('[data-live-product-hide]')];
+    const originalGrid = liveGrid?.innerHTML ?? '';
+    const originalCount = count?.textContent ?? '';
+    const originalHeading = heading?.textContent ?? '';
     let timer;
     let controller;
     const close = () => {
@@ -90,11 +99,86 @@
         panel.classList.add('hidden');
         input.setAttribute('aria-expanded', 'false');
     };
+    const renderCard = (product) => {
+        const article = document.createElement('article');
+        article.className = 'group relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:border-red-200 hover:shadow-md';
+
+        const details = document.createElement('a');
+        details.href = product.url;
+        details.className = 'relative block aspect-square overflow-hidden bg-slate-50';
+        details.setAttribute('aria-label', `View ${product.name}`);
+        if (product.image) {
+            const image = document.createElement('img');
+            image.src = product.image;
+            image.alt = product.name;
+            image.loading = 'lazy';
+            image.className = 'h-full w-full object-contain';
+            details.append(image);
+        } else {
+            const fallback = document.createElement('span');
+            fallback.className = 'grid h-full w-full place-items-center px-3 text-center text-xs font-bold text-slate-500';
+            fallback.textContent = product.category;
+            details.append(fallback);
+        }
+        article.append(details);
+
+        const content = document.createElement('div');
+        content.className = 'flex flex-1 flex-col p-2.5 sm:p-3';
+        const name = document.createElement('a');
+        name.href = product.url;
+        name.className = 'line-clamp-2 min-h-10 text-xs font-bold leading-5 text-slate-900 group-hover:text-red-700 sm:text-sm';
+        name.textContent = product.name;
+        const price = document.createElement('p');
+        price.className = 'mt-1 text-sm font-black text-red-700 sm:text-base';
+        price.textContent = product.price;
+        const availability = document.createElement('p');
+        availability.className = `mt-1 text-[11px] font-semibold ${product.in_stock ? 'text-green-700' : 'text-slate-500'}`;
+        availability.textContent = product.in_stock ? '● In stock' : 'Out of stock';
+        content.append(name, price, availability);
+
+        if (product.in_stock) {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = product.cart_url;
+            form.className = 'absolute right-2 top-2 z-10';
+            const token = document.querySelector('meta[name="csrf-token"]')?.content;
+            if (token) {
+                const csrf = document.createElement('input');
+                csrf.type = 'hidden'; csrf.name = '_token'; csrf.value = token;
+                form.append(csrf);
+            }
+            const quantity = document.createElement('input');
+            quantity.type = 'hidden'; quantity.name = 'quantity'; quantity.value = '1';
+            const add = document.createElement('button');
+            add.type = 'submit'; add.title = 'Add to cart'; add.setAttribute('aria-label', `Add ${product.name} to cart`);
+            add.className = 'grid size-10 place-items-center rounded-full bg-[#303030] text-2xl font-medium leading-none text-white shadow-md transition hover:scale-105 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2';
+            add.textContent = '+';
+            form.append(quantity, add);
+            article.append(form);
+        }
+
+        article.append(content);
+        return article;
+    };
+    const restoreResults = () => {
+        if (!liveGrid) return;
+        if (defaultGrid) {
+            defaultGrid.hidden = false;
+            liveGrid.hidden = true;
+            liveGrid.replaceChildren();
+        } else {
+            liveGrid.innerHTML = originalGrid;
+        }
+        if (count) count.textContent = originalCount;
+        if (heading) heading.textContent = originalHeading;
+        if (pagination) pagination.hidden = false;
+        hiddenSections.forEach((section) => { section.hidden = false; });
+    };
     input.addEventListener('input', () => {
         const term = input.value.trim();
         clearTimeout(timer);
         controller?.abort();
-        if (!term) { close(); return; }
+        if (!term) {\n            close();\n            const currentUrl = new URL(window.location.href);\n            if (liveGrid && !defaultGrid && currentUrl.searchParams.has('search')) {\n                currentUrl.searchParams.delete('search');\n                window.location.assign(currentUrl.pathname + currentUrl.search + currentUrl.hash);\n                return;\n            }\n            restoreResults();\n            return;\n        }
         timer = setTimeout(async () => {
             controller = new AbortController();
             const url = new URL(input.dataset.suggestUrl, window.location.origin);
@@ -105,7 +189,7 @@
                 const data = await response.json();
                 if (input.value.trim() !== term) return;
                 panel.replaceChildren();
-                data.products.forEach((product) => {
+                data.products.slice(0, 8).forEach((product) => {
                     const link = document.createElement('a');
                     link.href = product.url;
                     link.setAttribute('role', 'option');
@@ -127,6 +211,15 @@
                 }
                 panel.classList.remove('hidden');
                 input.setAttribute('aria-expanded', 'true');
+                if (liveGrid) {
+                    liveGrid.replaceChildren(...data.products.map(renderCard));
+                    liveGrid.hidden = false;
+                    if (defaultGrid) defaultGrid.hidden = true;
+                    if (count) count.textContent = `${data.total} product${data.total === 1 ? '' : 's'} matching “${term}”`;
+                    if (heading) heading.textContent = 'Search results';
+                    if (pagination) pagination.hidden = true;
+                    hiddenSections.forEach((section) => { section.hidden = true; });
+                }
             } catch (error) {
                 if (error.name !== 'AbortError') close();
             }
@@ -134,7 +227,8 @@
     });
     input.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
     document.addEventListener('click', (event) => { if (!event.target.closest('#site-product-search') && !panel.contains(event.target)) close(); });
-    input.addEventListener('search', close);
+    input.addEventListener('search', () => input.dispatchEvent(new Event('input')));
+    if (input.value.trim()) input.dispatchEvent(new Event('input'));
 })();
 </script>
 @endpush

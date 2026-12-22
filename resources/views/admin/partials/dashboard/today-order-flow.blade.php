@@ -60,16 +60,16 @@
 
         <div class="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
             @foreach ($todayCards as $card)
-                <a href="{{ $card['url'] }}" class="group rounded-lg border border-slate-200 border-t-2 border-t-orange-500 bg-white p-4 shadow-sm transition hover:border-orange-300 hover:shadow focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">
+                <a href="{{ $card['url'] }}" class="group rounded-lg border border-slate-200 border-t-2 border-t-red-500 bg-white p-4 shadow-sm transition hover:border-red-300 hover:shadow focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <p class="text-xs font-bold uppercase tracking-wide text-slate-500">{{ $card['label'] }}</p>
                             <p class="mt-2 text-2xl font-extrabold tabular-nums text-[#111111]">{{ number_format($card['value']) }}</p>
                         </div>
-                        <x-ui.icon name="chevron-right" size="size-4" class="mt-1 shrink-0 text-orange-700 transition group-hover:translate-x-0.5" />
+                        <x-ui.icon name="chevron-right" size="size-4" class="mt-1 shrink-0 text-red-700 transition group-hover:translate-x-0.5" />
                     </div>
                     <p class="mt-1 text-xs text-slate-500">{{ $card['note'] }}</p>
-                    <span class="mt-3 inline-block text-xs font-bold text-orange-700 group-hover:text-orange-800">{{ $card['action'] }} <span aria-hidden="true">→</span></span>
+                    <span class="mt-3 inline-block text-xs font-bold text-red-700 group-hover:text-red-800">{{ $card['action'] }} <span aria-hidden="true">→</span></span>
                 </a>
             @endforeach
         </div>

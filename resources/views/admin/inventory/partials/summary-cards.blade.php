@@ -9,15 +9,15 @@
         <p class="mt-2 text-3xl font-extrabold text-slate-950">{{ number_format($stats['warehouse_units']) }}</p>
         <p class="mt-2 text-xs font-semibold text-cyan-700">Current snapshot across all products</p>
     </article>
-    <article class="rounded-md border border-orange-200 bg-orange-50 p-4">
+    <article class="rounded-md border border-red-200 bg-red-50 p-4">
         <p class="text-xs font-bold text-slate-600">Stock value</p>
         <p class="mt-2 text-3xl font-extrabold text-slate-950">UGX {{ number_format($stats['stock_value']) }}</p>
-        <p class="mt-2 text-xs font-semibold text-orange-800">Costed batch stock remaining, all products</p>
+        <p class="mt-2 text-xs font-semibold text-red-800">Costed batch stock remaining, all products</p>
     </article>
-    <article class="rounded-md border border-orange-100 bg-orange-50 p-4">
+    <article class="rounded-md border border-red-100 bg-red-50 p-4">
         <p class="text-xs font-bold text-slate-600">Gross profit after write-offs</p>
         <p class="mt-2 text-3xl font-extrabold text-slate-950">UGX {{ number_format($stats['gross_profit']) }}</p>
-        <p class="mt-2 text-xs font-semibold text-orange-700">Sales margin less unavailable-stock cost for selected dates</p>
+        <p class="mt-2 text-xs font-semibold text-red-700">Sales margin less unavailable-stock cost for selected dates</p>
     </article>
     <article class="rounded-md border border-slate-200 bg-white p-4">
         <p class="text-xs font-bold text-slate-600">Opening balance</p>
@@ -34,9 +34,9 @@
         <p class="mt-2 text-3xl font-extrabold text-slate-950">{{ number_format($stats['low_display_products']) }}</p>
         <p class="mt-2 text-xs font-semibold text-amber-700">Current product counts across all products</p>
     </article>
-    <article class="rounded-md border border-orange-100 bg-orange-50 p-4">
+    <article class="rounded-md border border-red-100 bg-red-50 p-4">
         <p class="text-xs font-bold text-slate-600">Sold units</p>
         <p class="mt-2 text-3xl font-extrabold text-slate-950">{{ number_format($stats['sold_units']) }}</p>
-        <p class="mt-2 text-xs font-semibold text-orange-700">Paid AddSecurity Systems sales for selected dates</p>
+        <p class="mt-2 text-xs font-semibold text-red-700">Paid AddSecurity Systems sales for selected dates</p>
     </article>
 </section>

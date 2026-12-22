@@ -491,7 +491,7 @@ class InvoiceWorkflow
                 'product_id' => $product->id, 'name' => $product->name, 'sku' => $product->sku,
                 'quantity' => $quantity, 'unit_cost' => (int) $product->cost_price,
                 'unit_price' => $price, 'line_total' => $quantity * $price,
-                'fulfilment_source' => 'edukit',
+                'fulfilment_source' => 'addsecurity',
             ];
         });
 
@@ -501,7 +501,7 @@ class InvoiceWorkflow
 
         $invoice->lineItems()->delete();
         $invoice->lineItems()->createMany($snapshots->map(fn ($item) => [
-            'product_id' => $item['product_id'], 'fulfilment_source' => 'edukit',
+            'product_id' => $item['product_id'], 'fulfilment_source' => 'addsecurity',
             'product_name' => $item['name'], 'sku' => $item['sku'],
             'quantity' => $item['quantity'], 'unit_cost' => $item['unit_cost'],
             'unit_price' => $item['unit_price'], 'line_total' => $item['line_total'],

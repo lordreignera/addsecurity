@@ -96,7 +96,7 @@ class ProfitReportController extends Controller
             });
 
             fclose($output);
-        }, 'edukit-profit-report-'.now()->format('Ymd-His').'.csv', [
+        }, 'addsecurity-profit-report-'.now()->format('Ymd-His').'.csv', [
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
     }
@@ -112,7 +112,7 @@ class ProfitReportController extends Controller
             || $request->routeIs('admin.reports.profit.export');
 
         return [
-            'source' => in_array($request->query('source'), ['edukit', 'supplier'], true)
+            'source' => in_array($request->query('source'), ['addsecurity', 'supplier'], true)
                 ? (string) $request->query('source')
                 : '',
             'includeDemo' => $isAdminProfitRoute && $request->boolean('include_demo'),

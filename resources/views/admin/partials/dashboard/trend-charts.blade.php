@@ -19,7 +19,7 @@
                 <h2 class="text-sm font-extrabold text-[#111111]">Orders received</h2>
                 <p class="mt-0.5 text-xs text-slate-500">{{ ucfirst($intervalLabel) }} order creation · {{ $periodFrom }} – {{ $periodTo }}</p>
             </div>
-            <span class="rounded-md bg-orange-50 px-2 py-1 text-[11px] font-bold text-orange-800">{{ number_format($performance['orders_received']) }} total</span>
+            <span class="rounded-md bg-red-50 px-2 py-1 text-[11px] font-bold text-red-800">{{ number_format($performance['orders_received']) }} total</span>
         </div>
 
         @if ($performance['orders_received'] > 0)
@@ -29,7 +29,7 @@
                     @foreach ($points as $point)
                         @php($barHeight = $point['orders'] > 0 ? max(3, ($point['orders'] / $maxOrders) * 100) : 0)
                         <div class="flex h-full min-w-0 flex-1 flex-col justify-end">
-                            <div role="img" aria-label="{{ $point['label'] }}: {{ number_format($point['orders']) }} orders" title="{{ $point['label'] }}: {{ number_format($point['orders']) }} orders" class="w-full rounded-t-sm bg-orange-500 transition hover:bg-orange-700" style="height: {{ $barHeight }}%"></div>
+                            <div role="img" aria-label="{{ $point['label'] }}: {{ number_format($point['orders']) }} orders" title="{{ $point['label'] }}: {{ number_format($point['orders']) }} orders" class="w-full rounded-t-sm bg-red-500 transition hover:bg-red-700" style="height: {{ $barHeight }}%"></div>
                         </div>
                     @endforeach
                 </div>
@@ -44,7 +44,7 @@
         @endif
 
         <details class="mt-2 text-xs text-slate-500">
-            <summary class="w-fit cursor-pointer rounded text-orange-700 hover:text-orange-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">View chart data</summary>
+            <summary class="w-fit cursor-pointer rounded text-red-700 hover:text-red-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-600">View chart data</summary>
             <ul class="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-2">
                 @foreach ($points as $point)
                     <li>{{ $point['label'] }}: {{ number_format($point['orders']) }} orders</li>
@@ -71,7 +71,7 @@
                     @foreach ($points as $point)
                         @php($barHeight = $point['revenue'] > 0 ? max(3, ($point['revenue'] / $maxRevenue) * 100) : 0)
                         <div class="flex h-full min-w-0 flex-1 flex-col justify-end">
-                            <div role="img" aria-label="{{ $point['label'] }}: UGX {{ number_format($point['revenue']) }} paid item revenue" title="{{ $point['label'] }}: UGX {{ number_format($point['revenue']) }}" class="w-full rounded-t-sm bg-[#111111] transition hover:bg-orange-700" style="height: {{ $barHeight }}%"></div>
+                            <div role="img" aria-label="{{ $point['label'] }}: UGX {{ number_format($point['revenue']) }} paid item revenue" title="{{ $point['label'] }}: UGX {{ number_format($point['revenue']) }}" class="w-full rounded-t-sm bg-[#111111] transition hover:bg-red-700" style="height: {{ $barHeight }}%"></div>
                         </div>
                     @endforeach
                 </div>
@@ -86,7 +86,7 @@
         @endif
 
         <details class="mt-2 text-xs text-slate-500">
-            <summary class="w-fit cursor-pointer rounded text-orange-700 hover:text-orange-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">View chart data</summary>
+            <summary class="w-fit cursor-pointer rounded text-red-700 hover:text-red-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-600">View chart data</summary>
             <ul class="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-2">
                 @foreach ($points as $point)
                     <li>{{ $point['label'] }}: UGX {{ number_format($point['revenue']) }}</li>

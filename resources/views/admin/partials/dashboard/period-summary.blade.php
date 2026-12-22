@@ -55,7 +55,7 @@
         <form method="GET" action="{{ route('admin.dashboard') }}" x-data="{ applying: false }" @submit="applying = true" class="filter-bar filter-bar--inline">
             <div>
                 <label for="dashboard-period" class="sr-only">Performance period</label>
-                <select id="dashboard-period" name="period" class="h-9 w-36 rounded-md border-slate-300 py-1 text-sm focus:border-orange-600 focus:ring-orange-600">
+                <select id="dashboard-period" name="period" class="h-9 w-36 rounded-md border-slate-300 py-1 text-sm focus:border-red-600 focus:ring-red-600">
                     <option value="week" @selected($period === 'week')>This week</option>
                     <option value="month" @selected($period === 'month')>This month</option>
                     <option value="year" @selected($period === 'year')>This year</option>
@@ -64,17 +64,17 @@
             </div>
             <div>
                 <label for="dashboard-from" class="sr-only">From date</label>
-                <input id="dashboard-from" name="from" type="date" value="{{ $periodFrom }}" aria-label="From date" class="h-9 w-36 rounded-md border-slate-300 py-1 text-sm focus:border-orange-600 focus:ring-orange-600">
+                <input id="dashboard-from" name="from" type="date" value="{{ $periodFrom }}" aria-label="From date" class="h-9 w-36 rounded-md border-slate-300 py-1 text-sm focus:border-red-600 focus:ring-red-600">
             </div>
             <div>
                 <label for="dashboard-to" class="sr-only">To date</label>
-                <input id="dashboard-to" name="to" type="date" value="{{ $periodTo }}" aria-label="To date" class="h-9 w-36 rounded-md border-slate-300 py-1 text-sm focus:border-orange-600 focus:ring-orange-600">
+                <input id="dashboard-to" name="to" type="date" value="{{ $periodTo }}" aria-label="To date" class="h-9 w-36 rounded-md border-slate-300 py-1 text-sm focus:border-red-600 focus:ring-red-600">
             </div>
             <label class="flex h-9 items-center gap-2 px-1 text-xs font-semibold text-slate-600">
-                <input type="checkbox" name="include_demo" value="1" @checked($includeDemo) class="rounded border-orange-300 text-orange-600 focus:ring-orange-500">
+                <input type="checkbox" name="include_demo" value="1" @checked($includeDemo) class="rounded border-red-300 text-red-600 focus:ring-red-500">
                 Include demo
             </label>
-            <button type="submit" :disabled="applying" class="h-9 rounded-md bg-orange-600 px-4 text-sm font-bold text-white transition hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 disabled:opacity-70"><span x-show="!applying">Apply</span><span x-cloak x-show="applying">Applying…</span></button>
+            <button type="submit" :disabled="applying" class="h-9 rounded-md bg-red-600 px-4 text-sm font-bold text-white transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:opacity-70"><span x-show="!applying">Apply</span><span x-cloak x-show="applying">Applying…</span></button>
         </form>
     </div>
 
@@ -87,13 +87,13 @@
     <div class="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
         @foreach ($cards as $card)
             @can($card['permission'])
-                <a href="{{ $card['url'] }}" class="group rounded-lg border border-slate-200 border-t-2 border-t-orange-500 bg-white p-4 shadow-sm transition hover:border-orange-300 hover:shadow focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">
+                <a href="{{ $card['url'] }}" class="group rounded-lg border border-slate-200 border-t-2 border-t-red-500 bg-white p-4 shadow-sm transition hover:border-red-300 hover:shadow focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <p class="text-xs font-bold uppercase tracking-wide text-slate-500">{{ $card['label'] }}</p>
                             <p class="mt-2 truncate text-2xl font-extrabold text-[#111111]">{{ $card['value'] }}</p>
                         </div>
-                        <span class="grid size-9 shrink-0 place-items-center rounded-md bg-orange-50 text-orange-700"><x-ui.icon :name="$card['icon']" size="size-[18px]" /></span>
+                        <span class="grid size-9 shrink-0 place-items-center rounded-md bg-red-50 text-red-700"><x-ui.icon :name="$card['icon']" size="size-[18px]" /></span>
                     </div>
                     <p class="mt-1 text-xs text-slate-500">{{ $card['note'] }}</p>
                     <span class="sr-only">Open filtered {{ strtolower($card['label']) }}</span>
@@ -105,7 +105,7 @@
     <div class="flex flex-col gap-2 px-1 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
         <p>{{ $periodFrom }} – {{ $periodTo }} · {{ $includeDemo ? 'Demo/test payments included' : 'Demo/test payments excluded' }}</p>
         @can('reports.profit.view')
-            <a href="{{ $profitReportUrl }}" class="font-bold text-orange-700 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600">View detailed profit report <span aria-hidden="true">→</span></a>
+            <a href="{{ $profitReportUrl }}" class="font-bold text-red-700 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">View detailed profit report <span aria-hidden="true">→</span></a>
         @endcan
     </div>
 </section>

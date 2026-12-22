@@ -40,7 +40,7 @@ class OrderNotificationService
                     'title' => 'New AddSecurity Systems order',
                     'body' => "Order {$order->reference} is ready for review.",
                     'url' => route('admin.invoices.show', $order),
-                    'tag' => 'edukit-order-'.$order->id,
+                    'tag' => 'addsecurity-order-'.$order->id,
                 ]);
             } catch (Throwable $exception) {
                 report($exception);
@@ -81,7 +81,7 @@ class OrderNotificationService
                     'title' => 'New product available',
                     'body' => "{$product->name} is now available in the AddSecurity Systems store.",
                     'url' => route('website.products.show', $product),
-                    'tag' => "edukit-product-{$product->id}",
+                    'tag' => "addsecurity-product-{$product->id}",
                 ]);
             } catch (Throwable $exception) {
                 report($exception);
@@ -255,7 +255,7 @@ class OrderNotificationService
                 'title' => $title,
                 'body' => $body,
                 'url' => $url,
-                'tag' => "edukit-{$audience}-{$event}-{$order->id}",
+                'tag' => "addsecurity-{$audience}-{$event}-{$order->id}",
             ]);
         } catch (Throwable $exception) {
             report($exception);

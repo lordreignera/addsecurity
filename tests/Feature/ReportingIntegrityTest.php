@@ -20,17 +20,17 @@ class ReportingIntegrityTest extends TestCase
         $admin = $this->admin();
         $invoice = $this->invoice(['payment_status' => ShoppingList::PAYMENT_PAID, 'paid_at' => '2026-10-01 10:00:00']);
         $item = $invoice->lineItems()->create([
-            'fulfilment_source' => 'edukit', 'product_name' => 'Book', 'quantity' => 1,
+            'fulfilment_source' => 'addsecurity', 'product_name' => 'Book', 'quantity' => 1,
             'unit_price' => 5000, 'line_total' => 5000, 'cost_total' => 3000, 'profit_total' => 2000,
         ]);
         $item->forceFill(['created_at' => '2026-09-01 10:00:00'])->save();
 
         $this->actingAs($admin)->get(route('admin.reports.profit', [
             'from' => '2026-10-01', 'to' => '2026-10-01',
-        ]))->assertOk()->assertViewHas('summary', fn ($summary) => (int) $summary->get('edukit')?->revenue === 5000);
+        ]))->assertOk()->assertViewHas('summary', fn ($summary) => (int) $summary->get('addsecurity')?->revenue === 5000);
     }
 
-    public function test_inventory_demand_uses_edukit_invoice_lines_including_uploaded_lists(): void
+    public function test_inventory_demand_uses_addsecurity_invoice_lines_including_uploaded_lists(): void
     {
         $admin = $this->admin();
         $product = Product::create([
@@ -39,7 +39,7 @@ class ReportingIntegrityTest extends TestCase
         ]);
         $uploaded = $this->invoice(['source' => ShoppingList::SOURCE_UPLOAD]);
         $uploaded->lineItems()->create([
-            'product_id' => $product->id, 'fulfilment_source' => 'edukit',
+            'product_id' => $product->id, 'fulfilment_source' => 'addsecurity',
             'product_name' => $product->name, 'quantity' => 2, 'unit_price' => 5000, 'line_total' => 10000,
         ]);
         $supplierOrder = $this->invoice();
@@ -49,7 +49,7 @@ class ReportingIntegrityTest extends TestCase
         ]);
         $cancelled = $this->invoice(['status' => ShoppingList::STATUS_CANCELLED]);
         $cancelled->lineItems()->create([
-            'product_id' => $product->id, 'fulfilment_source' => 'edukit',
+            'product_id' => $product->id, 'fulfilment_source' => 'addsecurity',
             'product_name' => $product->name, 'quantity' => 10, 'unit_price' => 5000, 'line_total' => 50000,
         ]);
 
@@ -72,7 +72,7 @@ class ReportingIntegrityTest extends TestCase
             'paid_at' => now(),
         ]);
         $demo->lineItems()->create([
-            'fulfilment_source' => 'edukit', 'product_name' => 'Demo shoes',
+            'fulfilment_source' => 'addsecurity', 'product_name' => 'Demo shoes',
             'quantity' => 1, 'unit_price' => 45000, 'line_total' => 45000,
             'cost_total' => 30000, 'profit_total' => 15000,
         ]);
@@ -91,7 +91,7 @@ class ReportingIntegrityTest extends TestCase
             'paid_at' => now(),
         ]);
         $demo->lineItems()->create([
-            'fulfilment_source' => 'edukit', 'product_name' => 'Dry-run school shoes',
+            'fulfilment_source' => 'addsecurity', 'product_name' => 'Dry-run school shoes',
             'quantity' => 1, 'unit_price' => 45000, 'line_total' => 45000,
             'cost_total' => 30000, 'profit_total' => 15000,
         ]);
@@ -100,7 +100,7 @@ class ReportingIntegrityTest extends TestCase
             ->get(route('admin.reports.profit', ['include_demo' => 1]))
             ->assertOk()
             ->assertSee('Dry-run view: demo payments are included')
-            ->assertViewHas('summary', fn ($summary) => (int) $summary->get('edukit')?->profit === 15000);
+            ->assertViewHas('summary', fn ($summary) => (int) $summary->get('addsecurity')?->profit === 15000);
 
         $financeRole = Role::findOrCreate('finance-admin', 'web');
         $financeRole->givePermissionTo(Permission::findOrCreate('finance.dashboard.view', 'web'));
@@ -123,7 +123,7 @@ class ReportingIntegrityTest extends TestCase
             'estimated_total' => 45000,
         ]);
         $invoice->lineItems()->create([
-            'fulfilment_source' => 'edukit', 'product_name' => 'Dry-run school shoes',
+            'fulfilment_source' => 'addsecurity', 'product_name' => 'Dry-run school shoes',
             'quantity' => 1, 'unit_price' => 45000, 'line_total' => 45000,
             'cost_total' => 30000, 'profit_total' => 15000,
         ]);
@@ -152,7 +152,7 @@ class ReportingIntegrityTest extends TestCase
             'paid_at' => '2026-11-03 09:30:00',
         ]);
         $paidOrder->lineItems()->create([
-            'fulfilment_source' => 'edukit', 'product_name' => 'Paid notebook',
+            'fulfilment_source' => 'addsecurity', 'product_name' => 'Paid notebook',
             'quantity' => 2, 'unit_price' => 5000, 'line_total' => 10000,
             'cost_total' => 6000, 'profit_total' => 4000,
         ]);
@@ -163,7 +163,7 @@ class ReportingIntegrityTest extends TestCase
             'paid_at' => '2026-11-04 15:00:00',
         ]);
         $demoOrder->lineItems()->create([
-            'fulfilment_source' => 'edukit', 'product_name' => 'Demo pen',
+            'fulfilment_source' => 'addsecurity', 'product_name' => 'Demo pen',
             'quantity' => 1, 'unit_price' => 2000, 'line_total' => 2000,
             'cost_total' => 1000, 'profit_total' => 1000,
         ]);
@@ -174,7 +174,7 @@ class ReportingIntegrityTest extends TestCase
             'paid_at' => '2026-10-31 23:59:59',
         ]);
         $outsideRangeOrder->lineItems()->create([
-            'fulfilment_source' => 'edukit', 'product_name' => 'Earlier book',
+            'fulfilment_source' => 'addsecurity', 'product_name' => 'Earlier book',
             'quantity' => 1, 'unit_price' => 9000, 'line_total' => 9000,
             'cost_total' => 5000, 'profit_total' => 4000,
         ]);

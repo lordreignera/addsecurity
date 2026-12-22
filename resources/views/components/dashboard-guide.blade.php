@@ -12,14 +12,14 @@
         ->values();
 @endphp
 
-<section class="overflow-hidden rounded-md border border-orange-200 bg-white shadow-sm" aria-labelledby="dashboard-guide-title">
-    <div class="border-b border-orange-100 bg-orange-50/70 px-5 py-4 sm:px-6">
+<section class="overflow-hidden rounded-md border border-red-200 bg-white shadow-sm" aria-labelledby="dashboard-guide-title">
+    <div class="border-b border-red-100 bg-red-50/70 px-5 py-4 sm:px-6">
         <div class="flex items-start gap-3">
-            <span class="mt-0.5 grid size-9 shrink-0 place-items-center rounded-md bg-orange-100 text-orange-700">
+            <span class="mt-0.5 grid size-9 shrink-0 place-items-center rounded-md bg-red-100 text-red-700">
                 <x-ui.icon name="check" size="size-5" stroke-width="2" />
             </span>
             <div>
-                <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">{{ $eyebrow }}</p>
+                <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-red-700">{{ $eyebrow }}</p>
                 <h2 id="dashboard-guide-title" class="mt-1 text-lg font-extrabold text-[#111111]">{{ $title }}</h2>
                 @if ($intro)
                     <p class="mt-1 max-w-4xl text-sm leading-6 text-slate-600">{{ $intro }}</p>
@@ -37,7 +37,7 @@
                         <h3 class="font-extrabold text-[#111111]">{{ $step['title'] }}</h3>
                         <p class="mt-1 text-sm leading-6 text-slate-600">{{ $step['description'] }}</p>
                         @if (!empty($step['route']))
-                            <a href="{{ route($step['route']) }}" class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-orange-700 hover:text-orange-800">
+                            <a href="{{ route($step['route']) }}" class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-red-700 hover:text-red-800">
                                 {{ $step['action'] ?? 'Open' }}
                                 <x-ui.icon name="arrow-right" size="size-3.5" stroke-width="2" />
                             </a>
@@ -53,7 +53,7 @@
             <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-slate-500">Important to know</p>
             <ul class="mt-2 grid gap-2 text-sm leading-6 text-slate-600 md:grid-cols-2">
                 @foreach ($notes as $note)
-                    <li class="flex gap-2"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-orange-500"></span><span>{{ $note }}</span></li>
+                    <li class="flex gap-2"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-red-500"></span><span>{{ $note }}</span></li>
                 @endforeach
             </ul>
         </div>

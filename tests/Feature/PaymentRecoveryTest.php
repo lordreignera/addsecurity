@@ -41,7 +41,7 @@ class PaymentRecoveryTest extends TestCase
         $invoice = $this->invoice([
             'cart_items' => [[
                 'product_id' => $product->id, 'name' => $product->name, 'quantity' => 1,
-                'unit_price' => 5000, 'fulfilment_source' => 'edukit',
+                'unit_price' => 5000, 'fulfilment_source' => 'addsecurity',
             ]],
         ]);
         $invoice->paymentAttempts()->create(['tx_ref' => 'EDK-STOCK', 'amount' => 5000, 'currency' => 'UGX']);
@@ -84,7 +84,7 @@ class PaymentRecoveryTest extends TestCase
         config(['services.flutterwave.secret_key' => 'test-key']);
         $invoice = $this->invoice();
         $invoice->lineItems()->create([
-            'product_id' => null, 'fulfilment_source' => 'edukit',
+            'product_id' => null, 'fulfilment_source' => 'addsecurity',
             'product_name' => 'Unavailable book', 'quantity' => 1,
             'unit_price' => 5000, 'line_total' => 5000,
         ]);

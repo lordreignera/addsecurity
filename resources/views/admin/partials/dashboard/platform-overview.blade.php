@@ -16,13 +16,13 @@
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
         @foreach ($cards as $card)
             @can($card['permission'])
-                <a href="{{ route($card['route']) }}" class="group rounded-lg border border-slate-200 bg-white p-3.5 shadow-sm transition hover:border-orange-300 hover:shadow focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">
+                <a href="{{ route($card['route']) }}" class="group rounded-lg border border-slate-200 bg-white p-3.5 shadow-sm transition hover:border-red-300 hover:shadow focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
                     <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
                             <p class="truncate text-xs font-bold text-slate-500">{{ $card['label'] }}</p>
                             <p class="mt-1 text-2xl font-extrabold tabular-nums text-[#111111]">{{ number_format($card['value']) }}</p>
                         </div>
-                        <span class="grid size-8 shrink-0 place-items-center rounded-md bg-orange-50 text-orange-700"><x-ui.icon :name="$card['icon']" size="size-4" /></span>
+                        <span class="grid size-8 shrink-0 place-items-center rounded-md bg-red-50 text-red-700"><x-ui.icon :name="$card['icon']" size="size-4" /></span>
                     </div>
                     <p class="mt-1 text-[11px] leading-4 text-slate-500">{{ $card['note'] }}</p>
                 </a>

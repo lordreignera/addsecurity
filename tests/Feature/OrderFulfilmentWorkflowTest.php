@@ -203,7 +203,7 @@ class OrderFulfilmentWorkflowTest extends TestCase
     public function test_shortage_splits_delivered_sale_from_stock_writeoff_without_deducting_stock_twice(): void
     {
         Mail::fake();
-        config(['edukit.payment_mode' => 'demo', 'app.env' => 'testing']);
+        config(['addsecurity.payment_mode' => 'demo', 'app.env' => 'testing']);
         [$admin, $order] = $this->paidOrder([
             'payment_status' => ShoppingList::PAYMENT_UNPAID,
             'payment_provider' => null,
@@ -221,7 +221,7 @@ class OrderFulfilmentWorkflowTest extends TestCase
         ]);
         $line = $order->lineItems()->create([
             'product_id' => $product->id,
-            'fulfilment_source' => 'edukit',
+            'fulfilment_source' => 'addsecurity',
             'product_name' => $product->name,
             'sku' => $product->sku,
             'quantity' => 2,

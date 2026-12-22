@@ -14,7 +14,7 @@ class SeededAccountsTest extends TestCase
 
     public function test_seeded_staff_accounts_have_temporary_credentials_and_workspace_access(): void
     {
-        config(['edukit.seed_demo_accounts' => true]);
+        config(['addsecurity.seed_demo_accounts' => true]);
         $this->seed(RolesAndSuperAdminSeeder::class);
 
         $this->assertDatabaseMissing('users', ['email' => 'parent@addsecurity.test']);
@@ -37,7 +37,6 @@ class SeededAccountsTest extends TestCase
                 'finance-admin' => 'finance.dashboard',
                 'supplier' => 'supplier.dashboard',
                 'delivery-person' => 'driver.dashboard',
-                'school-admin', 'school-receiver' => 'school.dashboard',
             };
 
             $this->post('/login', [
@@ -69,7 +68,7 @@ class SeededAccountsTest extends TestCase
 
     public function test_finance_workspace_is_role_scoped(): void
     {
-        config(['edukit.seed_demo_accounts' => true]);
+        config(['addsecurity.seed_demo_accounts' => true]);
         $this->seed(RolesAndSuperAdminSeeder::class);
 
         $finance = User::where('email', 'finance@addsecurity.test')->firstOrFail();
@@ -82,7 +81,7 @@ class SeededAccountsTest extends TestCase
 
     public function test_every_seeded_role_is_restricted_to_its_own_private_workspace(): void
     {
-        config(['edukit.seed_demo_accounts' => true]);
+        config(['addsecurity.seed_demo_accounts' => true]);
         $this->seed(RolesAndSuperAdminSeeder::class);
 
         $workspaces = [
@@ -113,7 +112,7 @@ class SeededAccountsTest extends TestCase
 
     public function test_each_seeded_workspace_can_open_and_download_its_user_guide(): void
     {
-        config(['edukit.seed_demo_accounts' => true]);
+        config(['addsecurity.seed_demo_accounts' => true]);
         $this->seed(RolesAndSuperAdminSeeder::class);
 
         foreach ($this->accounts() as $account) {

@@ -1,19 +1,19 @@
 <form method="GET" action="{{ $financeView ? route('finance.delivery-fees') : route('admin.reports.delivery-fees') }}" class="filter-bar">
     <div>
         <label for="delivery-fees-from" class="mb-1 block text-xs font-bold text-slate-700">Completed from</label>
-        <input id="delivery-fees-from" type="date" name="from" value="{{ $from?->format('Y-m-d') }}" class="h-10 w-full rounded-md border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+        <input id="delivery-fees-from" type="date" name="from" value="{{ $from?->format('Y-m-d') }}" class="h-10 w-full rounded-md border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
     </div>
     <div>
         <label for="delivery-fees-to" class="mb-1 block text-xs font-bold text-slate-700">Completed to</label>
-        <input id="delivery-fees-to" type="date" name="to" value="{{ $to?->format('Y-m-d') }}" class="h-10 w-full rounded-md border-slate-300 text-sm focus:border-orange-600 focus:ring-orange-600">
+        <input id="delivery-fees-to" type="date" name="to" value="{{ $to?->format('Y-m-d') }}" class="h-10 w-full rounded-md border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
     </div>
     @if (! $financeView)
         <label class="flex items-center gap-2 self-end pb-2 text-sm font-semibold text-amber-900">
-            <input type="checkbox" name="include_demo" value="1" @checked($includeDemo) class="rounded border-amber-400 text-orange-700 focus:ring-orange-600">
+            <input type="checkbox" name="include_demo" value="1" @checked($includeDemo) class="rounded border-amber-400 text-red-700 focus:ring-red-600">
             Include demo/test payments
         </label>
     @endif
-    <button type="submit" class="h-10 self-end rounded-md bg-orange-600 px-4 text-sm font-bold text-white hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">Apply filters</button>
+    <button type="submit" class="h-10 self-end rounded-md bg-red-600 px-4 text-sm font-bold text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">Apply filters</button>
 </form>
 
 <div class="flex justify-end">
@@ -21,7 +21,7 @@
         'from' => $from?->format('Y-m-d'),
         'to' => $to?->format('Y-m-d'),
         'include_demo' => ! $financeView && $includeDemo ? 1 : null,
-    ], fn ($value) => $value !== null && $value !== '')) }}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-orange-300 bg-orange-50 px-4 py-2 text-sm font-bold text-orange-800 transition hover:border-orange-500 hover:bg-orange-100 focus:outline-none focus:ring-2 focus:ring-orange-500">
+    ], fn ($value) => $value !== null && $value !== '')) }}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-red-300 bg-red-50 px-4 py-2 text-sm font-bold text-red-800 transition hover:border-red-500 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-500">
         <x-ui.icon name="download" size="size-4" /> Export filtered CSV
     </a>
 </div>
@@ -35,8 +35,8 @@
 @endif
 
 <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Completed delivery fee totals">
-    <article class="rounded-md border border-orange-200 bg-orange-50 p-5">
-        <p class="text-xs font-bold uppercase tracking-wide text-orange-800">Customer fees collected</p>
+    <article class="rounded-md border border-red-200 bg-red-50 p-5">
+        <p class="text-xs font-bold uppercase tracking-wide text-red-800">Customer fees collected</p>
         <p class="mt-2 text-2xl font-extrabold text-[#111111]">UGX {{ number_format($totals['fees_collected']) }}</p>
         <p class="mt-1 text-xs text-slate-600">From paid, completed orders in this report</p>
     </article>
@@ -73,7 +73,7 @@
                         <td class="px-4 py-3 font-semibold">{{ $driver?->name ?? 'No driver assigned' }}</td>
                         <td class="px-4 py-3">{{ $driver?->payment_phone ?: '—' }}</td>
                         <td class="px-4 py-3">{{ number_format($driverTotal->completed_orders) }}</td>
-                        <td class="px-4 py-3 font-extrabold text-orange-700">UGX {{ number_format($driverTotal->fees_collected) }}</td>
+                        <td class="px-4 py-3 font-extrabold text-red-700">UGX {{ number_format($driverTotal->fees_collected) }}</td>
                         <td class="px-4 py-3">UGX {{ number_format($driverTotal->completed_orders ? $driverTotal->fees_collected / $driverTotal->completed_orders : 0) }}</td>
                     </tr>
                 @empty
@@ -101,7 +101,7 @@
                         <td class="px-4 py-3 font-semibold">{{ $order->reference }}@if ($order->payment_provider === 'demo')<span class="mt-1 block text-[10px] font-extrabold uppercase text-amber-700">Test payment</span>@endif</td>
                         <td class="px-4 py-3">{{ $order->district?->name ?? $order->delivery_location ?? 'Home delivery' }}</td>
                         <td class="px-4 py-3">{{ $order->assignedDriver?->name ?? 'No driver assigned' }}</td>
-                        <td class="whitespace-nowrap px-4 py-3 font-extrabold text-orange-700">{{ $order->delivery_fee === null ? 'Not recorded' : 'UGX '.number_format($order->delivery_fee) }}</td>
+                        <td class="whitespace-nowrap px-4 py-3 font-extrabold text-red-700">{{ $order->delivery_fee === null ? 'Not recorded' : 'UGX '.number_format($order->delivery_fee) }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="5" class="px-4 py-12 text-center text-slate-500">No completed paid orders match these filters.</td></tr>

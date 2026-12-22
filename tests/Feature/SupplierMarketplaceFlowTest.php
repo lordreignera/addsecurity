@@ -131,7 +131,7 @@ class SupplierMarketplaceFlowTest extends TestCase
         $this->assertSame(SupplierOffer::STATUS_APPROVED, $offer->fresh()->status);
     }
 
-    public function test_supplier_sale_tracks_supplier_payable_and_edukit_margin_without_touching_edukit_stock(): void
+    public function test_supplier_sale_tracks_supplier_payable_and_addsecurity_margin_without_touching_addsecurity_stock(): void
     {
         [, $supplier, $category] = $this->supplierContext();
         $product = Product::create([

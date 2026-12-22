@@ -2,16 +2,15 @@
     'title' => null,
     'portalName',
     'navigation' => [],
-    'theme' => 'orange',
     'searchAction' => null,
     'searchPlaceholder' => 'Search...',
 ])
 
 @php
     $palette = [
-        'sidebar' => 'bg-[#111111] border-r border-orange-500/30',
-        'sidebarFoot' => 'bg-[#111111] border-t border-orange-500/30',
-        'soft' => 'bg-orange-100 text-orange-800 ring-1 ring-inset ring-orange-200',
+        'sidebar' => 'bg-[#111111] border-r border-red-500/30',
+        'sidebarFoot' => 'bg-[#111111] border-t border-red-500/30',
+        'soft' => 'bg-red-100 text-red-800 ring-1 ring-inset ring-red-200',
         'active' => 'text-[#111111]',
     ];
 @endphp

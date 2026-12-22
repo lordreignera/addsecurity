@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div>
-            <p class="text-sm font-bold text-orange-700">AddSecurity Systems account setup</p>
+            <p class="text-sm font-bold text-red-700">AddSecurity Systems account setup</p>
             <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Secure your {{ str(auth()->user()->getRoleNames()->first() ?? 'AddSecurity Systems')->replace('-', ' ') }} account</h1>
         </div>
     </x-slot>
