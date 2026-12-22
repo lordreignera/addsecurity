@@ -1,8 +1,8 @@
 {
-    "name": "AddSecurity Systems",
+    "name": "AddSecurity Limited Marketplace",
     "short_name": "AddSecurity",
     "id": "/",
-    "description": "Intelligent security and automation solutions from AddSecurity Systems.",
+    "description": "Shop AddTech technology and discover AddSecurity Systems security solutions.",
     "start_url": "/",
     "scope": "/",
     "display": "standalone",

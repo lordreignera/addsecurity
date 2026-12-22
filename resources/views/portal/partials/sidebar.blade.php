@@ -24,7 +24,7 @@
             <span>User guide</span>
         </a>
 
-        <p class="mt-8 px-3 text-[11px] font-bold uppercase text-red-200/80">AddSecurity Systems</p>
+        <p class="mt-8 px-3 text-[11px] font-bold uppercase text-red-200/80">AddSecurity Limited</p>
         <a href="{{ route('website.home') }}" target="_blank" class="mt-3 flex min-h-11 items-center gap-3 rounded-md border border-transparent px-3 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-red-500/50 hover:bg-red-500/10 hover:text-white">
             <x-ui.icon name="website" size="size-[18px]" /><span>View website</span><x-ui.icon name="external" size="size-4" class="ml-auto opacity-70" />
         </a>

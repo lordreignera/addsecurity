@@ -46,8 +46,7 @@
                             <tr>
                                 <th class="px-5 py-3">Product</th>
                                 <th class="px-5 py-3">Product code</th>
-                                <th class="px-5 py-3">Cost</th>
-                                <th class="px-5 py-3">Customer price</th>
+                                <th colspan="2" class="px-5 py-3">Quick price edit <span class="normal-case tracking-normal text-slate-400">(default markup {{ rtrim(rtrim(number_format($markupPercentage, 2, '.', ''), '0'), '.') }}%)</span></th>
                                 <th class="px-5 py-3">Display</th>
                                 <th class="px-5 py-3">Warehouse</th>
                                 <th class="px-5 py-3">Profit/unit</th>
@@ -63,8 +62,24 @@
                                         <p class="text-xs text-gray-500">{{ $product->category?->name ?? 'Uncategorised' }}</p>
                                     </td>
                                     <td class="px-5 py-4 text-gray-600">{{ $product->sku }}</td>
-                                    <td class="px-5 py-4 font-semibold text-gray-700">UGX {{ number_format($product->cost_price) }}</td>
-                                    <td class="px-5 py-4 font-semibold text-gray-950">UGX {{ number_format($product->price) }}</td>
+                                    <td colspan="2" class="px-5 py-3">
+                                        @can('products.update')
+                                        <form method="POST" action="{{ route('admin.products.pricing.update', $product) }}" data-quick-pricing data-markup="{{ $markupPercentage }}" class="flex min-w-[320px] items-end gap-2">
+                                            @csrf
+                                            @method('PATCH')
+                                            <label class="min-w-0 flex-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">Wholesale UGX
+                                                <input name="cost_price" type="number" min="0" step="1" value="{{ (int) $product->cost_price }}" data-wholesale-price required class="mt-1 h-9 w-full rounded border-slate-300 px-2 text-xs font-semibold text-slate-900 focus:border-red-600 focus:ring-red-600" aria-label="{{ $product->name }} wholesale cost">
+                                            </label>
+                                            <label class="min-w-0 flex-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">Customer UGX
+                                                <input name="price" type="number" min="0" step="1" value="{{ (int) $product->price }}" data-customer-price required class="mt-1 h-9 w-full rounded border-slate-300 px-2 text-xs font-semibold text-slate-900 focus:border-red-600 focus:ring-red-600" aria-label="{{ $product->name }} customer price">
+                                            </label>
+                                            <button class="h-9 shrink-0 rounded bg-red-700 px-2.5 text-xs font-bold text-white hover:bg-red-800">Save</button>
+                                        </form>
+                                        @else
+                                            <p class="text-xs font-semibold text-slate-700">Cost UGX {{ number_format($product->cost_price) }}</p>
+                                            <p class="text-xs font-semibold text-slate-950">Customer UGX {{ number_format($product->price) }}</p>
+                                        @endcan
+                                    </td>
                                     <td class="px-5 py-4">
                                         <p class="font-semibold text-gray-950">{{ number_format($product->stock_quantity) }}</p>
                                         @if ($product->stock_quantity <= $product->reorder_level)
@@ -111,3 +126,16 @@
         </div>
     </div>
 </x-admin-layout>
+
+<script>
+    document.querySelectorAll('[data-quick-pricing]').forEach((form) => {
+        const wholesale = form.querySelector('[data-wholesale-price]');
+        const customer = form.querySelector('[data-customer-price]');
+        let customerEdited = false;
+        customer.addEventListener('input', () => { customerEdited = true; });
+        wholesale.addEventListener('input', () => {
+            if (customerEdited) return;
+            customer.value = String(Math.round((Number(wholesale.value) || 0) * (1 + Number(form.dataset.markup) / 100)));
+        });
+    });
+</script>

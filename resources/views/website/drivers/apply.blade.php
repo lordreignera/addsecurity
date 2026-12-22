@@ -1,6 +1,6 @@
 @extends('website.layout')
 
-@section('title', 'Become a Delivery Partner - AddSecurity Systems')
+@section('title', 'Become a Delivery Partner - AddSecurity Limited')
 
 @section('content')
 <section class="bg-white">
@@ -8,7 +8,7 @@
         <div>
             <p class="text-sm font-black uppercase text-red-700">Delivery partners</p>
             <h1 class="mt-3 text-4xl font-black leading-tight text-[#111111] sm:text-5xl">Deliver security equipment with care.</h1>
-            <p class="mt-4 max-w-xl text-base leading-7 text-slate-600">Tell us about your operating area and vehicle. AddSecurity Systems verifies every application before activating a delivery-partner account.</p>
+            <p class="mt-4 max-w-xl text-base leading-7 text-slate-600">Tell us about your operating area and vehicle. AddSecurity Limited verifies every application before activating a delivery-partner account.</p>
             <div class="mt-8 space-y-3 text-sm text-slate-700">
                 <div class="border border-slate-200 bg-[#ffffff] p-4"><p class="font-black text-[#111111]">Application review</p><p class="mt-1">Your identity, contact details and vehicle information are reviewed by an administrator.</p></div>
                 <div class="border border-slate-200 bg-[#ffffff] p-4"><p class="font-black text-[#111111]">Account activation</p><p class="mt-1">Create your password now. Once approved, sign in with the same email and password.</p></div>

@@ -34,7 +34,7 @@ class ReportingIntegrityTest extends TestCase
     {
         $admin = $this->admin();
         $product = Product::create([
-            'name' => 'Counter Book', 'slug' => 'counter-book-report', 'sku' => 'EDK-REPORT-1',
+            'name' => 'Counter Book', 'slug' => 'counter-book-report', 'sku' => 'ADS-REPORT-1',
             'price' => 5000, 'is_active' => true,
         ]);
         $uploaded = $this->invoice(['source' => ShoppingList::SOURCE_UPLOAD]);

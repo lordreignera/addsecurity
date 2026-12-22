@@ -109,7 +109,7 @@
                                 @elseif ($journeyStatus === 'awaiting_customer_confirmation')
                                     <div class="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">Payment is confirmed. Ask the customer to review the items and confirm receipt.</div>
                                 @elseif ($journeyStatus === 'ready_to_pack')
-                                    <div class="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">AddSecurity Systems is checking and packing this order. You can start the trip once it is marked packed.</div>
+                                    <div class="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">AddSecurity Limited is checking and packing this order. You can start the trip once it is marked packed.</div>
                                 @elseif ($delivery->payment_exception)
                                     <div class="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-800">Payment received; order is under stock review.</div>
                                 @else

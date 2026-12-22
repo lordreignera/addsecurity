@@ -19,7 +19,7 @@ class AccountProvisioner
             $roleNames = $this->normalizeRoles($roles);
 
             if (User::where('email', $normalizedEmail)->exists()) {
-                throw ValidationException::withMessages(['email' => 'This email already belongs to an AddSecurity Systems account.']);
+                throw ValidationException::withMessages(['email' => 'This email already belongs to an AddSecurity Limited account.']);
             }
 
             foreach ($roleNames as $roleName) {
@@ -47,7 +47,7 @@ class AccountProvisioner
 
             if ($user && $user->id !== $linkedUserId) {
                 throw ValidationException::withMessages([
-                    'email' => 'This email already belongs to another AddSecurity Systems account.',
+                    'email' => 'This email already belongs to another AddSecurity Limited account.',
                 ]);
             }
 

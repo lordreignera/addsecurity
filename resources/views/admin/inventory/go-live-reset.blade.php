@@ -43,11 +43,11 @@
                     </div>
                     <div>
                         <h3 class="text-sm font-bold text-slate-900">Product safety after reset</h3>
-                        <p class="mt-1 text-sm leading-6 text-slate-600">AddSecurity Systems product stock, cost, and selling price become zero. Products are deactivated until staff enter verified prices and opening stock, preventing zero-price checkout.</p>
+                        <p class="mt-1 text-sm leading-6 text-slate-600">AddSecurity Limited product stock, cost, and selling price become zero. Products are deactivated until staff enter verified prices and opening stock, preventing zero-price checkout.</p>
                     </div>
                     <div class="md:col-span-2">
                         <h3 class="text-sm font-bold text-slate-900">Important scope note</h3>
-                        <p class="mt-1 text-sm leading-6 text-slate-600">The current database does not tag every order and inventory movement as “test.” Therefore this action deletes <strong>all</strong> stored orders/lists, not only records whose payment provider is “demo.” Supplier-offer prices and stock are separate from AddSecurity Systems warehouse/display inventory and are not changed by this tool.</p>
+                        <p class="mt-1 text-sm leading-6 text-slate-600">The current database does not tag every order and inventory movement as “test.” Therefore this action deletes <strong>all</strong> stored orders/lists, not only records whose payment provider is “demo.” Supplier-offer prices and stock are separate from AddSecurity Limited warehouse/display inventory and are not changed by this tool.</p>
                     </div>
                 </div>
             </section>

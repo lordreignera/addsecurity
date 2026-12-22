@@ -1,12 +1,14 @@
-# AddTech
+# AddSecurity Limited
 
-AddTech sells electronics, gadgets and security products across Uganda. AddSecurity Systems is the security and automation division of AddSecurity Limited. The site supports product shopping, quotations, home delivery and security assessment requests.
+AddSecurity Limited operates two specialist divisions. **AddTech** is the consumer technology and electronics division, focused on convenient shopping for devices, appliances and accessories. **AddSecurity Systems** designs, supplies, installs and maintains physical and electronic security and automation systems for homes, businesses and institutions.
+
+The website keeps the divisions distinct in their company information, support and security assessment flows. Customers can browse both divisions' products in one shared catalogue, cart, checkout, order tracking and delivery flow.
 
 ## Current website capabilities
 
-- Security solutions for CCTV, electric fencing and perimeter security, access control, biometrics, gates, video intercoms, smart locks, lighting automation, intruder alarms, maintenance and support.
-- Home and business security imagery and AddSecurity Systems branding.
-- Assessment requests stored for authorised administrators at `/admin/security-inquiries`.
+- AddTech products include phones, tablets, computers, audio, home entertainment, appliances, smart home devices, power solutions and accessories.
+- AddSecurity Systems solutions include CCTV, electric fencing and perimeter security, access control, biometrics, gates, video intercoms, smart locks, lighting automation, intruder alarms, maintenance and support.
+- AddTech and AddSecurity Systems have separate descriptions and support paths. Security assessment requests are stored for authorised administrators at `/admin/security-inquiries`.
 - Database-backed product catalogue, featured and new arrivals sections, scheduled banners, cart, customer order tracking, invoice review and driver fulfilment.
 - Checkout collects a district and a full home address and offers Mobile Money, Cash on Delivery, or a quotation request.
 - Existing school order history and records are retained in the database; school selection is removed from the customer checkout.
@@ -40,9 +42,11 @@ Payment is never inferred from a customer selecting a method or sending a messag
 ### Catalogue, promotions, and security enquiries
 
 - Administrators manage products, categories, prices, stock, featured/new-arrival flags, and scheduled desktop/mobile storefront banners.
+- Pricing settings let authorised administrators set a customer markup percentage (12% by default) and apply it to all catalogue and supplier wholesale prices. Product rows also have quick wholesale/customer price editing; warehouse and display quantities remain managed through audited inventory actions.
+- The admin dashboard presents AddTech commerce and AddSecurity Systems assessment work as separate division areas. Product catalogue, inventory, banners, customer orders and delivery remain shared AddSecurity Limited marketplace tools.
 - The home page reads products and banners from the database; product prices and availability are not hardcoded into the storefront.
-- Customers use the security assessment form for integrated CCTV, access control, perimeter, gate, alarm, automation, maintenance, and other project enquiries. Authorised administrators manage these requests in the security inquiry workspace.
-- Suppliers manage submitted offers and stock through their supplier workspace; AddSecurity staff approve offers before they can appear for sale. Drivers use their dedicated delivery workspace.
+- AddTech product advice and after-sales help are available through the AddTech support link. Customers use the separate AddSecurity Systems assessment form for CCTV, access control, perimeter, gate, alarm, automation, maintenance and other security project enquiries.
+- Suppliers manage submitted offers and stock through their supplier workspace; authorised AddSecurity Limited staff approve offers before they can appear for sale. Drivers use their dedicated delivery workspace.
 
 ### WhatsApp support
 
@@ -61,6 +65,23 @@ php artisan serve
 ```
 
 The seeders are repeatable: they preserve edited product prices, stock and descriptions. Set each product's actual selling price and move stock to the display inventory in the admin area before it can be ordered.
+
+### Transactional email
+
+The local default uses Laravel's `log` mailer and does not deliver messages to inboxes. For live delivery, configure the sending mailbox in deployment secrets; never commit the mailbox password:
+
+```dotenv
+MAIL_MAILER=smtp
+MAIL_SCHEME=smtp
+MAIL_HOST=your-provider-smtp-host
+MAIL_PORT=587
+MAIL_USERNAME=your-sending-mailbox
+MAIL_PASSWORD=your-mailbox-app-password
+MAIL_FROM_ADDRESS=your-verified-sending-address
+MAIL_FROM_NAME="AddTech / AddSecurity Limited"
+```
+
+Use the host, port and encryption required by the email provider, then run `php artisan config:clear` (or rebuild the production config cache). A quotation request sends the customer a receipt and emails active invoice reviewers, while retaining the existing admin notification and push alert. Releasing a quote sends the customer one email with the final total, payment option and a secure quote link. Guest quote links expire after 14 days. The admin order page's **Confirm payment received** action records an externally verified Mobile Money payment or cash collection, stores its reference, allocates inventory and sends the existing payment confirmation email. The app does not mark a payment received just because a customer says they paid.
 
 ## First production deployment
 

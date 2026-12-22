@@ -11,12 +11,12 @@ class OrderReceivedMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public function __construct(public ShoppingList $order) {}
+    public function __construct(public ShoppingList $order, public ?string $quoteUrl = null) {}
 
     public function envelope(): \Illuminate\Mail\Mailables\Envelope
     {
         return new \Illuminate\Mail\Mailables\Envelope(
-            subject: "AddSecurity Systems received order {$this->order->reference}",
+            subject: "AddSecurity Limited received order {$this->order->reference}",
         );
     }
 

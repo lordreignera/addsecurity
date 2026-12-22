@@ -1,7 +1,7 @@
 <section data-session-idle-warning hidden role="alertdialog" aria-modal="false" aria-labelledby="session-idle-title" aria-describedby="session-idle-message" style="display: none" class="fixed inset-x-4 top-4 z-[100] mx-auto flex max-w-3xl flex-col gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950 shadow-xl sm:flex-row sm:items-center sm:justify-between">
     <div>
         <p id="session-idle-title" class="font-bold">Still there?</p>
-        <p id="session-idle-message" class="mt-1 text-sm">For your security, AddSecurity Systems will sign you out in <strong data-session-countdown>60 seconds</strong> because of inactivity.</p>
+        <p id="session-idle-message" class="mt-1 text-sm">For your security, AddSecurity Limited will sign you out in <strong data-session-countdown>60 seconds</strong> because of inactivity.</p>
     </div>
     <div class="flex shrink-0 flex-wrap gap-2">
         <button type="button" data-session-stay-active class="rounded-lg bg-[#111111] px-4 py-2 text-sm font-bold text-white hover:bg-[#111111] focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">Stay signed in</button>

@@ -5,8 +5,9 @@
 @section('content')
     <section class="border-b border-[#e5e5e5] bg-white">
         <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-            <p class="text-[11px] font-extrabold uppercase text-red-700">AddTech catalogue</p>
-            <h1 class="mt-2 text-[28px] font-extrabold leading-tight text-[#111111] sm:text-[34px]">Electronics, gadgets and security systems</h1>
+            <p class="text-[11px] font-extrabold uppercase text-red-700">Shared AddSecurity Limited product catalogue</p>
+            <h1 class="mt-2 text-[28px] font-extrabold leading-tight text-[#111111] sm:text-[34px]">Shop AddTech technology and AddSecurity Systems products</h1>
+            <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Browse electronics, appliances and everyday gadgets from AddTech alongside security equipment and connected protection products from AddSecurity Systems.</p>
 
             <form id="product-filter-form" method="GET" action="{{ route('website.products.index') }}" class="filter-bar mt-5">
                 <input name="search" value="{{ $search }}" maxlength="100" autocomplete="off" placeholder="Search products, brand, SKU or description" class="col-span-2 min-h-11 min-w-0 rounded-md border-[#e5e5e5] text-sm font-medium focus:border-red-600 focus:ring-red-600 md:col-span-1">
@@ -83,7 +84,7 @@
                             <x-ui.responsive-image
                                 :src="$product->image_url"
                                 :alt="$product->name"
-                                :label="$product->category?->name ?? 'AddTech product'"
+                                :label="$product->category?->name ?? 'AddSecurity Limited product'"
                                 fallback-class="grid h-full w-full place-items-center bg-red-50 px-3 text-center text-xs font-black uppercase tracking-wide text-red-800"
                             />
                         </a>

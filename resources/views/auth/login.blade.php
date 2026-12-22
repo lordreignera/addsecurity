@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <x-authentication-card title="Welcome back" subtitle="Sign in to continue to your AddTech account.">
+    <x-authentication-card title="Welcome back" subtitle="Sign in to your AddSecurity Limited account.">
         <x-slot name="logo"><x-authentication-card-logo /></x-slot>
 
         <x-validation-errors class="mb-5" />
@@ -44,7 +44,7 @@
             <x-button class="w-full">Sign in</x-button>
         </form>
 
-        <p class="mt-6 text-center text-sm text-slate-600">Ordering security products? <a href="{{ route('customer.register') }}" class="font-bold text-red-700 hover:text-[#111111]">Create a customer account</a></p>
+        <p class="mt-6 text-center text-sm text-slate-600">Shopping with AddTech or AddSecurity Systems? <a href="{{ route('customer.register') }}" class="font-bold text-red-700 hover:text-[#111111]">Create a customer account</a></p>
         <p class="mt-3 text-center text-xs text-slate-500">Join our delivery and supply network through <a href="{{ route('website.join') }}" class="font-bold text-red-700 hover:text-[#111111]">partner applications</a>.</p>
     </x-authentication-card>
 </x-guest-layout>

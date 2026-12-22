@@ -5,8 +5,10 @@ namespace App\Services;
 use App\Mail\OrderPaidThankYouMail;
 use App\Mail\OrderReceivedMail;
 use App\Mail\OrderFulfilmentUpdateMail;
+use App\Mail\NewQuotationRequestMail;
 use App\Mail\PartnerApplicationReceivedMail;
 use App\Mail\PartnerApprovedMail;
+use App\Mail\QuotationReadyMail;
 use App\Models\Product;
 use App\Models\ShoppingList;
 use App\Models\User;
@@ -16,6 +18,7 @@ use App\Notifications\ProductAvailableNotification;
 use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\URL;
 use Spatie\Permission\Models\Permission;
 use Throwable;
 
@@ -23,21 +26,36 @@ class OrderNotificationService
 {
     public function orderReceived(ShoppingList $order): void
     {
-        $order->loadMissing('customer');
+        $order->loadMissing('customer', 'lineItems');
         $customerEmail = $order->email ?: $order->customer?->email;
 
         if ($customerEmail && filter_var($customerEmail, FILTER_VALIDATE_EMAIL)) {
-            $this->sendMail($customerEmail, new OrderReceivedMail($order), [
+            $quoteUrl = $order->customer_user_id
+                ? route('customer.dashboard')
+                : URL::temporarySignedRoute('website.quote.email-access', now()->addDays(14), ['reference' => $order->reference]);
+            $this->sendMail($customerEmail, new OrderReceivedMail($order, $quoteUrl), [
                 'event' => 'order_received',
                 'reference' => $order->reference,
             ]);
+        }
+
+        if ($order->checkout_method === 'quotation') {
+            foreach ($this->adminRecipients() as $admin) {
+                if ($admin->email && filter_var($admin->email, FILTER_VALIDATE_EMAIL)) {
+                    $this->sendMail($admin->email, new NewQuotationRequestMail($order), [
+                        'event' => 'quotation_request_received',
+                        'reference' => $order->reference,
+                        'admin_id' => $admin->id,
+                    ]);
+                }
+            }
         }
 
         foreach ($this->adminRecipients() as $admin) {
             try {
                 $admin->notify(new NewOrderReceivedNotification($order));
                 app(PushNotificationService::class)->sendTo($admin, [
-                    'title' => 'New AddSecurity Systems order',
+                    'title' => 'New AddSecurity Limited marketplace order',
                     'body' => "Order {$order->reference} is ready for review.",
                     'url' => route('admin.invoices.show', $order),
                     'tag' => 'addsecurity-order-'.$order->id,
@@ -46,6 +64,24 @@ class OrderNotificationService
                 report($exception);
             }
         }
+    }
+
+    public function quotationReady(ShoppingList $order): void
+    {
+        $order->loadMissing('customer', 'lineItems');
+        $email = $order->email ?: $order->customer?->email;
+        if (! $email || ! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return;
+        }
+
+        $quoteUrl = $order->customer_user_id
+            ? route('customer.dashboard')
+            : URL::temporarySignedRoute('website.quote.email-access', now()->addDays(14), ['reference' => $order->reference]);
+
+        $this->sendMail($email, new QuotationReadyMail($order, $quoteUrl), [
+            'event' => 'quotation_ready',
+            'reference' => $order->reference,
+        ]);
     }
 
     public function paymentConfirmed(ShoppingList $order): void
@@ -79,7 +115,7 @@ class OrderNotificationService
                 $customer->notify(new ProductAvailableNotification($product));
                 app(PushNotificationService::class)->sendTo($customer, [
                     'title' => 'New product available',
-                    'body' => "{$product->name} is now available in the AddSecurity Systems store.",
+                    'body' => "{$product->name} is now available in the AddSecurity Limited marketplace.",
                     'url' => route('website.products.show', $product),
                     'tag' => "addsecurity-product-{$product->id}",
                 ]);
@@ -148,9 +184,9 @@ class OrderNotificationService
     {
         $order->loadMissing('customer');
         $message = $order->payment_provider === 'demo'
-            ? 'AddSecurity Systems recorded the dry-run refund of UGX '.number_format((int) $order->manual_refund_amount)
+            ? 'AddSecurity Limited recorded the dry-run refund of UGX '.number_format((int) $order->manual_refund_amount)
                 .' for order '.$order->reference.'. No money was collected or returned. Test reference: '.$order->manual_refund_reference.'.'
-            : 'AddSecurity Systems recorded your manual refund of UGX '.number_format((int) $order->manual_refund_amount)
+            : 'AddSecurity Limited recorded your manual refund of UGX '.number_format((int) $order->manual_refund_amount)
                 .' for order '.$order->reference.'. Reference: '.$order->manual_refund_reference.'.';
         $email = $order->email ?: $order->customer?->email;
 
@@ -205,7 +241,7 @@ class OrderNotificationService
         try {
             Mail::to($email)->send($mail);
         } catch (Throwable $exception) {
-            Log::error('AddSecurity Systems transactional email could not be delivered.', $context + [
+            Log::error('AddSecurity Limited transactional email could not be delivered.', $context + [
                 'exception' => $exception::class,
             ]);
         }

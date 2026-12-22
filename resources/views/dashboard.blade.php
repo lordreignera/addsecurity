@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <div><p class="text-sm font-bold text-red-700">AddSecurity Systems account</p><h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Welcome, {{ auth()->user()->name }}</h1></div>
+        <div><p class="text-sm font-bold text-red-700">AddSecurity Limited account</p><h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Welcome, {{ auth()->user()->name }}</h1></div>
     </x-slot>
 
     <div class="py-10">

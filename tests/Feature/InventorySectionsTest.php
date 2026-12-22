@@ -21,7 +21,7 @@ class InventorySectionsTest extends TestCase
         $product = Product::create([
             'name' => 'Exercise Book',
             'slug' => 'exercise-book',
-            'sku' => 'EDK-INV-001',
+            'sku' => 'ADS-INV-001',
             'cost_price' => 3000,
             'price' => 5000,
             'warehouse_stock_quantity' => 14,
@@ -45,7 +45,7 @@ class InventorySectionsTest extends TestCase
         Product::create([
             'name' => 'Archived Workbook',
             'slug' => 'archived-workbook-inventory-test',
-            'sku' => 'EDK-INV-003',
+            'sku' => 'ADS-INV-003',
             'price' => 7000,
             'stock_quantity' => 2,
             'is_active' => false,
@@ -123,7 +123,7 @@ class InventorySectionsTest extends TestCase
         $product = Product::create([
             'name' => 'Graph Book',
             'slug' => 'graph-book-inventory-test',
-            'sku' => 'EDK-INV-002',
+            'sku' => 'ADS-INV-002',
             'cost_price' => 3000,
             'price' => 5000,
             'warehouse_stock_quantity' => 0,

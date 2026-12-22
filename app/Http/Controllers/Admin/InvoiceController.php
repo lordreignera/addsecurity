@@ -47,7 +47,7 @@ class InvoiceController extends Controller
                 'Delivery district', 'Items', 'Order status', 'Payment status', 'Payment provider',
                 'Payment reference', 'Delivery status', 'Driver', 'Delivery preference', 'Delivery location',
                 'Order total (UGX)', 'Items subtotal (UGX)', 'Delivery / convenience fee (UGX)',
-                'AddSecurity Systems gross profit (UGX)', 'Payment exception',
+                'AddSecurity Limited gross profit (UGX)', 'Payment exception',
             ]);
 
             $orders->chunkById(500, function ($chunk) use ($output): void {
@@ -106,7 +106,7 @@ class InvoiceController extends Controller
         ]);
     }
 
-    public function update(Request $request, ShoppingList $invoice, InvoiceWorkflow $workflow, PushNotificationService $pushNotifications): RedirectResponse
+    public function update(Request $request, ShoppingList $invoice, InvoiceWorkflow $workflow, PushNotificationService $pushNotifications, \App\Services\OrderNotificationService $notifications): RedirectResponse
     {
         $data = $request->validate([
             'status' => ['required', Rule::in(array_keys(ShoppingList::statuses()))],
@@ -129,7 +129,12 @@ class InvoiceController extends Controller
         }
 
         $previousDriverId = $invoice->assigned_driver_id;
+        $previousStatus = $invoice->status;
         $updatedInvoice = $workflow->updateFromAdmin($invoice, $data, auth()->id());
+
+        if ($previousStatus !== ShoppingList::STATUS_QUOTED && $updatedInvoice->status === ShoppingList::STATUS_QUOTED) {
+            $notifications->quotationReady($updatedInvoice);
+        }
 
         if ($updatedInvoice->assigned_driver_id && (int) $updatedInvoice->assigned_driver_id !== (int) $previousDriverId) {
             $driverUser = Driver::with('user')->find($updatedInvoice->assigned_driver_id)?->user;

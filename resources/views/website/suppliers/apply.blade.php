@@ -1,6 +1,6 @@
 @extends('website.layout')
 
-@section('title', 'Become a Supplier - AddSecurity Systems')
+@section('title', 'Become a Supplier - AddSecurity Limited')
 
 @section('content')
     <section class="bg-white">
@@ -9,7 +9,7 @@
                 <p class="text-sm font-black uppercase tracking-wide text-red-700">For suppliers</p>
                 <h1 class="mt-3 text-4xl font-black leading-tight text-[#111111] sm:text-5xl">Supply security and automation products across Uganda.</h1>
                 <p class="mt-4 max-w-xl text-base leading-7 text-slate-600">
-                    Apply to join AddSecurity Systems&apos;s verified supplier network. Approved suppliers can be matched to customer orders based on location, product category, capacity and reliability.
+                    Apply to join AddSecurity Limited&apos;s verified supplier network. Approved suppliers can be matched to AddTech and AddSecurity Systems customer orders based on location, product category, capacity and reliability.
                 </p>
 
                 <div class="mt-8 space-y-3 text-sm text-slate-700">
@@ -23,7 +23,7 @@
                     </div>
                     <div class="rounded border border-slate-200 bg-[#ffffff] p-4">
                         <p class="font-black text-[#111111]">Fulfilment ready</p>
-                        <p class="mt-1">AddSecurity Systems will later connect approved suppliers to order preparation and dispatch workflows.</p>
+                        <p class="mt-1">AddSecurity Limited connects approved suppliers to order preparation and dispatch workflows for both divisions.</p>
                     </div>
                 </div>
             </div>
@@ -100,7 +100,7 @@
                     <div class="sm:col-span-2">
                         <fieldset>
                             <legend class="text-sm font-bold text-slate-700">Product categories supplied</legend>
-                            <p class="mt-1 text-xs font-semibold text-slate-500">Pick from AddSecurity Systems&apos;s product catalogue. Use Other for items not listed yet.</p>
+                            <p class="mt-1 text-xs font-semibold text-slate-500">Pick from AddSecurity Limited&apos;s shared product catalogue. Use Other for items not listed yet.</p>
 
                             <div class="mt-3 grid gap-2 sm:grid-cols-2">
                                 @forelse ($productCategories as $category)

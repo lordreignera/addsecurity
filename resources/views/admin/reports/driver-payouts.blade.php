@@ -23,7 +23,7 @@
             @endif
 
             <div class="rounded-md border border-blue-200 bg-blue-50 px-4 py-3 text-sm leading-6 text-blue-950">
-                This page records a transfer after an administrator has sent it outside AddSecurity Systems. AddSecurity Systems does not initiate Mobile Money payments. Enter the exact amount sent and the provider transaction reference; customer delivery fees are not used as a wage formula.
+                This page records a transfer after an administrator has sent it outside AddSecurity Limited. AddSecurity Limited does not initiate Mobile Money payments. Enter the exact amount sent and the provider transaction reference; customer delivery fees are not used as a wage formula.
             </div>
 
             <form method="GET" class="filter-bar" aria-label="Filter driver payout records">

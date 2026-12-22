@@ -42,6 +42,7 @@ class PermissionSeeder extends Seeder
                 'reports.driver-payouts.record',
                 'banners.view',
                 'banners.manage',
+                'settings.pricing.manage',
             ]);
         }
 

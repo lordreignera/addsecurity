@@ -9,7 +9,7 @@
                 <x-ui.responsive-image
                     :src="$product->image_url"
                     :alt="$product->name"
-                    :label="$product->category?->name ?? 'Security product'"
+                    :label="$product->category?->name ?? 'AddSecurity Limited product'"
                     image-class="h-full w-full object-contain p-6"
                     fallback-class="grid h-full w-full place-items-center bg-red-50 px-4 text-center text-lg font-bold text-red-800"
                 />
@@ -17,7 +17,7 @@
         </div>
 
         <div>
-            <p class="text-[11px] font-extrabold uppercase text-red-700">{{ $product->category?->name ?? 'Security product' }}</p>
+            <p class="text-[11px] font-extrabold uppercase text-red-700">{{ $product->category?->name ?? 'Product' }}</p>
             <h1 class="mt-3 text-[30px] font-extrabold leading-tight text-[#111111] sm:text-[38px]">{{ $product->name }}</h1>
             <p class="mt-4 text-[24px] font-extrabold text-red-700 sm:text-[28px]">{{ $product->marketplace_price > 0 ? 'UGX '.number_format($product->marketplace_price) : 'Price on request' }}</p>
             @if ($product->brand || $product->color)
@@ -55,7 +55,7 @@
                     @if ($product->stock_quantity > 0)
                         <form method="POST" action="{{ route('website.cart.store', $product) }}" class="grid gap-3 rounded-md border border-slate-200 bg-white p-4 sm:grid-cols-[1fr_100px_auto] sm:items-center">
                             @csrf
-                            <div><p class="font-bold text-[#111111]">AddSecurity Systems fulfilment</p><p class="text-xs text-slate-500">Supplied by our security systems team</p><p class="mt-1 font-black">UGX {{ number_format($product->price) }}</p></div>
+                    <div><p class="font-bold text-[#111111]">AddSecurity Limited marketplace stock</p><p class="text-xs text-slate-500">Available from our shared product inventory</p><p class="mt-1 font-black">UGX {{ number_format($product->price) }}</p></div>
                             <label class="sr-only" for="warehouse-quantity">Quantity</label>
                             <input id="warehouse-quantity" name="quantity" type="number" min="1" max="{{ $product->stock_quantity }}" value="1" class="rounded-md border-slate-300 text-center">
                             <div class="flex flex-wrap gap-2">
@@ -81,7 +81,7 @@
             @elseif ($product->marketplace_price <= 0)
                 <div class="mt-8 rounded-md border border-red-200 bg-red-50 p-4">
                     <p class="text-sm font-bold text-[#111111]">Need this product?</p>
-                    <p class="mt-1 text-sm text-slate-600">Contact AddTech for current pricing, availability and installation options.</p>
+                    <p class="mt-1 text-sm text-slate-600">Contact the relevant AddSecurity Limited division for current pricing, availability, product advice or installation options.</p>
                     <a href="{{ route('website.home') }}#contact" class="mt-4 inline-flex min-h-11 items-center justify-center rounded-md bg-red-700 px-5 py-3 text-sm font-extrabold text-white hover:bg-red-800">Request a quote</a>
                 </div>
             @else

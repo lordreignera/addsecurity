@@ -5,12 +5,15 @@ namespace Tests\Feature;
 use App\Models\District;
 use App\Models\Product;
 use App\Models\ShoppingList;
+use App\Models\User;
 use App\Mail\OrderPaidThankYouMail;
 use App\Mail\OrderReceivedMail;
 use App\Services\InventoryService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class DemoPaymentTest extends TestCase
@@ -87,6 +90,55 @@ class DemoPaymentTest extends TestCase
         $this->assertTrue(\App\Support\PaymentMode::demoEnabled());
     }
 
+    public function test_admin_can_confirm_verified_manual_mobile_money_and_notify_customer(): void
+    {
+        Mail::fake();
+        $product = Product::create([
+            'name' => 'Manual Payment Router', 'slug' => 'manual-payment-router', 'sku' => 'ROUTER-MANUAL',
+            'price' => 60000, 'is_active' => true,
+        ]);
+        app(InventoryService::class)->recordOpeningStock($product, [
+            'warehouse_quantity' => 0, 'display_quantity' => 2,
+            'unit_cost' => 40000, 'unit_price' => 60000, 'occurred_at' => now()->toDateString(),
+        ]);
+        $order = ShoppingList::create([
+            'parent_name' => 'Manual Payment Customer', 'phone' => '+256700000009',
+            'email' => 'manual-payment@example.test', 'source' => ShoppingList::SOURCE_CART,
+            'reference' => 'ADS-MANUAL-PAYMENT-1', 'delivery_preference' => 'home',
+            'cart_items' => [[
+                'product_id' => $product->id, 'name' => $product->name, 'sku' => $product->sku,
+                'fulfilment_source' => 'addsecurity', 'quantity' => 1,
+                'unit_price' => 60000, 'line_total' => 60000,
+            ]],
+            'items_subtotal' => 60000, 'delivery_fee' => 5000, 'estimated_total' => 65000,
+            'status' => ShoppingList::STATUS_QUOTED, 'payment_status' => ShoppingList::PAYMENT_UNPAID,
+            'checkout_method' => 'momo', 'payment_provider' => 'mobile_money', 'reviewed_at' => now(),
+        ]);
+        $role = Role::findOrCreate('admin', 'web');
+        $role->givePermissionTo(Permission::findOrCreate('invoices.view', 'web'));
+        $role->givePermissionTo(Permission::findOrCreate('invoices.update', 'web'));
+        $admin = User::factory()->create(['is_active' => true]);
+        $admin->assignRole($role);
+
+        $this->actingAs($admin)->get(route('admin.invoices.show', $order))
+            ->assertOk()->assertSee('Confirm payment received');
+        $this->patch(route('admin.invoices.confirm-manual-payment', $order), [
+            'payment_reference' => 'MOMO-VERIFY-123', 'payment_received' => '1',
+        ])->assertRedirect();
+
+        $this->assertSame(ShoppingList::PAYMENT_PAID, $order->fresh()->payment_status);
+        $this->assertSame('MOMO-VERIFY-123', $order->fresh()->payment_reference);
+        $this->assertSame(1, $product->fresh()->stock_quantity);
+        Mail::assertSent(OrderPaidThankYouMail::class, fn (OrderPaidThankYouMail $mail): bool => $mail->hasTo('manual-payment@example.test')
+            && $mail->order->is($order));
+
+        $this->patch(route('admin.invoices.confirm-manual-payment', $order), [
+            'payment_reference' => 'MOMO-VERIFY-123', 'payment_received' => '1',
+        ])->assertSessionHasErrors('payment');
+        $this->assertSame(1, $product->fresh()->stock_quantity);
+        Mail::assertSent(OrderPaidThankYouMail::class, 1);
+    }
+
     public function test_guest_direct_checkout_creates_a_payable_invoice_and_completes_demo_payment(): void
     {
         Mail::fake();
@@ -121,7 +173,7 @@ class DemoPaymentTest extends TestCase
         $this->assertNotNull($invoice->fresh()->reviewed_at);
         $this->assertNull($invoice->fresh()->customer_user_id);
         $this->assertSame('direct.buyer@example.test', $invoice->fresh()->email);
-        $this->assertNull($invoice->fresh()->payment_provider);
+        $this->assertSame('mobile_money', $invoice->fresh()->payment_provider);
         $this->assertSame(2, $product->fresh()->stock_quantity);
         $this->assertSame(1, $invoice->lineItems()->first()->fresh()->quantity);
         $this->assertSame(0, $invoice->paymentAttempts()->count());

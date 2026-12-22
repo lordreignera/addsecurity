@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <x-authentication-card title="Choose a new password" subtitle="Create a strong password for your AddSecurity Systems account.">
+    <x-authentication-card title="Choose a new password" subtitle="Create a strong password for your AddSecurity Limited account.">
         <x-slot name="logo">
             <x-authentication-card-logo />
         </x-slot>

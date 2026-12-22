@@ -23,7 +23,7 @@ class ProductAvailableNotification extends Notification
         return [
             'event' => 'product_available',
             'title' => 'New product available',
-            'body' => "{$this->product->name} is now available in the AddSecurity Systems store.",
+            'body' => "{$this->product->name} is now available in the AddSecurity Limited marketplace.",
             'product_id' => $this->product->id,
             'product_name' => $this->product->name,
             'url' => route('website.products.show', $this->product),

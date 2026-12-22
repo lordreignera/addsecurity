@@ -1,6 +1,6 @@
 @extends('website.layout')
 
-@section('title', 'Order '.$shoppingList->reference.' - AddSecurity Systems')
+@section('title', 'Order '.$shoppingList->reference.' - AddSecurity Limited')
 
 @section('content')
     @php($payableItems = $shoppingList->lineItems->isNotEmpty() ? $shoppingList->lineItems : collect($shoppingList->cart_items ?? []))
@@ -13,7 +13,7 @@
             <h1 class="mt-2 text-3xl font-black text-[#111111]">{{ $shoppingList->reference }}</h1>
             <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
                 @if ($shoppingList->customer_user_id && auth()->id() === $shoppingList->customer_user_id)
-                    This order is saved to your AddSecurity Systems account. You can return to it any time from My Orders.
+                    This order is saved to your AddSecurity Limited account. You can return to it any time from My Orders.
                 @elseif (! $shoppingList->customer_user_id)
                     You can pay for this order without an account. To track it later, create or sign in to an account using this order email and verify that address.
                 @elseif ($shoppingList->payment_status === \App\Models\ShoppingList::PAYMENT_PAID)
@@ -21,7 +21,7 @@
                 @elseif ($shoppingList->source === \App\Models\ShoppingList::SOURCE_CART)
                     Your order total includes the convenience fee shown at checkout. Review it below before paying.
                 @else
-                    Our team reviews your security product order, confirms the home delivery charge, and prepares it for payment.
+                    Our team reviews your product order, confirms the home delivery charge, and prepares it for payment.
                 @endif
             </p>
         </div>
@@ -44,7 +44,7 @@
                     @forelse ($payableItems as $item)
                         <div class="grid gap-3 px-5 py-4 text-sm sm:grid-cols-[1fr_auto]">
                             <div>
-                                <p class="font-black text-slate-950">{{ data_get($item, 'product_name') ?? data_get($item, 'name', 'Security product') }}</p>
+                                <p class="font-black text-slate-950">{{ data_get($item, 'product_name') ?? data_get($item, 'name', 'Product') }}</p>
                                 <p class="mt-1 text-xs text-slate-500">{{ data_get($item, 'sku') }} | {{ data_get($item, 'ordered_quantity') && (int) data_get($item, 'ordered_quantity') !== (int) data_get($item, 'quantity') ? 'Delivering '.data_get($item, 'quantity').' of '.data_get($item, 'ordered_quantity') : 'Qty '.data_get($item, 'quantity') }} | UGX {{ number_format(data_get($item, 'unit_price')) }} each</p>
                                 @if ((int) data_get($item, 'unavailable_quantity') > 0)
                                     <p class="mt-1 text-xs font-bold text-red-700">{{ data_get($item, 'unavailable_quantity') }} unavailable — {{ \App\Models\ShoppingListItem::unavailableReasons()[data_get($item, 'unavailable_reason')] ?? 'availability issue' }}{{ data_get($item, 'unavailable_note') ? ': '.data_get($item, 'unavailable_note') : '' }}</p>
@@ -114,7 +114,7 @@
             <div class="mt-4 divide-y divide-slate-100 border-y border-slate-100 text-sm">
                 @foreach ($payableItems as $item)
                     <div class="flex justify-between gap-3 py-2">
-                        <span class="text-slate-700">{{ data_get($item, 'product_name') ?? data_get($item, 'name', 'Security product') }} × {{ data_get($item, 'quantity') }}</span>
+                        <span class="text-slate-700">{{ data_get($item, 'product_name') ?? data_get($item, 'name', 'Product') }} × {{ data_get($item, 'quantity') }}</span>
                         <span class="shrink-0 font-bold">UGX {{ number_format(data_get($item, 'line_total')) }}</span>
                     </div>
                 @endforeach
@@ -128,7 +128,7 @@
                         @if ($shoppingList->manual_refunded_at)
                             {{ $shoppingList->payment_provider === 'demo' ? 'Dry-run refund recorded' : 'Manual refund recorded' }}: <strong>UGX {{ number_format($shoppingList->manual_refund_amount) }}</strong> (reference {{ $shoppingList->manual_refund_reference }}).{{ $shoppingList->payment_provider === 'demo' ? ' No money was collected or returned.' : '' }}
                         @else
-                            {{ $shoppingList->payment_provider === 'demo' ? 'Demo refund record pending' : 'Manual refund pending' }}: <strong>UGX {{ number_format($shoppingList->manualRefundOutstanding()) }}</strong>. AddSecurity Systems is delivering the available items; the unavailable items and any eligible delivery fee refund are listed above.{{ $shoppingList->payment_provider === 'demo' ? ' No money was collected or returned in demo mode.' : '' }}
+                            {{ $shoppingList->payment_provider === 'demo' ? 'Demo refund record pending' : 'Manual refund pending' }}: <strong>UGX {{ number_format($shoppingList->manualRefundOutstanding()) }}</strong>. AddSecurity Limited is delivering the available items; the unavailable items and any eligible delivery fee refund are listed above.{{ $shoppingList->payment_provider === 'demo' ? ' No money was collected or returned in demo mode.' : '' }}
                         @endif
                     </div>
                 @endif
@@ -173,16 +173,16 @@
                 <p class="mt-4 rounded-md border border-amber-200 bg-amber-50 p-4 text-xs font-semibold text-amber-900">
                     @switch($shoppingList->payment_exception_type)
                         @case('stock')
-                            Payment was received. Your order needs a stock review before delivery. AddSecurity Systems will contact you.
+                            Payment was received. Your order needs a stock review before delivery. AddSecurity Limited will contact you.
                             @break
                         @case('duplicate')
-                            An additional payment needs review. AddSecurity Systems will contact you about the duplicate charge.
+                            An additional payment needs review. AddSecurity Limited will contact you about the duplicate charge.
                             @break
                         @case('late_payment')
-                            Payment arrived after this order closed. AddSecurity Systems will contact you about the next steps or a refund.
+                            Payment arrived after this order closed. AddSecurity Limited will contact you about the next steps or a refund.
                             @break
                         @default
-                            Payment details need review. Please do not retry payment until AddSecurity Systems confirms the transaction.
+                            Payment details need review. Please do not retry payment until AddSecurity Limited confirms the transaction.
                     @endswitch
                 </p>
             @endif
@@ -196,14 +196,14 @@
                 <div role="status" class="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-950">
                     <h3 class="font-black">Cash on Delivery</h3>
                     <p class="mt-1 text-xs leading-5">Your order is recorded. Pay the delivery team when the order arrives. The order will remain unpaid until AddSecurity confirms collection.</p>
-                    <a class="mt-3 inline-flex font-bold text-red-700 underline" href="https://wa.me/256780735606?text={{ rawurlencode('Hello AddSecurity Systems, I have a Cash on Delivery order '.$shoppingList->reference) }}" target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>
+                    <a class="mt-3 inline-flex font-bold text-red-700 underline" href="https://wa.me/256780735606?text={{ rawurlencode('Hello AddSecurity Limited, I have a Cash on Delivery order '.$shoppingList->reference) }}" target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>
                 </div>
-            @elseif ($shoppingList->checkout_method === 'momo' && $shoppingList->payment_status !== \App\Models\ShoppingList::PAYMENT_PAID)
+            @elseif ($shoppingList->checkout_method === 'momo' && $shoppingList->payment_status !== \App\Models\ShoppingList::PAYMENT_PAID && ! \App\Support\PaymentMode::demoEnabled())
                 <div role="status" class="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-950">
                     <h3 class="font-black">Pay by Mobile Money</h3>
                     <p class="mt-2 text-xs leading-5">Send the exact total of <strong>UGX {{ number_format($shoppingList->estimated_total) }}</strong> to one of these merchant accounts:</p>
                     <ul class="mt-2 list-disc pl-5 text-xs leading-5"><li>MTN MoMo merchant code: <strong>226850</strong></li><li>Airtel Money: <strong>0702682187</strong></li></ul>
-                    <p class="mt-2 text-xs leading-5">Use order reference <strong>{{ $shoppingList->reference }}</strong> as the payment reason, then share the transaction reference with us on <a class="font-bold text-red-700 underline" href="https://wa.me/256780735606?text={{ rawurlencode('Hello AddSecurity Systems, I paid for order '.$shoppingList->reference.'. My Mobile Money transaction reference is: ') }}" target="_blank" rel="noopener noreferrer">WhatsApp +256 780 735606</a>. We verify receipts before marking an order paid or preparing it for delivery.</p>
+                    <p class="mt-2 text-xs leading-5">Use order reference <strong>{{ $shoppingList->reference }}</strong> as the payment reason, then share the transaction reference with us on <a class="font-bold text-red-700 underline" href="https://wa.me/256780735606?text={{ rawurlencode('Hello AddSecurity Limited, I paid for order '.$shoppingList->reference.'. My Mobile Money transaction reference is: ') }}" target="_blank" rel="noopener noreferrer">WhatsApp +256 780 735606</a>. We verify receipts before marking an order paid or preparing it for delivery.</p>
                 </div>
             @elseif ($shoppingList->status === \App\Models\ShoppingList::STATUS_QUOTED && $shoppingList->estimated_total && $shoppingList->payment_status !== \App\Models\ShoppingList::PAYMENT_PAID && (\App\Support\PaymentMode::demoEnabled() || config('services.online_payment_provider', 'pesapal') === 'flutterwave'))
                 <form method="POST" action="{{ route('website.quote.pay', $shoppingList->reference) }}" class="mt-5">

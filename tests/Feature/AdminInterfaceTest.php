@@ -33,7 +33,7 @@ class AdminInterfaceTest extends TestCase
         Product::create([
             'name' => 'Uganda Primary Atlas',
             'slug' => 'uganda-primary-atlas',
-            'sku' => 'EDK-ATLAS-001',
+            'sku' => 'ASL-ATLAS-001',
             'price' => 28000,
             'stock_quantity' => 14,
             'is_active' => true,
@@ -47,7 +47,9 @@ class AdminInterfaceTest extends TestCase
             ->assertSee('Orders received')
             ->assertSee('Paid item revenue')
             ->assertSee('Action center')
-            ->assertSee('Security operations')
+            ->assertSee('Shared commerce')
+            ->assertSee('AddTech')
+            ->assertSee('AddSecurity Systems')
             ->assertSee('Orders received')
             ->assertSee('Platform overview')
             ->assertSee('Recent orders')

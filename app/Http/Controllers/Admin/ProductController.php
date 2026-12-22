@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Services\InventoryService;
 use App\Services\OrderNotificationService;
+use App\Services\PricingSettings;
 use App\Services\ProductCodeGenerator;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, PricingSettings $pricing): View
     {
         $search = trim((string) $request->query('q'));
         $categoryId = (string) $request->query('category');
@@ -51,16 +52,18 @@ class ProductController extends Controller
             'categoryId' => $categoryId,
             'status' => $status,
             'featured' => $featured,
+            'markupPercentage' => $pricing->markupPercentage(),
         ]);
     }
 
-    public function create(): View
+    public function create(PricingSettings $pricing): View
     {
         $categories = ProductCategory::where('is_active', true)->orderBy('name')->get();
 
         return view('admin.products.create', [
             'product' => new Product(['is_active' => true, 'cost_price' => 0, 'price' => 0, 'reorder_level' => 0]),
             'categories' => $categories,
+            'markupPercentage' => $pricing->markupPercentage(),
         ]);
     }
 
@@ -109,11 +112,11 @@ class ProductController extends Controller
         ]);
     }
 
-    public function edit(Product $product): View
+    public function edit(Product $product, PricingSettings $pricing): View
     {
         $categories = ProductCategory::where('is_active', true)->orderBy('name')->get();
 
-        return view('admin.products.edit', compact('product', 'categories'));
+        return view('admin.products.edit', compact('product', 'categories') + ['markupPercentage' => $pricing->markupPercentage()]);
     }
 
     public function update(Request $request, Product $product, ProductCodeGenerator $codes, OrderNotificationService $notifications): RedirectResponse
@@ -148,6 +151,18 @@ class ProductController extends Controller
         $product->update(['is_active' => false, 'is_featured' => false]);
 
         return redirect()->route('admin.products.index')->with('status', 'Product archived. Its stock and order history remain available.');
+    }
+
+    public function updatePricing(Request $request, Product $product): RedirectResponse
+    {
+        $data = $request->validate([
+            'cost_price' => ['required', 'numeric', 'min:0'],
+            'price' => ['required', 'numeric', 'min:0'],
+        ]);
+
+        $product->update($data);
+
+        return back()->with('status', 'Wholesale and customer prices updated for '.$product->name.'.');
     }
 
     private function validatedData(Request $request, ?Product $product = null): array

@@ -397,7 +397,7 @@ class InventoryController extends Controller
                             (int) $product->reorder_level,
                             $product->is_active ? 1 : 0,
                             $product->is_featured ? 1 : 0,
-                            'Current inventory snapshot exported from AddSecurity Systems.',
+                            'Current inventory snapshot exported from AddSecurity Limited.',
                         ]);
                     }
                 });

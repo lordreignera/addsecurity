@@ -26,7 +26,7 @@ class StorefrontRedesignTest extends TestCase
         ]);
 
         $this->get(route('website.home'))->assertOk()
-            ->assertSee('Explore products')
+            ->assertSee('Explore AddTech and security products')
             ->assertSee('New Arrivals')
             ->assertSee('Featured Products')
             ->assertSee('Shop by Category')

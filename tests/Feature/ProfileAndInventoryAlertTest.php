@@ -32,7 +32,8 @@ class ProfileAndInventoryAlertTest extends TestCase
         $this->actingAs($admin)
             ->get(route('profile.show'))
             ->assertOk()
-            ->assertSee('Security operations')
+            ->assertSee('Shared commerce')
+            ->assertSee('AddSecurity Systems')
             ->assertSee('Fulfilment network')
             ->assertSee('Access management')
             ->assertSee('Profile settings')
@@ -49,7 +50,7 @@ class ProfileAndInventoryAlertTest extends TestCase
         $product = Product::create([
             'name' => 'Threshold Test Exercise Book',
             'slug' => 'threshold-test-exercise-book',
-            'sku' => 'EDK-THRESHOLD-1',
+            'sku' => 'ADS-THRESHOLD-1',
             'cost_price' => 1000,
             'price' => 2000,
             'reorder_level' => 2,
@@ -87,7 +88,7 @@ class ProfileAndInventoryAlertTest extends TestCase
         Product::create([
             'name' => 'Healthy Stock Book',
             'slug' => 'healthy-stock-book',
-            'sku' => 'EDK-HEALTHY-1',
+            'sku' => 'ADS-HEALTHY-1',
             'price' => 2000,
             'cost_price' => 1000,
             'stock_quantity' => 8,
@@ -97,7 +98,7 @@ class ProfileAndInventoryAlertTest extends TestCase
         Product::create([
             'name' => 'Low Stock Book',
             'slug' => 'low-stock-book',
-            'sku' => 'EDK-LOW-1',
+            'sku' => 'ADS-LOW-1',
             'price' => 2000,
             'cost_price' => 1000,
             'stock_quantity' => 2,

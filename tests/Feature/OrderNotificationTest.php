@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Mail\OrderReceivedMail;
+use App\Mail\NewQuotationRequestMail;
+use App\Mail\QuotationReadyMail;
 use App\Models\Driver;
 use App\Models\Product;
 use App\Models\PushSubscription;
@@ -50,8 +52,63 @@ class OrderNotificationTest extends TestCase
             'notifiable_id' => $admin->id,
         ]);
         $this->assertSame($admin->id, $push->sent[0]['user_id']);
-        $this->assertSame('New AddSecurity Systems order', $push->sent[0]['payload']['title']);
+        $this->assertSame('New AddSecurity Limited marketplace order', $push->sent[0]['payload']['title']);
         $this->assertSame(route('admin.invoices.show', $order), $push->sent[0]['payload']['url']);
+    }
+
+    public function test_quotation_request_emails_customer_and_authorised_admin_once_and_guest_link_grants_access(): void
+    {
+        Mail::fake();
+        $admin = $this->adminWithOrderPermission();
+        $customer = User::factory()->create(['email' => 'quote-customer@example.test']);
+        $order = $this->orderFor($customer);
+        $order->update([
+            'customer_user_id' => null,
+            'email' => $customer->email,
+            'checkout_method' => 'quotation',
+            'status' => ShoppingList::STATUS_PENDING,
+        ]);
+
+        app(OrderNotificationService::class)->orderReceived($order);
+
+        Mail::assertSent(OrderReceivedMail::class, fn (OrderReceivedMail $mail): bool => $mail->hasTo($customer->email)
+            && $mail->order->is($order)
+            && $mail->quoteUrl !== null);
+        Mail::assertSent(NewQuotationRequestMail::class, fn (NewQuotationRequestMail $mail): bool => $mail->hasTo($admin->email)
+            && $mail->order->is($order));
+        Mail::assertSent(NewQuotationRequestMail::class, 1);
+
+        $mail = Mail::sent(OrderReceivedMail::class)->first();
+        $this->assertNotNull($mail->quoteUrl);
+        $this->get($mail->quoteUrl)
+            ->assertRedirect(route('website.quote.show', $order->reference));
+        $this->get(route('website.quote.show', $order->reference))->assertOk();
+    }
+
+    public function test_customer_receives_one_payable_quote_email_when_admin_releases_quote(): void
+    {
+        Mail::fake();
+        $admin = $this->adminWithOrderPermission();
+        $admin->givePermissionTo(Permission::findOrCreate('invoices.update', 'web'));
+        $customer = User::factory()->create(['email' => 'ready-customer@example.test']);
+        $order = $this->orderFor($customer);
+        $order->update([
+            'customer_user_id' => null,
+            'email' => $customer->email,
+            'checkout_method' => 'quotation',
+            'status' => ShoppingList::STATUS_PENDING,
+            'reviewed_at' => null,
+        ]);
+
+        $payload = ['status' => ShoppingList::STATUS_QUOTED, 'delivery_fee' => 0, 'checkout_method' => 'momo'];
+        $this->actingAs($admin)->patch(route('admin.invoices.update', $order), $payload)->assertRedirect();
+        $this->patch(route('admin.invoices.update', $order), $payload)->assertRedirect();
+
+        Mail::assertSent(QuotationReadyMail::class, 1);
+        Mail::assertSent(QuotationReadyMail::class, fn (QuotationReadyMail $mail): bool => $mail->hasTo($customer->email)
+            && $mail->order->is($order)
+            && str_contains($mail->quoteUrl, route('website.quote.email-access', ['reference' => $order->reference])));
+        $this->assertSame('momo', $order->fresh()->checkout_method);
     }
 
     public function test_admin_can_review_only_their_own_order_notifications(): void
@@ -159,7 +216,7 @@ class OrderNotificationTest extends TestCase
         $product = Product::create([
             'name' => 'New Exercise Book',
             'slug' => 'new-exercise-book',
-            'sku' => 'EDK-PRODUCT-ALERT-1',
+            'sku' => 'ADS-PRODUCT-ALERT-1',
             'price' => 2500,
             'stock_quantity' => 12,
             'is_active' => true,

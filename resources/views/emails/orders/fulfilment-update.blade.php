@@ -8,6 +8,6 @@
     @else
         <p>Keep this order reference to follow the update on your order page.</p>
     @endif
-    <p>If you have questions, contact AddSecurity Systems Store support.</p>
-    <p>Thank you,<br>AddSecurity Systems Store</p>
+    <p>If you have questions, contact AddSecurity Limited support.</p>
+    <p>Thank you,<br>AddSecurity Limited</p>
 </div>

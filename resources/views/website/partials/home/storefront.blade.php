@@ -53,9 +53,9 @@
             <aside class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 <div class="flex flex-col rounded-xl border border-slate-200 bg-white p-5">
                     <span class="text-2xl text-red-700" aria-hidden="true">▤</span>
-                    <h2 class="mt-2 text-sm font-black">Need a quotation?</h2>
-                    <p class="mt-1 text-xs leading-5 text-slate-600">Get a tailored price for your project, business or bulk order.</p>
-                    <a href="{{ route('website.home') }}#contact" class="mt-auto pt-4"><span class="block rounded-md bg-red-700 px-3 py-2.5 text-center text-xs font-extrabold text-white hover:bg-red-800">Request a quote →</span></a>
+                    <h2 class="mt-2 text-sm font-black">Planning a security project?</h2>
+                    <p class="mt-1 text-xs leading-5 text-slate-600">Ask AddSecurity Systems for an assessment and a tailored protection plan.</p>
+                    <a href="{{ route('website.home') }}#contact" class="mt-auto pt-4"><span class="block rounded-md bg-red-700 px-3 py-2.5 text-center text-xs font-extrabold text-white hover:bg-red-800">Request a security assessment →</span></a>
                 </div>
                 <div class="rounded-xl border border-slate-200 bg-white p-5">
                     <span class="text-2xl text-red-700" aria-hidden="true">◉</span>
@@ -73,7 +73,7 @@
         </div>
 
         <section id="products" class="scroll-mt-28 pt-7">
-            <div class="mb-4 flex items-center justify-between gap-3"><div><p class="text-xs font-extrabold uppercase tracking-wide text-red-700">Shop AddTech</p><h2 data-live-product-heading class="text-2xl font-black sm:text-3xl">Explore products</h2><p data-live-product-count class="mt-1 text-xs text-slate-600">{{ number_format($activeProductCount) }} products available</p></div><a href="{{ route('website.products.index') }}" class="text-xs font-extrabold text-red-700 hover:underline">View all →</a></div>
+            <div class="mb-4 flex items-center justify-between gap-3"><div><p class="text-xs font-extrabold uppercase tracking-wide text-red-700">Shared AddSecurity Limited marketplace</p><h2 data-live-product-heading class="text-2xl font-black sm:text-3xl">Explore AddTech and security products</h2><p data-live-product-count class="mt-1 text-xs text-slate-600">{{ number_format($activeProductCount) }} products available across both divisions</p></div><a href="{{ route('website.products.index') }}" class="text-xs font-extrabold text-red-700 hover:underline">View all →</a></div>
             <form method="GET" action="{{ route('website.products.index') }}" class="mb-4 flex flex-wrap gap-2" aria-label="Filter all products">
                 <label class="sr-only" for="home-sort">Sort products</label><select id="home-sort" name="sort" class="rounded-md border-slate-300 py-2 text-xs"><option value="latest">Sort: Newest</option><option value="price_low">Price: Low to high</option><option value="price_high">Price: High to low</option></select>
                 <label class="sr-only" for="home-category">Category</label><select id="home-category" name="category" class="rounded-md border-slate-300 py-2 text-xs"><option value="">All categories</option>@foreach ($categories as $category)<option value="{{ $category->slug }}">{{ $category->name }}</option>@endforeach</select>

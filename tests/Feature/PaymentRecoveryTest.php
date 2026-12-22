@@ -20,36 +20,36 @@ class PaymentRecoveryTest extends TestCase
     {
         config(['services.flutterwave.secret_key' => 'test-key']);
         $invoice = $this->invoice();
-        $first = $invoice->paymentAttempts()->create(['tx_ref' => 'EDK-OLD', 'amount' => 5000, 'currency' => 'UGX']);
-        $invoice->paymentAttempts()->create(['tx_ref' => 'EDK-NEW', 'amount' => 5000, 'currency' => 'UGX']);
-        $invoice->update(['payment_reference' => 'EDK-NEW', 'payment_status' => ShoppingList::PAYMENT_PENDING]);
-        $this->fakeVerification('101', 'EDK-OLD');
+        $first = $invoice->paymentAttempts()->create(['tx_ref' => 'ADS-OLD', 'amount' => 5000, 'currency' => 'UGX']);
+        $invoice->paymentAttempts()->create(['tx_ref' => 'ADS-NEW', 'amount' => 5000, 'currency' => 'UGX']);
+        $invoice->update(['payment_reference' => 'ADS-NEW', 'payment_status' => ShoppingList::PAYMENT_PENDING]);
+        $this->fakeVerification('101', 'ADS-OLD');
 
         $this->get(route('website.payments.flutterwave.callback', [
-            'status' => 'successful', 'tx_ref' => 'EDK-OLD', 'transaction_id' => '101',
+            'status' => 'successful', 'tx_ref' => 'ADS-OLD', 'transaction_id' => '101',
         ]))->assertRedirect();
 
         $this->assertSame(ShoppingList::PAYMENT_PAID, $invoice->fresh()->payment_status);
-        $this->assertSame('EDK-OLD', $invoice->fresh()->payment_reference);
+        $this->assertSame('ADS-OLD', $invoice->fresh()->payment_reference);
         $this->assertSame('verified', $first->fresh()->status);
     }
 
     public function test_verified_payment_with_unavailable_stock_is_flagged_for_review(): void
     {
         config(['services.flutterwave.secret_key' => 'test-key']);
-        $product = Product::create(['name' => 'Sold out book', 'slug' => 'sold-out-book', 'sku' => 'EDK-SOLD-1', 'price' => 5000, 'is_active' => true]);
+        $product = Product::create(['name' => 'Sold out book', 'slug' => 'sold-out-book', 'sku' => 'ADS-SOLD-1', 'price' => 5000, 'is_active' => true]);
         $invoice = $this->invoice([
             'cart_items' => [[
                 'product_id' => $product->id, 'name' => $product->name, 'quantity' => 1,
                 'unit_price' => 5000, 'fulfilment_source' => 'addsecurity',
             ]],
         ]);
-        $invoice->paymentAttempts()->create(['tx_ref' => 'EDK-STOCK', 'amount' => 5000, 'currency' => 'UGX']);
-        $invoice->update(['payment_reference' => 'EDK-STOCK']);
-        $this->fakeVerification('102', 'EDK-STOCK');
+        $invoice->paymentAttempts()->create(['tx_ref' => 'ADS-STOCK', 'amount' => 5000, 'currency' => 'UGX']);
+        $invoice->update(['payment_reference' => 'ADS-STOCK']);
+        $this->fakeVerification('102', 'ADS-STOCK');
 
         $this->get(route('website.payments.flutterwave.callback', [
-            'status' => 'successful', 'tx_ref' => 'EDK-STOCK', 'transaction_id' => '102',
+            'status' => 'successful', 'tx_ref' => 'ADS-STOCK', 'transaction_id' => '102',
         ]))->assertRedirect();
 
         $this->assertSame(ShoppingList::PAYMENT_PAID, $invoice->fresh()->payment_status);
@@ -88,11 +88,11 @@ class PaymentRecoveryTest extends TestCase
             'product_name' => 'Unavailable book', 'quantity' => 1,
             'unit_price' => 5000, 'line_total' => 5000,
         ]);
-        $invoice->paymentAttempts()->create(['tx_ref' => 'EDK-MISSING', 'amount' => 5000, 'currency' => 'UGX']);
-        $this->fakeVerification('110', 'EDK-MISSING');
+        $invoice->paymentAttempts()->create(['tx_ref' => 'ADS-MISSING', 'amount' => 5000, 'currency' => 'UGX']);
+        $this->fakeVerification('110', 'ADS-MISSING');
 
         $this->get(route('website.payments.flutterwave.callback', [
-            'status' => 'successful', 'tx_ref' => 'EDK-MISSING', 'transaction_id' => '110',
+            'status' => 'successful', 'tx_ref' => 'ADS-MISSING', 'transaction_id' => '110',
         ]))->assertRedirect();
 
         $this->assertSame(ShoppingList::PAYMENT_PAID, $invoice->fresh()->payment_status);
@@ -104,11 +104,11 @@ class PaymentRecoveryTest extends TestCase
     {
         config(['services.flutterwave.secret_key' => 'test-key', 'services.flutterwave.secret_hash' => 'signed-secret']);
         $invoice = $this->invoice();
-        $invoice->paymentAttempts()->create(['tx_ref' => 'EDK-WEBHOOK', 'amount' => 5000, 'currency' => 'UGX']);
-        $this->fakeVerification('103', 'EDK-WEBHOOK');
+        $invoice->paymentAttempts()->create(['tx_ref' => 'ADS-WEBHOOK', 'amount' => 5000, 'currency' => 'UGX']);
+        $this->fakeVerification('103', 'ADS-WEBHOOK');
 
         $url = route('website.payments.flutterwave.webhook');
-        $payload = ['data' => ['id' => 103, 'tx_ref' => 'EDK-WEBHOOK']];
+        $payload = ['data' => ['id' => 103, 'tx_ref' => 'ADS-WEBHOOK']];
         $this->postJson($url, $payload)->assertUnauthorized();
         $this->withHeader('verif-hash', 'signed-secret')->postJson($url, $payload)->assertOk();
         $this->assertSame(ShoppingList::PAYMENT_PAID, $invoice->fresh()->payment_status);
@@ -118,16 +118,16 @@ class PaymentRecoveryTest extends TestCase
     {
         config(['services.flutterwave.secret_key' => 'test-key']);
         $invoice = $this->invoice();
-        $invoice->paymentAttempts()->create(['tx_ref' => 'EDK-UNDERPAID', 'amount' => 5000, 'currency' => 'UGX']);
+        $invoice->paymentAttempts()->create(['tx_ref' => 'ADS-UNDERPAID', 'amount' => 5000, 'currency' => 'UGX']);
         Http::fake([
             'api.flutterwave.com/v3/transactions/104/verify' => Http::response([
                 'status' => 'success',
-                'data' => ['status' => 'successful', 'tx_ref' => 'EDK-UNDERPAID', 'amount' => 1000, 'currency' => 'UGX'],
+                'data' => ['status' => 'successful', 'tx_ref' => 'ADS-UNDERPAID', 'amount' => 1000, 'currency' => 'UGX'],
             ]),
         ]);
 
         $this->get(route('website.payments.flutterwave.callback', [
-            'status' => 'successful', 'tx_ref' => 'EDK-UNDERPAID', 'transaction_id' => '104',
+            'status' => 'successful', 'tx_ref' => 'ADS-UNDERPAID', 'transaction_id' => '104',
         ]))->assertRedirect();
 
         $this->assertSame('verification', $invoice->fresh()->payment_exception_type);
@@ -139,11 +139,11 @@ class PaymentRecoveryTest extends TestCase
     {
         config(['services.flutterwave.secret_key' => 'test-key']);
         $invoice = $this->invoice();
-        $invoice->paymentAttempts()->create(['tx_ref' => 'EDK-OVERPAID', 'amount' => 5000, 'currency' => 'UGX']);
-        $this->fakeVerification('105', 'EDK-OVERPAID', 6000);
+        $invoice->paymentAttempts()->create(['tx_ref' => 'ADS-OVERPAID', 'amount' => 5000, 'currency' => 'UGX']);
+        $this->fakeVerification('105', 'ADS-OVERPAID', 6000);
 
         $this->get(route('website.payments.flutterwave.callback', [
-            'status' => 'successful', 'tx_ref' => 'EDK-OVERPAID', 'transaction_id' => '105',
+            'status' => 'successful', 'tx_ref' => 'ADS-OVERPAID', 'transaction_id' => '105',
         ]))->assertRedirect();
 
         $this->assertSame('verification', $invoice->fresh()->payment_exception_type);
@@ -162,11 +162,11 @@ class PaymentRecoveryTest extends TestCase
             'status' => ShoppingList::STATUS_CANCELLED,
             'payment_status' => ShoppingList::PAYMENT_FAILED,
         ]);
-        $invoice->paymentAttempts()->create(['tx_ref' => 'EDK-LATE', 'amount' => 5000, 'currency' => 'UGX']);
-        $this->fakeVerification('106', 'EDK-LATE');
+        $invoice->paymentAttempts()->create(['tx_ref' => 'ADS-LATE', 'amount' => 5000, 'currency' => 'UGX']);
+        $this->fakeVerification('106', 'ADS-LATE');
 
         $this->get(route('website.payments.flutterwave.callback', [
-            'status' => 'successful', 'tx_ref' => 'EDK-LATE', 'transaction_id' => '106',
+            'status' => 'successful', 'tx_ref' => 'ADS-LATE', 'transaction_id' => '106',
         ]))->assertRedirect();
 
         $this->assertSame(ShoppingList::PAYMENT_PAID, $invoice->fresh()->payment_status);
@@ -178,19 +178,19 @@ class PaymentRecoveryTest extends TestCase
     {
         config(['services.flutterwave.secret_key' => 'test-key']);
         $invoice = $this->invoice();
-        $attempt = $invoice->paymentAttempts()->create(['tx_ref' => 'EDK-SAME', 'amount' => 5000, 'currency' => 'UGX']);
+        $attempt = $invoice->paymentAttempts()->create(['tx_ref' => 'ADS-SAME', 'amount' => 5000, 'currency' => 'UGX']);
         Http::fake([
             'api.flutterwave.com/v3/transactions/107/verify' => Http::response([
-                'status' => 'success', 'data' => ['status' => 'successful', 'tx_ref' => 'EDK-SAME', 'amount' => 5000, 'currency' => 'UGX'],
+                'status' => 'success', 'data' => ['status' => 'successful', 'tx_ref' => 'ADS-SAME', 'amount' => 5000, 'currency' => 'UGX'],
             ]),
             'api.flutterwave.com/v3/transactions/108/verify' => Http::response([
-                'status' => 'success', 'data' => ['status' => 'successful', 'tx_ref' => 'EDK-SAME', 'amount' => 5000, 'currency' => 'UGX'],
+                'status' => 'success', 'data' => ['status' => 'successful', 'tx_ref' => 'ADS-SAME', 'amount' => 5000, 'currency' => 'UGX'],
             ]),
         ]);
 
         foreach (['107', '108'] as $id) {
             $this->get(route('website.payments.flutterwave.callback', [
-                'status' => 'successful', 'tx_ref' => 'EDK-SAME', 'transaction_id' => $id,
+                'status' => 'successful', 'tx_ref' => 'ADS-SAME', 'transaction_id' => $id,
             ]))->assertRedirect();
         }
 
@@ -206,11 +206,11 @@ class PaymentRecoveryTest extends TestCase
             'payment_status' => ShoppingList::PAYMENT_PAID,
             'paid_at' => now(),
         ]);
-        $invoice->paymentAttempts()->create(['tx_ref' => 'EDK-PAID', 'amount' => 5000, 'currency' => 'UGX']);
-        $this->fakeVerification('109', 'EDK-PAID', 1000);
+        $invoice->paymentAttempts()->create(['tx_ref' => 'ADS-PAID', 'amount' => 5000, 'currency' => 'UGX']);
+        $this->fakeVerification('109', 'ADS-PAID', 1000);
 
         $this->get(route('website.payments.flutterwave.callback', [
-            'status' => 'successful', 'tx_ref' => 'EDK-PAID', 'transaction_id' => '109',
+            'status' => 'successful', 'tx_ref' => 'ADS-PAID', 'transaction_id' => '109',
         ]))->assertRedirect();
 
         $this->assertSame(ShoppingList::PAYMENT_PAID, $invoice->fresh()->payment_status);

@@ -22,7 +22,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="session-heartbeat-url" content="{{ route('session.heartbeat', absolute: false) }}">
-    <title>{{ $title ? $title.' | ' : '' }}{{ config('app.name', 'AddSecurity Systems') }}</title>
+    <title>{{ $title ? $title.' | ' : '' }}{{ config('app.name', 'AddSecurity Limited') }}</title>
     <link rel="icon" type="image/jpeg" href="{{ asset('images/log.jpeg') }}">
     <x-pwa-meta />
     <link rel="preconnect" href="https://fonts.bunny.net">

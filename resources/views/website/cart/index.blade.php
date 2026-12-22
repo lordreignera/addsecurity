@@ -1,6 +1,6 @@
 @extends('website.layout')
 
-@section('title', 'Your Cart - AddTech')
+@section('title', 'Your Cart - AddSecurity Limited')
 
 @section('content')
     <section class="bg-white">
@@ -28,12 +28,12 @@
                         <x-ui.responsive-image
                             :src="$product->image_url"
                             :alt="$product->name"
-                            :label="$product->category?->name ?? 'Security product'"
+                            :label="$product->category?->name ?? 'AddSecurity Limited product'"
                             image-class="h-full w-full object-contain p-2"
                         />
                     </div>
                     <div>
-                        <p class="text-xs font-bold uppercase tracking-wide text-slate-500">{{ $product->category?->name ?? 'Security product' }}</p>
+                        <p class="text-xs font-bold uppercase tracking-wide text-slate-500">{{ $product->category?->name ?? 'Product' }}</p>
                         <h2 class="mt-1 text-lg font-black text-[#111111]">{{ $product->name }}</h2>
                         <p class="mt-2 text-sm text-slate-600">UGX {{ number_format($product->cart_unit_price) }} each</p>
                         <p class="mt-1 text-xs font-bold {{ $product->cart_source['type'] === 'supplier' ? 'text-red-700' : 'text-red-700' }}">{{ $product->cart_source['label'] }}</p>
@@ -57,7 +57,7 @@
             @empty
                 <div class="rounded-md border border-dashed border-slate-300 bg-white p-8">
                     <p class="font-black text-[#111111]">Your cart is empty.</p>
-                    <p class="mt-2 text-sm text-slate-600">Browse cameras, access systems, alarms and smart security products.</p>
+                    <p class="mt-2 text-sm text-slate-600">Browse AddTech electronics and AddSecurity Systems protection products in our shared catalogue.</p>
                     <a href="{{ route('website.products.index') }}" class="mt-5 inline-flex rounded-md bg-red-600 px-5 py-3 text-sm font-bold text-white hover:bg-red-700">Shop products</a>
                 </div>
             @endforelse
@@ -119,7 +119,7 @@
                         @endif
                         <p class="sm:col-span-2 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-xs leading-5 text-red-950">
                             @if (auth()->user()?->hasRole('customer'))
-                                Your order will be saved to your AddSecurity Systems account. You can continue without creating another account.
+                                Your order will be saved to your AddSecurity Limited account. You can continue without creating another account.
                             @else
                                 Checkout as a guest - no account is required to place an order. Use an email you can access; verify it after creating an account or signing in to track your order.
                                 <a href="{{ route('customer.register') }}" class="ml-1 font-black underline">Create account</a>

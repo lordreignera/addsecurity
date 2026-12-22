@@ -27,9 +27,9 @@
                     <div class="min-w-0">
                         <p class="font-extrabold leading-5 text-slate-950">{{ $itemName }}</p>
                         <p class="mt-1 text-xs text-slate-600">{{ data_get($item, 'sku') ?: 'No SKU' }} <span aria-hidden="true">&middot;</span> Qty <strong>{{ number_format((int) data_get($item, 'quantity')) }}</strong> <span aria-hidden="true">&middot;</span> UGX {{ number_format((float) data_get($item, 'unit_price')) }} each</p>
-                        <p class="mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold {{ $itemSource === 'supplier' ? 'bg-red-50 text-red-800' : 'bg-blue-50 text-blue-800' }}">{{ $itemSource === 'supplier' ? 'Supplier direct fulfilment' : 'AddSecurity Systems stock fulfilment' }}</p>
+                        <p class="mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold {{ $itemSource === 'supplier' ? 'bg-red-50 text-red-800' : 'bg-blue-50 text-blue-800' }}">{{ $itemSource === 'supplier' ? 'Supplier direct fulfilment' : 'AddSecurity Limited stock fulfilment' }}</p>
                         @if (data_get($item, 'profit_total') !== null)
-                            <p class="mt-1 text-[11px] text-slate-500">Cost: UGX {{ number_format((float) data_get($item, 'cost_total')) }} <span aria-hidden="true">&middot;</span> AddSecurity Systems gross profit: UGX {{ number_format((float) data_get($item, 'profit_total')) }}@if ((float) data_get($item, 'supplier_payable') > 0) <span aria-hidden="true">&middot;</span> Supplier payable: UGX {{ number_format((float) data_get($item, 'supplier_payable')) }}@endif</p>
+                            <p class="mt-1 text-[11px] text-slate-500">Cost: UGX {{ number_format((float) data_get($item, 'cost_total')) }} <span aria-hidden="true">&middot;</span> AddSecurity Limited gross profit: UGX {{ number_format((float) data_get($item, 'profit_total')) }}@if ((float) data_get($item, 'supplier_payable') > 0) <span aria-hidden="true">&middot;</span> Supplier payable: UGX {{ number_format((float) data_get($item, 'supplier_payable')) }}@endif</p>
                         @endif
                     </div>
                     <p class="col-start-2 font-black text-slate-950 sm:col-start-auto sm:text-right">UGX {{ number_format((float) data_get($item, 'line_total')) }}</p>
@@ -39,6 +39,6 @@
     </div>
 @else
     <div class="mt-6 rounded border border-dashed border-gray-300 bg-gray-50 p-5 text-sm text-gray-600">
-        No priced security products have been attached to this request yet.
+        No priced products have been attached to this request yet.
     </div>
 @endif

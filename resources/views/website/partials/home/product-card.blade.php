@@ -11,7 +11,7 @@
         </form>
     @endif
     <a href="{{ route('website.products.show', $product) }}" class="relative block aspect-square overflow-hidden bg-slate-50" aria-label="View {{ $product->name }}">
-        <x-ui.responsive-image :src="$product->image_url" :alt="$product->name" :label="$product->category?->name ?? 'AddTech product'" fallback-class="grid h-full w-full place-items-center px-3 text-center text-xs font-bold text-slate-500" />
+        <x-ui.responsive-image :src="$product->image_url" :alt="$product->name" :label="$product->category?->name ?? 'AddSecurity Limited product'" fallback-class="grid h-full w-full place-items-center px-3 text-center text-xs font-bold text-slate-500" />
         @if ($product->is_featured)<span class="absolute left-2 top-2 rounded bg-red-700 px-2 py-1 text-[10px] font-extrabold text-white">Featured</span>@endif
     </a>
     <div class="flex flex-1 flex-col p-2.5 sm:p-3">

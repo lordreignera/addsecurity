@@ -77,7 +77,7 @@ class SupplierOnboardingController extends Controller
 
         return redirect()
             ->route('website.suppliers')
-            ->with('status', 'Your application has been received. We sent a confirmation email, and we will email you again when AddSecurity Systems reviews your business.');
+            ->with('status', 'Your application has been received. We sent a confirmation email, and we will email you again when AddSecurity Limited reviews your business.');
     }
 
     private function selectedProductCategories(array $categoryIds, ?string $otherCategories): string

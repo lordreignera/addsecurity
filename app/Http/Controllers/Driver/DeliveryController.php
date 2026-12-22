@@ -137,7 +137,7 @@ class DeliveryController extends Controller
         }
 
         if (! $shoppingList->packed_at) {
-            return 'The order must be packed and checked by AddSecurity Systems before the delivery journey starts.';
+            return 'The order must be packed and checked by AddSecurity Limited before the delivery journey starts.';
         }
 
         if ($shoppingList->customer_received_at || $shoppingList->delivery_confirmed_at) {

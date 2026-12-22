@@ -14,6 +14,14 @@ $generateVapidKeys = function (): int {
     } catch (Throwable) {
         $this->error('Could not generate VAPID keys. Check that PHP OpenSSL is enabled and its configuration file is available.');
 
+        $bundledOpenSslFile = dirname(PHP_BINARY).DIRECTORY_SEPARATOR.'extras'.DIRECTORY_SEPARATOR.'ssl'.DIRECTORY_SEPARATOR.'openssl.cnf';
+
+        if (PHP_OS_FAMILY === 'Windows' && is_file($bundledOpenSslFile)) {
+            $this->line('For this WAMP PHP installation, run in PowerShell:');
+            $this->line('$env:OPENSSL_CONF = "'.$bundledOpenSslFile.'"; php artisan addsecurity:generate-vapid-keys');
+            $this->comment('OPENSSL_CONF must be set before PHP starts.');
+        }
+
         return 1;
     }
 

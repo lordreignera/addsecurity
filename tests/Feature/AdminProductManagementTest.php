@@ -181,7 +181,7 @@ class AdminProductManagementTest extends TestCase
         $admin->assignRole('super-admin');
         $product = Product::create([
             'name' => 'History Book', 'slug' => 'history-book-archive',
-            'sku' => 'EDK-ARCHIVE-1', 'price' => 5000, 'is_active' => true,
+            'sku' => 'ADS-ARCHIVE-1', 'price' => 5000, 'is_active' => true,
         ]);
         app(\App\Services\InventoryService::class)->recordOpeningStock($product, [
             'warehouse_quantity' => 0, 'display_quantity' => 2,
@@ -609,7 +609,7 @@ class AdminProductManagementTest extends TestCase
 
         $product = Product::where('name', 'Tapo C230 3K 5MP Pan/Tilt Indoor Security Camera')->firstOrFail();
 
-        $this->assertSame(234000, (int) $product->price);
+        $this->assertSame(201600, (int) $product->price);
         $this->assertSame(180000, (int) $product->cost_price);
         $this->assertMatchesRegularExpression('/^ADS\d{9}$/', $product->sku);
         $this->assertSame('images/products/Tapo C230 3K 5MP PanTilt Indoor Security Camera.jpeg', $product->image_path);

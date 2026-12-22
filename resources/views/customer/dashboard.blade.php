@@ -1,6 +1,6 @@
 @extends('website.layout')
 
-@section('title', 'My Orders - AddSecurity Systems')
+@section('title', 'My Orders - AddSecurity Limited')
 
 @section('content')
     <section class="border-b border-[#e5e5e5] bg-white">

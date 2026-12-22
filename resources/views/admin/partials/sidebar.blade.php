@@ -1,15 +1,20 @@
 @php
     $navigationSections = [
-        'Security operations' => [
-            ['label' => 'Assessment requests', 'route' => 'admin.security-inquiries.index', 'pattern' => 'admin.security-inquiries.*', 'icon' => 'bell', 'permission' => 'admin.dashboard.view'],
+        'Shared commerce' => [
             ['label' => 'Customer orders', 'route' => 'admin.invoices.index', 'pattern' => 'admin.invoices.*', 'icon' => 'invoice', 'permission' => 'invoices.view'],
-            ['label' => 'Security products', 'route' => 'admin.products.index', 'pattern' => 'admin.products.*', 'icon' => 'products', 'permission' => 'products.view'],
-            ['label' => 'Storefront banners', 'route' => 'admin.storefront-banners.index', 'pattern' => 'admin.storefront-banners.*', 'icon' => 'website', 'permission' => 'banners.view'],
-            ['label' => 'Inventory', 'route' => 'admin.inventory.index', 'pattern' => 'admin.inventory.*', 'icon' => 'warehouse', 'permission' => 'inventory.view'],
+            ['label' => 'Shared product catalogue', 'route' => 'admin.products.index', 'pattern' => 'admin.products.*', 'icon' => 'products', 'permission' => 'products.view'],
+            ['label' => 'Shared inventory', 'route' => 'admin.inventory.index', 'pattern' => 'admin.inventory.*', 'icon' => 'warehouse', 'permission' => 'inventory.view'],
+            ['label' => 'Shared storefront banners', 'route' => 'admin.storefront-banners.index', 'pattern' => 'admin.storefront-banners.*', 'icon' => 'website', 'permission' => 'banners.view'],
+        ],
+        'AddSecurity Systems' => [
+            ['label' => 'Security assessment requests', 'route' => 'admin.security-inquiries.index', 'pattern' => 'admin.security-inquiries.*', 'icon' => 'bell', 'permission' => 'admin.dashboard.view'],
         ],
         'Fulfilment network' => [
             ['label' => 'Suppliers', 'route' => 'admin.suppliers.index', 'pattern' => 'admin.suppliers.*', 'icon' => 'suppliers', 'permission' => 'suppliers.view'],
             ['label' => 'Delivery team', 'route' => 'admin.drivers.index', 'pattern' => 'admin.drivers.*', 'icon' => 'drivers', 'permission' => 'drivers.view'],
+        ],
+        'Business settings' => [
+            ['label' => 'Pricing settings', 'route' => 'admin.settings.index', 'pattern' => 'admin.settings.*', 'icon' => 'tag', 'permission' => 'settings.pricing.manage'],
         ],
         'Access management' => [
             ['label' => 'User accounts', 'route' => 'admin.users.index', 'pattern' => 'admin.users.*', 'icon' => 'user', 'permission' => 'users.view'],

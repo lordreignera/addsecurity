@@ -20,6 +20,7 @@
         </main>
 
         @include('website.partials.footer')
+        @include('website.partials.whatsapp-chat')
         @stack('scripts')
         <x-session-expiry-notice />
         <x-pwa-install-prompt />

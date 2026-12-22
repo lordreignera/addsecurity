@@ -86,7 +86,7 @@ class WebsiteProductFlowTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('name="session-heartbeat-url" content="/session/heartbeat"', false)
-            ->assertSee('Explore products')
+            ->assertSee('Explore AddTech and security products')
             ->assertSee('Ugandan Exercise Book 96 Pages')
             ->assertSee('UGX 2,500')
             ->assertDontSee('40 available')
@@ -172,7 +172,7 @@ class WebsiteProductFlowTest extends TestCase
 
         $response = $this->get('/products?sort=price_low')
             ->assertOk()
-            ->assertSee('Electronics, gadgets and security systems')
+            ->assertSee('Shop AddTech technology and AddSecurity Systems products')
             ->assertSee('Departments');
 
         $this->assertStringContainsString('Budget Exercise Book', $response->getContent());
@@ -618,7 +618,7 @@ class WebsiteProductFlowTest extends TestCase
 
         $this->assertCount(1, $sentMessages, 'Expected registration to send a verification email.');
         $sentMessage = $sentMessages[0];
-        $this->assertSame('Verify your AddSecurity Systems email address', $sentMessage->getSubject());
+        $this->assertSame('Verify your AddSecurity Limited email address', $sentMessage->getSubject());
         $this->assertSame([$customer->email], array_map(
             fn ($address): string => $address->getAddress(),
             $sentMessage->getTo(),

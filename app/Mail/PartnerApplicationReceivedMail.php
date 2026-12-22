@@ -15,7 +15,7 @@ class PartnerApplicationReceivedMail extends Mailable
     public function envelope(): \Illuminate\Mail\Mailables\Envelope
     {
         return new \Illuminate\Mail\Mailables\Envelope(
-            subject: "AddSecurity Systems received your {$this->partnerType} application",
+            subject: "AddSecurity Limited received your {$this->partnerType} application",
         );
     }
 

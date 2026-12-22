@@ -3,7 +3,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
             <div>
                 <h2 id="recent-orders-title" class="text-base font-extrabold text-[#111111]">Recent orders</h2>
-                <p class="mt-0.5 text-xs text-slate-500">Latest security product orders.</p>
+                <p class="mt-0.5 text-xs text-slate-500">Latest orders from the shared product catalogue.</p>
             </div>
             <a href="{{ route('admin.invoices.index') }}" class="text-sm font-bold text-red-700 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">View all orders <span aria-hidden="true">→</span></a>
         </div>
@@ -56,7 +56,7 @@
                             <td class="whitespace-nowrap px-4 py-3 text-right"><a href="{{ route('admin.invoices.show', $order) }}" class="rounded px-2 py-1 text-xs font-bold text-red-700 hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-600">Open<span class="sr-only"> {{ $order->reference }}</span></a></td>
                         </tr>
                     @empty
-                        <tr><td colspan="8" class="px-4 py-10 text-center"><p class="text-sm font-semibold text-slate-700">No orders yet</p><p class="mt-1 text-xs text-slate-500">New security product orders will appear here.</p></td></tr>
+                        <tr><td colspan="8" class="px-4 py-10 text-center"><p class="text-sm font-semibold text-slate-700">No orders yet</p><p class="mt-1 text-xs text-slate-500">New customer orders will appear here.</p></td></tr>
                     @endforelse
                 </tbody>
             </table>

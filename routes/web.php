@@ -53,6 +53,8 @@ Route::post('/cart/{product:slug}', [WebsiteCartController::class, 'store'])->na
 Route::patch('/cart/{product:slug}', [WebsiteCartController::class, 'update'])->name('website.cart.update');
 Route::delete('/cart/{product:slug}', [WebsiteCartController::class, 'destroy'])->name('website.cart.destroy');
 Route::get('/quote/{reference}', [WebsiteCartController::class, 'quote'])->name('website.quote.show');
+Route::get('/quote/{reference}/email-access', [WebsiteCartController::class, 'emailAccess'])
+    ->middleware('signed')->name('website.quote.email-access');
 Route::post('/quote/{reference}/pay', [WebsiteCartController::class, 'pay'])->middleware('throttle:5,1')->name('website.quote.pay');
 Route::post('/quote/{reference}/received', [WebsiteTrackOrderController::class, 'acknowledgeReceipt'])->middleware('throttle:10,1')->name('website.quote.received');
 Route::get('/payments/flutterwave/callback', [WebsiteCartController::class, 'flutterwaveCallback'])->middleware('throttle:60,1')->name('website.payments.flutterwave.callback');
@@ -130,6 +132,8 @@ Route::middleware([
     });
 
     Route::middleware('role_or_permission:super-admin|admin|admin.access')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('settings', [App\Http\Controllers\Admin\SettingsController::class, 'index'])->middleware('permission:settings.pricing.manage')->name('settings.index');
+        Route::put('settings/pricing', [App\Http\Controllers\Admin\SettingsController::class, 'updatePricing'])->middleware('permission:settings.pricing.manage')->name('settings.pricing.update');
         Route::get('storefront-banners', [AdminStorefrontBannerController::class, 'index'])->middleware('permission:banners.view')->name('storefront-banners.index');
         Route::get('storefront-banners/create', [AdminStorefrontBannerController::class, 'create'])->middleware('permission:banners.manage')->name('storefront-banners.create');
         Route::post('storefront-banners', [AdminStorefrontBannerController::class, 'store'])->middleware('permission:banners.manage')->name('storefront-banners.store');
@@ -188,6 +192,7 @@ Route::middleware([
         Route::get('products/{product}/edit', [AdminProductController::class, 'edit'])->middleware('permission:products.update')->name('products.edit');
         Route::put('products/{product}', [AdminProductController::class, 'update'])->middleware('permission:products.update')->name('products.update');
         Route::patch('products/{product}', [AdminProductController::class, 'update'])->middleware('permission:products.update')->name('products.update.patch');
+        Route::patch('products/{product}/pricing', [AdminProductController::class, 'updatePricing'])->middleware('permission:products.update')->name('products.pricing.update');
         Route::delete('products/{product}', [AdminProductController::class, 'destroy'])->middleware('permission:products.delete')->name('products.destroy');
 
         Route::get('product-categories', [AdminProductCategoryController::class, 'index'])->middleware('permission:categories.view')->name('product-categories.index');

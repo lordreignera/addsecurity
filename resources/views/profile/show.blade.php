@@ -6,7 +6,7 @@
         ->exists();
     $isAdminWorkspace = $profileUser->hasAnyRole(['super-admin', 'admin'])
         || ($adminAccessPermissionExists && $profileUser->can('admin.access'));
-    $portalName = 'AddSecurity Systems Workspace';
+    $portalName = 'AddSecurity Limited Workspace';
     $navigation = [];
 
     if ($profileUser->hasRole('delivery-person')) {
@@ -27,7 +27,7 @@
         $portalName = 'Customer Account';
         $navigation = [
             ['label' => 'My Orders', 'route' => 'customer.dashboard', 'pattern' => 'customer.dashboard', 'icon' => 'invoice'],
-            ['label' => 'Browse security products', 'route' => 'website.products.index', 'pattern' => 'website.products.*', 'icon' => 'products'],
+            ['label' => 'Browse AddTech and security products', 'route' => 'website.products.index', 'pattern' => 'website.products.*', 'icon' => 'products'],
         ];
     }
 @endphp

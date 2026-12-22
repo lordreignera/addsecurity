@@ -16,7 +16,7 @@ class OrderPaidThankYouMail extends Mailable
     public function envelope(): \Illuminate\Mail\Mailables\Envelope
     {
         return new \Illuminate\Mail\Mailables\Envelope(
-            subject: "Thank you for your AddSecurity Systems payment - {$this->order->reference}",
+            subject: "Thank you for your AddSecurity Limited payment - {$this->order->reference}",
         );
     }
 

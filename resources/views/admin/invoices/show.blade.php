@@ -63,7 +63,7 @@
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div>
                                 <p class="text-xs font-extrabold uppercase tracking-wide {{ $invoice->payment_provider === 'demo' ? 'text-amber-800' : 'text-emerald-800' }}">
-                                    {{ $invoice->payment_provider === 'demo' ? 'Test profit — demo payment' : 'Realized AddSecurity Systems gross profit' }}
+                                    {{ $invoice->payment_provider === 'demo' ? 'Test profit — demo payment' : 'Realized AddSecurity Limited gross profit' }}
                                 </p>
                                 <p class="mt-1 text-2xl font-black {{ $invoice->payment_provider === 'demo' ? 'text-amber-950' : 'text-emerald-950' }}">UGX {{ number_format($realizedProfit) }}</p>
                             </div>

@@ -61,7 +61,9 @@
             <a href="{{ route('website.home') }}#featured-products" class="hover:text-red-700">Featured</a>
             <a href="{{ route('website.home') }}#shop-by-category" class="hover:text-red-700">Categories</a>
             <a href="{{ route('website.home') }}#special-offers" class="hover:text-red-700">Special offers</a>
-            <a href="{{ route('website.home') }}#solutions" class="hidden hover:text-red-700 lg:inline">Security systems</a>
+            <a href="{{ route('website.home') }}#about-addtech" class="hidden hover:text-red-700 lg:inline">About AddTech</a>
+            <a href="{{ route('website.home') }}#solutions" class="hidden hover:text-red-700 xl:inline">Security solutions</a>
+            <a href="{{ route('website.home') }}#about-security" class="hidden hover:text-red-700 xl:inline">About security</a>
             <a href="{{ route('website.home') }}#contact" class="hover:text-red-700">Contact us</a>
         </div>
     </nav>

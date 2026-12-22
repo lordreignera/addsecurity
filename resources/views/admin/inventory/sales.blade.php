@@ -4,7 +4,7 @@
             <div>
                 <p class="text-sm font-bold uppercase tracking-wide text-red-700">Inventory / Stock sold</p>
                 <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Sales History</h1>
-                <p class="mt-1 text-sm text-slate-500">Verified paid AddSecurity Systems stock sales. Demo/test payments are excluded from totals by default.</p>
+                <p class="mt-1 text-sm text-slate-500">Verified paid AddSecurity Limited stock sales. Demo/test payments are excluded from totals by default.</p>
             </div>
             <a href="{{ route('admin.inventory.index') }}" class="inline-flex min-h-10 items-center gap-2 self-start rounded-md border border-red-300 px-4 py-2 text-sm font-bold text-red-800 hover:bg-red-50">Stock overview</a>
         </div>

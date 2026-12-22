@@ -11,7 +11,7 @@
     <div>
         <label class="text-sm font-medium text-gray-700" for="{{ $prefix }}-sku">Product code</label>
         <input id="{{ $prefix }}-sku" value="{{ $product->exists ? $product->sku : 'Generated after save' }}" disabled class="mt-1 w-full rounded border-gray-300 bg-gray-50 text-sm font-semibold text-gray-600">
-        <p class="mt-1 text-xs text-gray-500">Auto-generated as AddSecurity Systems code, year/month and sequence.</p>
+        <p class="mt-1 text-xs text-gray-500">Auto-generated as AddSecurity Limited code, year/month and sequence.</p>
     </div>
 
     <div>
@@ -33,8 +33,8 @@
 
     <div>
         <label class="text-sm font-medium text-gray-700" for="{{ $prefix }}-price">Customer selling price (UGX)</label>
-        <p class="mt-1 text-xs text-gray-500">This is the price customers see on the website. Supplier cost stays private.</p>
-        <input id="{{ $prefix }}-price" name="price" type="number" min="0" step="1" value="{{ old('price', $product->price) }}" required class="mt-1 w-full rounded border-gray-300 text-sm focus:border-red-600 focus:ring-red-600">
+        <p class="mt-1 text-xs text-gray-500">Suggested from wholesale cost using the current {{ rtrim(rtrim(number_format($markupPercentage ?? 12, 2, '.', ''), '0'), '.') }}% markup. You can edit this customer-facing price.</p>
+        <input id="{{ $prefix }}-price" name="price" type="number" min="0" step="1" value="{{ old('price', $product->price > 0 ? $product->price : (int) round((float) $product->cost_price * (1 + (($markupPercentage ?? 12) / 100)))) }}" required class="mt-1 w-full rounded border-gray-300 text-sm focus:border-red-600 focus:ring-red-600">
         @error('price') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
 
@@ -121,6 +121,21 @@
         @error('description') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
 </div>
+
+<script>
+    (() => {
+        const cost = document.getElementById(@json($prefix.'-cost-price'));
+        const price = document.getElementById(@json($prefix.'-price'));
+        const markup = Number(@json($markupPercentage ?? 12));
+        if (!cost || !price) return;
+        let customerPriceEdited = false;
+        price.addEventListener('input', () => { customerPriceEdited = true; });
+        cost.addEventListener('input', () => {
+            if (customerPriceEdited) return;
+            price.value = String(Math.round((Number(cost.value) || 0) * (1 + markup / 100)));
+        });
+    })();
+</script>
 
 <div class="mt-6 flex flex-wrap gap-4">
     <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700">

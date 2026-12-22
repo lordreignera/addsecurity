@@ -259,6 +259,16 @@ class CartController extends Controller
         return view('website.quote', compact('shoppingList'));
     }
 
+    public function emailAccess(string $reference): RedirectResponse
+    {
+        $shoppingList = ShoppingList::where('reference', $reference)->firstOrFail();
+        abort_if($shoppingList->customer_user_id !== null, 404);
+
+        InvoiceAccess::grant($shoppingList);
+
+        return redirect()->route('website.quote.show', $shoppingList->reference);
+    }
+
     public function pay(Request $request, string $reference, InventoryService $inventory, SupplierSaleService $supplierSales, DemoPaymentService $demoPayments): RedirectResponse
     {
         $shoppingList = ShoppingList::where('reference', $reference)->firstOrFail();
@@ -312,8 +322,8 @@ class CartController extends Controller
                     'phonenumber' => $shoppingList->phone,
                 ],
                 'customizations' => [
-                    'title' => 'AddSecurity Systems order '.$shoppingList->reference,
-                    'description' => 'Security products and home delivery.',
+                    'title' => 'AddSecurity Limited order '.$shoppingList->reference,
+                    'description' => 'AddTech and AddSecurity Systems products with home delivery.',
                 ],
                 'meta' => [
                     'shopping_list_id' => $shoppingList->id,
@@ -330,7 +340,7 @@ class CartController extends Controller
 
         if (! $response->successful() || ! $checkoutUrl) {
             $attempt->update(['status' => 'failed']);
-            return back()->withErrors(['payment' => 'Flutterwave could not start checkout. Please try again or contact AddSecurity Systems.']);
+            return back()->withErrors(['payment' => 'Flutterwave could not start checkout. Please try again or contact AddSecurity Limited.']);
         }
 
         $attempt->update(['checkout_url' => $checkoutUrl]);
@@ -364,14 +374,14 @@ class CartController extends Controller
         if (! $payments->verifyAndRecord($attempt, $transactionId)) {
             return redirect()
                 ->route('website.quote.show', $shoppingList->reference)
-                ->withErrors(['payment' => 'Flutterwave payment verification failed. Please contact AddSecurity Systems if money was deducted.']);
+                ->withErrors(['payment' => 'Flutterwave payment verification failed. Please contact AddSecurity Limited if money was deducted.']);
         }
 
         return redirect()
             ->route('website.quote.show', $shoppingList->reference)
             ->with('status', $shoppingList->fresh()->payment_exception
-                ? 'Your payment update needs review. Please check the order status or contact AddSecurity Systems.'
-                : 'Payment received. AddSecurity Systems can now begin fulfilment.');
+                ? 'Your payment update needs review. Please check the order status or contact AddSecurity Limited.'
+                : 'Payment received. AddSecurity Limited can now begin fulfilment.');
     }
 
     public function destroy(Product $product): RedirectResponse

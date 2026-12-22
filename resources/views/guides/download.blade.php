@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AddSecurity Systems {{ $guide['portalName'] }} User Guide</title>
+    <title>AddSecurity Limited {{ $guide['portalName'] }} User Guide</title>
     <style>
         body { color: #111111; font: 16px/1.6 Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 40px 24px; }
         h1 { margin-bottom: 8px; }
@@ -22,7 +22,7 @@
             ->values();
     @endphp
 
-    <h1>AddSecurity Systems {{ $guide['portalName'] }} User Guide</h1>
+    <h1>AddSecurity Limited {{ $guide['portalName'] }} User Guide</h1>
     <h2>{{ $guide['eyebrow'] }}</h2>
     <p class="intro">{{ $guide['intro'] }}</p>
 

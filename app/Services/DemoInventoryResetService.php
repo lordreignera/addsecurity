@@ -27,15 +27,17 @@ class DemoInventoryResetService
         $seedBySlug = collect($catalogue['products'])->keyBy(fn (array $item): string => \Illuminate\Support\Str::slug($item['name']));
         $products = Product::query()->whereIn('slug', $seedBySlug->keys())->get();
         $productIds = $products->modelKeys();
+        $pricing = app(PricingSettings::class);
+        $markup = $pricing->markupPercentage();
 
-        DB::transaction(function () use ($products, $seedBySlug, $productIds): void {
+        DB::transaction(function () use ($products, $seedBySlug, $productIds, $pricing, $markup): void {
             InventoryMovement::query()->whereIn('product_id', $productIds)->delete();
             InventoryBatch::query()->whereIn('product_id', $productIds)->delete();
 
             foreach ($products as $product) {
                 $item = $seedBySlug->get($product->slug);
                 $cost = (int) ($item['supplier_cost'] ?? 0);
-                $price = $cost > 0 ? (int) (round($cost * 1.3 / 1000) * 1000) : 0;
+                $price = $cost > 0 ? $pricing->customerPrice($cost, $markup) : 0;
                 $product->forceFill([
                     'cost_price' => $cost,
                     'price' => $price,

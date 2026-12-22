@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\SupplierOffer;
 use App\Services\ProductCodeGenerator;
+use App\Services\PricingSettings;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,7 +15,7 @@ use Illuminate\Validation\ValidationException;
 
 class SupplierOfferController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, PricingSettings $pricing): View
     {
         $status = (string) $request->query('status');
         $offers = SupplierOffer::with('supplier', 'product', 'category')
@@ -27,6 +28,7 @@ class SupplierOfferController extends Controller
             'offers' => $offers,
             'status' => $status,
             'products' => Product::orderBy('name')->get(['id', 'name', 'sku', 'image_path']),
+            'pricingMarkup' => $pricing->markupPercentage(),
         ]);
     }
 

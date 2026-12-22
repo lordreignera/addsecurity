@@ -20,7 +20,7 @@
                 <section class="rounded-md border border-red-200 bg-white shadow-sm">
                     <div class="border-b border-red-100 bg-red-50 px-5 py-4">
                         <h2 class="font-extrabold text-red-950">What will be reset</h2>
-                        <p class="mt-1 text-sm leading-6 text-red-900">Products in the seeded AddSecurity catalogue will return to supplier costs, demo customer prices, and 10 units in both warehouse and display. Their inventory batches and movement history will be replaced.</p>
+                        <p class="mt-1 text-sm leading-6 text-red-900">Products in the seeded catalogue will return to supplier costs, customer prices calculated using the current pricing markup, and 10 units in both warehouse and display. Their inventory batches and movement history will be replaced.</p>
                     </div>
                     <div class="p-5">
                         <h3 class="text-sm font-bold text-slate-900">What stays</h3>

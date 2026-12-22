@@ -24,7 +24,7 @@ class MarketplaceSourceService
         }
 
         if ($product->stock_quantity > 0) {
-            return ['type' => 'addsecurity', 'offer' => null, 'quantity' => (int) $product->stock_quantity, 'price' => (float) $product->price, 'label' => 'Fulfilled by AddSecurity Systems'];
+            return ['type' => 'addsecurity', 'offer' => null, 'quantity' => (int) $product->stock_quantity, 'price' => (float) $product->price, 'label' => 'Fulfilled by AddSecurity Limited'];
         }
 
         $offer = $product->approvedSupplierOffers()->with('supplier')->orderBy('customer_price')->first();

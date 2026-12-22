@@ -2,7 +2,7 @@
     <article class="rounded-md border border-blue-100 bg-blue-50 p-4">
         <p class="text-xs font-bold text-slate-600">Website/display stock</p>
         <p class="mt-2 text-3xl font-extrabold text-slate-950">{{ number_format($stats['display_units']) }}</p>
-        <p class="mt-2 text-xs font-semibold text-blue-700">Current AddSecurity Systems count; supplier stock is separate</p>
+        <p class="mt-2 text-xs font-semibold text-blue-700">Current AddSecurity Limited count; supplier stock is separate</p>
     </article>
     <article class="rounded-md border border-cyan-100 bg-cyan-50 p-4">
         <p class="text-xs font-bold text-slate-600">Warehouse stock</p>
@@ -37,6 +37,6 @@
     <article class="rounded-md border border-red-100 bg-red-50 p-4">
         <p class="text-xs font-bold text-slate-600">Sold units</p>
         <p class="mt-2 text-3xl font-extrabold text-slate-950">{{ number_format($stats['sold_units']) }}</p>
-        <p class="mt-2 text-xs font-semibold text-red-700">Paid AddSecurity Systems sales for selected dates</p>
+        <p class="mt-2 text-xs font-semibold text-red-700">Paid AddSecurity Limited sales for selected dates</p>
     </article>
 </section>

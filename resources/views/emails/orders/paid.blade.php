@@ -16,5 +16,5 @@
         <p>You paid as a guest. To track this order later, create an account or sign in using the email address where you received this message, then verify that email.</p>
         <p><a href="{{ route('customer.register') }}" style="display:inline-block;background:#a30013;color:#fff;padding:12px 18px;text-decoration:none;border-radius:6px">Create an account</a></p>
     @endif
-    <p>Thank you,<br>AddSecurity Systems</p>
+    <p>Thank you,<br>AddSecurity Limited</p>
 </div>

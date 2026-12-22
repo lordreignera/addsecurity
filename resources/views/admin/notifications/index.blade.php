@@ -19,7 +19,7 @@
             <form method="POST" action="{{ route('admin.notifications.open', $notification->id) }}" class="flex items-start justify-between gap-4 rounded-md border border-red-300 bg-red-50/60 p-4 shadow-sm">
                 @csrf
                 <div>
-                    <p class="font-bold text-[#111111]">{{ $data['title'] ?? 'AddSecurity Systems notification' }}</p>
+                    <p class="font-bold text-[#111111]">{{ $data['title'] ?? 'AddSecurity Limited notification' }}</p>
                     <p class="mt-1 text-sm text-slate-600">{{ $data['body'] ?? '' }}</p>
                     <p class="mt-2 text-xs text-slate-400">{{ $notification->created_at->diffForHumans() }}</p>
                 </div>

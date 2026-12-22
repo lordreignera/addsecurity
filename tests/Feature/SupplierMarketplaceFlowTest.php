@@ -76,7 +76,7 @@ class SupplierMarketplaceFlowTest extends TestCase
             'product_category_id' => $category->id,
             'name' => 'Master Geometry Set',
             'slug' => 'master-geometry-set',
-            'sku' => 'EDK-MT-0001',
+            'sku' => 'ADS-MT-0001',
             'description' => 'Approved catalogue description',
             'image_path' => 'products/master-set.jpg',
             'price' => 18000,
@@ -108,7 +108,7 @@ class SupplierMarketplaceFlowTest extends TestCase
         [$supplierUser, $supplier, $category] = $this->supplierContext();
         $product = Product::create([
             'product_category_id' => $category->id, 'name' => 'Live book',
-            'slug' => 'live-book', 'sku' => 'EDK-LIVE-1', 'price' => 2000,
+            'slug' => 'live-book', 'sku' => 'ADS-LIVE-1', 'price' => 2000,
             'is_active' => true,
         ]);
         $offer = SupplierOffer::create([
@@ -138,7 +138,7 @@ class SupplierMarketplaceFlowTest extends TestCase
             'product_category_id' => $category->id,
             'name' => 'Direct Supply Book',
             'slug' => 'direct-supply-book',
-            'sku' => 'EDK-BK-0001',
+            'sku' => 'ADS-BK-0001',
             'cost_price' => 0,
             'price' => 1800,
             'warehouse_stock_quantity' => 40,
@@ -161,7 +161,7 @@ class SupplierMarketplaceFlowTest extends TestCase
         $invoice = ShoppingList::create([
             'parent_name' => 'Parent One',
             'phone' => '0700000001',
-            'reference' => 'EDK-260920-1000',
+            'reference' => 'ADS-260920-1000',
             'source' => ShoppingList::SOURCE_CART,
             'cart_items' => [[
                 'product_id' => $product->id,
@@ -204,7 +204,7 @@ class SupplierMarketplaceFlowTest extends TestCase
         $invoice = ShoppingList::create([
             'parent_name' => 'Parent Two',
             'phone' => '0700000002',
-            'reference' => 'EDK-260920-1001',
+            'reference' => 'ADS-260920-1001',
             'assigned_driver_id' => $driver->id,
             'packed_at' => now(),
             'status' => ShoppingList::STATUS_QUOTED,

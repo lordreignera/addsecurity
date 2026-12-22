@@ -83,7 +83,7 @@
                                 @endif
                                 <div class="min-w-0 flex-1">
                                     <h3 class="font-extrabold leading-5 text-slate-950">{{ $item->product_name }}</h3>
-                                    <p class="mt-1 text-xs text-slate-500">{{ $item->sku ?: 'No SKU' }} · {{ $item->fulfilment_source === 'supplier' ? 'Supplier' : 'AddSecurity Systems stock' }}</p>
+                                    <p class="mt-1 text-xs text-slate-500">{{ $item->sku ?: 'No SKU' }} · {{ $item->fulfilment_source === 'supplier' ? 'Supplier' : 'AddSecurity Limited stock' }}</p>
                                     <p class="mt-1 text-sm font-bold text-[#111111]">{{ $orderedQuantity }} ordered · UGX {{ number_format((float) $item->unit_price) }} each</p>
                                     <p class="mt-1 text-xs font-bold text-emerald-800" data-pack-quantity>Ready to pack: {{ $orderedQuantity - (int) $unavailableValue }}</p>
                                 </div>
@@ -198,7 +198,7 @@
                         @endif
                         <div class="min-w-0 flex-1">
                             <p class="font-bold text-slate-950">{{ $item->product_name }}</p>
-                            <p class="text-xs text-slate-500">{{ $item->sku ?: 'No SKU' }} · {{ $item->fulfilment_source === 'supplier' ? 'Supplier' : 'AddSecurity Systems stock' }}</p>
+                            <p class="text-xs text-slate-500">{{ $item->sku ?: 'No SKU' }} · {{ $item->fulfilment_source === 'supplier' ? 'Supplier' : 'AddSecurity Limited stock' }}</p>
                         </div>
                         <p class="text-sm font-bold text-slate-800">{{ (int) $item->quantity }} / {{ (int) ($item->ordered_quantity ?: $item->quantity) }} to deliver</p>
                         @if ((int) $item->unavailable_quantity > 0)
@@ -225,7 +225,7 @@
                         @csrf
                         @method('PATCH')
                         <div>
-                            <h3 class="font-extrabold text-red-950">Record refund made outside AddSecurity Systems</h3>
+                            <h3 class="font-extrabold text-red-950">Record refund made outside AddSecurity Limited</h3>
                             <p class="mt-1 text-sm text-red-900">
                                 @if ($invoice->payment_provider === 'demo')
                                     Dry-run refund record: <strong>UGX {{ number_format($invoice->manualRefundOutstanding()) }}</strong>. No money was collected or returned.

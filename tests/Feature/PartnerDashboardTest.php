@@ -34,7 +34,7 @@ class PartnerDashboardTest extends TestCase
             'product_category_id' => $category->id,
             'name' => 'Exercise Book',
             'slug' => 'exercise-book',
-            'sku' => 'EDK-BK-0001',
+            'sku' => 'ADS-BK-0001',
             'price' => 1800,
             'cost_price' => 1600,
             'is_active' => true,
@@ -82,7 +82,7 @@ class PartnerDashboardTest extends TestCase
         ShoppingList::create([
             'parent_name' => 'Sarah Parent',
             'phone' => '0700000001',
-            'reference' => 'EDK-260919-1000',
+            'reference' => 'ADS-260919-1000',
             'assigned_driver_id' => $driver->id,
             'packed_at' => now(),
             'payment_status' => ShoppingList::PAYMENT_PAID,
@@ -90,15 +90,15 @@ class PartnerDashboardTest extends TestCase
         ShoppingList::create([
             'parent_name' => 'Private Customer',
             'phone' => '0700000002',
-            'reference' => 'EDK-260919-1001',
+            'reference' => 'ADS-260919-1001',
             'assigned_driver_id' => $otherDriver->id,
             'packed_at' => now(),
             'payment_status' => ShoppingList::PAYMENT_PAID,
         ]);
 
         $this->actingAs($user)->get(route('dashboard'))->assertRedirect(route('driver.dashboard'));
-        $this->actingAs($user)->get(route('driver.dashboard'))->assertOk()->assertSee('EDK-260919-1000')->assertDontSee('EDK-260919-1001')->assertSee('data-push-notifications', false);
-        $this->actingAs($user)->get(route('driver.deliveries.index'))->assertOk()->assertSee('EDK-260919-1000')->assertDontSee('EDK-260919-1001');
+        $this->actingAs($user)->get(route('driver.dashboard'))->assertOk()->assertSee('ADS-260919-1000')->assertDontSee('ADS-260919-1001')->assertSee('data-push-notifications', false);
+        $this->actingAs($user)->get(route('driver.deliveries.index'))->assertOk()->assertSee('ADS-260919-1000')->assertDontSee('ADS-260919-1001');
 
         $this->actingAs($user)->patch(route('driver.availability'), [
             'is_available' => '0',
@@ -109,6 +109,6 @@ class PartnerDashboardTest extends TestCase
         $this->assertFalse($driver->is_available);
         $this->assertSame('Vehicle service', $driver->availability_note);
         $this->assertNotNull($driver->availability_updated_at);
-        $this->actingAs($user)->get(route('driver.dashboard'))->assertOk()->assertSee('Unavailable for new trips')->assertSee('EDK-260919-1000');
+        $this->actingAs($user)->get(route('driver.dashboard'))->assertOk()->assertSee('Unavailable for new trips')->assertSee('ADS-260919-1000');
     }
 }

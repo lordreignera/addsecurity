@@ -80,7 +80,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
             'delivery_preference' => 'pickup',
         ]);
 
-        $prefix = 'EDK-'.now()->format('ymd');
+        $prefix = 'ADS-'.now()->format('ymd');
 
         $this->assertSame("{$prefix}-1000", $first->reference);
         $this->assertSame("{$prefix}-1001", $second->reference);
@@ -141,7 +141,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
         $product = Product::create([
             'name' => 'Quoted school supplies',
             'slug' => 'quoted-school-supplies',
-            'sku' => 'EDK-QUOTE-001',
+            'sku' => 'ADS-QUOTE-001',
             'price' => 145000,
             'is_active' => true,
         ]);
@@ -256,7 +256,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
             ->assertSee('UGX 120,000')
             ->assertDontSee('John Driver')
             ->assertSee('Home delivery fee')
-            ->assertSee('Pesapal payment is not available yet');
+            ->assertSee('Mobile Money');
     }
 
     public function test_admin_cannot_complete_delivery_without_driver_confirmation(): void
@@ -509,7 +509,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
             'status' => ShoppingList::STATUS_QUOTED,
             'payment_status' => ShoppingList::PAYMENT_PENDING,
             'payment_provider' => 'flutterwave',
-            'payment_reference' => 'EDK-260912-ABCDE',
+            'payment_reference' => 'ADS-260912-ABCDE',
         ]);
 
         Http::fake([
@@ -517,7 +517,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
                 'status' => 'success',
                 'data' => [
                     'status' => 'successful',
-                    'tx_ref' => 'EDK-260912-ABCDE',
+                    'tx_ref' => 'ADS-260912-ABCDE',
                     'amount' => 135000,
                     'currency' => 'UGX',
                 ],
@@ -526,7 +526,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
 
         $this->get(route('website.payments.flutterwave.callback', [
             'status' => 'successful',
-            'tx_ref' => 'EDK-260912-ABCDE',
+            'tx_ref' => 'ADS-260912-ABCDE',
             'transaction_id' => '12345',
         ]))
             ->assertRedirect(route('website.quote.show', $shoppingList->reference))
@@ -583,7 +583,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
             'status' => ShoppingList::STATUS_QUOTED,
             'payment_status' => ShoppingList::PAYMENT_PENDING,
             'payment_provider' => 'flutterwave',
-            'payment_reference' => 'EDK-260912-1000-ABCDEF',
+            'payment_reference' => 'ADS-260912-1000-ABCDEF',
         ]);
 
         Http::fake([
@@ -591,7 +591,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
                 'status' => 'success',
                 'data' => [
                     'status' => 'successful',
-                    'tx_ref' => 'EDK-260912-1000-ABCDEF',
+                    'tx_ref' => 'ADS-260912-1000-ABCDEF',
                     'amount' => 10200,
                     'currency' => 'UGX',
                 ],
@@ -600,7 +600,7 @@ class OnboardingAndShoppingListFlowTest extends TestCase
 
         $this->get(route('website.payments.flutterwave.callback', [
             'status' => 'successful',
-            'tx_ref' => 'EDK-260912-1000-ABCDEF',
+            'tx_ref' => 'ADS-260912-1000-ABCDEF',
             'transaction_id' => '12345',
         ]))
             ->assertRedirect(route('website.quote.show', $shoppingList->reference))

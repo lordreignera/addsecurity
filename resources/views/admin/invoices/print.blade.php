@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Order {{ $invoice->reference }} | AddSecurity Systems</title>
+    <title>Order {{ $invoice->reference }} | AddSecurity Limited</title>
     <style>
         :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #111111; }
         * { box-sizing: border-box; }
@@ -81,10 +81,10 @@
     <main class="sheet">
         <header class="header">
             <div class="brand">
-                <img class="logo" src="{{ asset('images/log.jpeg') }}" alt="AddSecurity Systems logo">
+                <img class="logo" src="{{ asset('images/log.jpeg') }}" alt="AddSecurity Limited logo">
                 <div>
-                    <p class="brand-name">AddSecurity Systems</p>
-                    <p class="brand-subtitle">Protecting People, Property and Possibilities.</p>
+                    <p class="brand-name">AddSecurity Limited</p>
+                    <p class="brand-subtitle">AddTech shopping and AddSecurity Systems solutions.</p>
                 </div>
             </div>
             <div>
@@ -147,7 +147,7 @@
                                     <div>
                                         <div class="product-name">{{ $productName }}</div>
                                         <div class="product-meta">SKU: {{ data_get($item, 'sku') ?: '—' }}</div>
-                                        <div class="fulfilment">{{ $fulfilmentSource === 'supplier' ? 'Supplier direct fulfilment' : 'AddSecurity Systems stock fulfilment' }}</div>
+                                        <div class="fulfilment">{{ $fulfilmentSource === 'supplier' ? 'Supplier direct fulfilment' : 'AddSecurity Limited stock fulfilment' }}</div>
                                         @if ((int) data_get($item, 'unavailable_quantity') > 0)
                                             <div class="unavailable">{{ data_get($item, 'unavailable_quantity') }} unavailable — {{ \App\Models\ShoppingListItem::unavailableReasons()[data_get($item, 'unavailable_reason')] ?? 'Other reason' }}{{ data_get($item, 'unavailable_note') ? ': '.data_get($item, 'unavailable_note') : '' }}</div>
                                         @endif
@@ -186,7 +186,7 @@
         @if ($invoice->notes)
             <p class="product-meta" style="margin-top:10px"><strong>Order notes:</strong> {{ $invoice->notes }}</p>
         @endif
-        <footer class="footer">AddSecurity Systems <span aria-hidden="true">&middot;</span> Protecting People, Property and Possibilities.</footer>
+        <footer class="footer">AddSecurity Limited <span aria-hidden="true">&middot;</span> AddTech and AddSecurity Systems.</footer>
     </main>
 </body>
 </html>

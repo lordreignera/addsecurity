@@ -7,7 +7,7 @@ use Illuminate\Support\Str;
 class PermissionCatalog
 {
     /**
-     * The permissions exposed by the AddSecurity Systems workspaces.
+     * The permissions exposed by the AddSecurity Limited workspaces.
      *
      * The catalog gives administrators a stable list to assign to roles while
      * still allowing custom permissions to be added from the permissions screen.
@@ -22,6 +22,9 @@ class PermissionCatalog
             'Administration' => [
                 'admin.access' => 'Open the administration workspace',
                 'admin.dashboard.view' => 'View the administration dashboard',
+            ],
+            'Business Settings' => [
+                'settings.pricing.manage' => 'Manage customer pricing markup and bulk repricing',
             ],
             'User Management' => [
                 'users.view' => 'View user accounts',

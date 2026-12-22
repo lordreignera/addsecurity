@@ -20,7 +20,7 @@ class VerifyAccountEmailMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Verify your AddSecurity Systems email address',
+            subject: 'Verify your AddSecurity Limited email address',
         );
     }
 

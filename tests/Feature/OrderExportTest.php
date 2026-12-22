@@ -21,7 +21,7 @@ class OrderExportTest extends TestCase
         $admin->assignRole($role);
 
         $matchingOrder = $this->order([
-            'reference' => 'EDK-EXPORT-MATCH',
+            'reference' => 'ADS-EXPORT-MATCH',
             'parent_name' => 'Norah Export Customer',
             'email' => 'norah@example.test',
             'payment_provider' => 'flutterwave',
@@ -41,12 +41,12 @@ class OrderExportTest extends TestCase
         ]);
 
         $this->order([
-            'reference' => 'EDK-EXPORT-DEMO',
+            'reference' => 'ADS-EXPORT-DEMO',
             'payment_provider' => 'demo',
             'paid_at' => '2026-11-03 10:00:00',
         ]);
         $this->order([
-            'reference' => 'EDK-EXPORT-OLD',
+            'reference' => 'ADS-EXPORT-OLD',
             'payment_provider' => 'flutterwave',
             'paid_at' => '2026-10-31 23:59:00',
         ]);
@@ -72,13 +72,13 @@ class OrderExportTest extends TestCase
 
         $response->assertOk()->assertDownload();
         $csv = $response->streamedContent();
-        $this->assertStringContainsString('AddSecurity Systems gross profit (UGX)', $csv);
-        $this->assertStringContainsString('EDK-EXPORT-MATCH', $csv);
+        $this->assertStringContainsString('AddSecurity Limited gross profit (UGX)', $csv);
+        $this->assertStringContainsString('ADS-EXPORT-MATCH', $csv);
         $this->assertStringContainsString('Norah Export Customer', $csv);
         $this->assertStringContainsString('norah@example.test', $csv);
         $this->assertStringContainsString('6000', $csv);
-        $this->assertStringNotContainsString('EDK-EXPORT-DEMO', $csv);
-        $this->assertStringNotContainsString('EDK-EXPORT-OLD', $csv);
+        $this->assertStringNotContainsString('ADS-EXPORT-DEMO', $csv);
+        $this->assertStringNotContainsString('ADS-EXPORT-OLD', $csv);
     }
 
     public function test_order_export_requires_order_view_permission(): void
