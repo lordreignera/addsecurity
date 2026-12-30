@@ -16,11 +16,11 @@
             @if ($movement->type === \App\Models\InventoryMovement::TYPE_OPENING_STOCK)
                 <div>
                     <label class="text-sm font-bold text-slate-700" for="movement-cost-{{ $movement->id }}">Wholesale cost per unit</label>
-                    <input id="movement-cost-{{ $movement->id }}" name="unit_cost" type="number" min="0" step="1" value="{{ old('_modal') === $modalName ? old('unit_cost') : (int) $movement->unit_cost }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                    <input id="movement-cost-{{ $movement->id }}" name="unit_cost" type="text" inputmode="numeric" data-money-input value="{{ old('_modal') === $modalName ? old('unit_cost') : (int) $movement->unit_cost }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                 </div>
                 <div>
                     <label class="text-sm font-bold text-slate-700" for="movement-price-{{ $movement->id }}">Customer price per unit</label>
-                    <input id="movement-price-{{ $movement->id }}" name="unit_price" type="number" min="0" step="1" value="{{ old('_modal') === $modalName ? old('unit_price') : (int) $movement->unit_price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                    <input id="movement-price-{{ $movement->id }}" name="unit_price" type="text" inputmode="numeric" data-money-input value="{{ old('_modal') === $modalName ? old('unit_price') : (int) $movement->unit_price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                 </div>
                 <div>
                     <label class="text-sm font-bold text-slate-700" for="movement-warehouse-{{ $movement->id }}">Warehouse quantity</label>
@@ -37,11 +37,11 @@
                 </div>
                 <div>
                     <label class="text-sm font-bold text-slate-700" for="movement-cost-{{ $movement->id }}">Wholesale cost per unit</label>
-                    <input id="movement-cost-{{ $movement->id }}" name="unit_cost" type="number" min="0" step="1" value="{{ old('_modal') === $modalName ? old('unit_cost') : (int) $movement->unit_cost }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                    <input id="movement-cost-{{ $movement->id }}" name="unit_cost" type="text" inputmode="numeric" data-money-input value="{{ old('_modal') === $modalName ? old('unit_cost') : (int) $movement->unit_cost }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                 </div>
                 <div>
                     <label class="text-sm font-bold text-slate-700" for="movement-price-{{ $movement->id }}">Customer price per unit</label>
-                    <input id="movement-price-{{ $movement->id }}" name="unit_price" type="number" min="0" step="1" value="{{ old('_modal') === $modalName ? old('unit_price') : (int) $movement->unit_price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                    <input id="movement-price-{{ $movement->id }}" name="unit_price" type="text" inputmode="numeric" data-money-input value="{{ old('_modal') === $modalName ? old('unit_price') : (int) $movement->unit_price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                 </div>
             @else
                 <div>

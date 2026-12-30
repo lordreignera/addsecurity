@@ -1,5 +1,34 @@
 import './bootstrap';
 
+const formatMoneyInput = (input) => {
+    const caret = input.selectionStart ?? input.value.length;
+    const digitsBeforeCaret = input.value.slice(0, caret).replace(/\D/g, '').length;
+    const digits = input.value.replace(/\D/g, '');
+    const formatted = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    input.value = formatted;
+
+    let nextCaret = 0;
+    let digitsSeen = 0;
+    while (nextCaret < formatted.length && digitsSeen < digitsBeforeCaret) {
+        if (/\d/.test(formatted[nextCaret])) digitsSeen += 1;
+        nextCaret += 1;
+    }
+    input.setSelectionRange(nextCaret, nextCaret);
+};
+
+document.querySelectorAll('[data-money-input]').forEach((input) => formatMoneyInput(input));
+document.addEventListener('input', (event) => {
+    if (event.target instanceof HTMLInputElement && event.target.matches('[data-money-input]')) {
+        formatMoneyInput(event.target);
+    }
+});
+document.addEventListener('submit', (event) => {
+    if (!(event.target instanceof HTMLFormElement)) return;
+    event.target.querySelectorAll('[data-money-input]').forEach((input) => {
+        input.value = input.value.replace(/,/g, '');
+    });
+}, true);
+
 if ('serviceWorker' in navigator && window.isSecureContext) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {

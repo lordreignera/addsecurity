@@ -27,14 +27,14 @@
 
     <div>
         <label class="text-sm font-medium text-gray-700" for="{{ $prefix }}-cost-price">Wholesale / supplier cost (UGX)</label>
-        <input id="{{ $prefix }}-cost-price" name="cost_price" type="number" min="0" step="1" value="{{ old('cost_price', $product->cost_price ?? 0) }}" required class="mt-1 w-full rounded border-gray-300 text-sm focus:border-red-600 focus:ring-red-600">
+        <input id="{{ $prefix }}-cost-price" name="cost_price" type="text" inputmode="numeric" data-money-input value="{{ old('cost_price', $product->cost_price ?? 0) }}" required class="mt-1 w-full rounded border-gray-300 text-sm focus:border-red-600 focus:ring-red-600">
         @error('cost_price') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
 
     <div>
         <label class="text-sm font-medium text-gray-700" for="{{ $prefix }}-price">Customer selling price (UGX)</label>
         <p class="mt-1 text-xs text-gray-500">Suggested from wholesale cost using the current {{ rtrim(rtrim(number_format($markupPercentage ?? 12, 2, '.', ''), '0'), '.') }}% markup. You can edit this customer-facing price.</p>
-        <input id="{{ $prefix }}-price" name="price" type="number" min="0" step="1" value="{{ old('price', $product->price > 0 ? $product->price : (int) round((float) $product->cost_price * (1 + (($markupPercentage ?? 12) / 100)))) }}" required class="mt-1 w-full rounded border-gray-300 text-sm focus:border-red-600 focus:ring-red-600">
+        <input id="{{ $prefix }}-price" name="price" type="text" inputmode="numeric" data-money-input value="{{ old('price', $product->price > 0 ? $product->price : (int) round((float) $product->cost_price * (1 + (($markupPercentage ?? 12) / 100)))) }}" required class="mt-1 w-full rounded border-gray-300 text-sm focus:border-red-600 focus:ring-red-600">
         @error('price') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
 
@@ -132,7 +132,7 @@
         price.addEventListener('input', () => { customerPriceEdited = true; });
         cost.addEventListener('input', () => {
             if (customerPriceEdited) return;
-            price.value = String(Math.round((Number(cost.value) || 0) * (1 + markup / 100)));
+            price.value = Math.round((Number(cost.value.replaceAll(',', '')) || 0) * (1 + markup / 100)).toLocaleString('en-US');
         });
     })();
 </script>

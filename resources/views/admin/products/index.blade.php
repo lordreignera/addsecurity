@@ -79,10 +79,10 @@
                                             @csrf
                                             @method('PATCH')
                                             <label class="min-w-0 flex-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">Wholesale UGX
-                                                <input name="cost_price" type="number" min="0" step="1" value="{{ (int) $product->cost_price }}" data-wholesale-price required class="mt-1 h-9 w-full rounded border-slate-300 px-2 text-xs font-semibold text-slate-900 focus:border-red-600 focus:ring-red-600" aria-label="{{ $product->name }} wholesale cost">
+                                                <input name="cost_price" type="text" inputmode="numeric" data-money-input value="{{ (int) $product->cost_price }}" data-wholesale-price required class="mt-1 h-9 w-full rounded border-slate-300 px-2 text-xs font-semibold text-slate-900 focus:border-red-600 focus:ring-red-600" aria-label="{{ $product->name }} wholesale cost">
                                             </label>
                                             <label class="min-w-0 flex-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">Customer UGX
-                                                <input name="price" type="number" min="0" step="1" value="{{ (int) $product->price }}" data-customer-price required class="mt-1 h-9 w-full rounded border-slate-300 px-2 text-xs font-semibold text-slate-900 focus:border-red-600 focus:ring-red-600" aria-label="{{ $product->name }} customer price">
+                                                <input name="price" type="text" inputmode="numeric" data-money-input value="{{ (int) $product->price }}" data-customer-price required class="mt-1 h-9 w-full rounded border-slate-300 px-2 text-xs font-semibold text-slate-900 focus:border-red-600 focus:ring-red-600" aria-label="{{ $product->name }} customer price">
                                             </label>
                                             <button class="h-9 shrink-0 rounded bg-red-700 px-2.5 text-xs font-bold text-white hover:bg-red-800">Save</button>
                                         </form>
@@ -146,7 +146,7 @@
         customer.addEventListener('input', () => { customerEdited = true; });
         wholesale.addEventListener('input', () => {
             if (customerEdited) return;
-            customer.value = String(Math.round((Number(wholesale.value) || 0) * (1 + Number(form.dataset.markup) / 100)));
+            customer.value = Math.round((Number(wholesale.value.replaceAll(',', '')) || 0) * (1 + Number(form.dataset.markup) / 100)).toLocaleString('en-US');
         });
     });
 </script>

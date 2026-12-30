@@ -48,7 +48,7 @@
                         <div class="grid gap-2 sm:grid-cols-[1fr_100px_140px_auto]" data-invoice-item-row>
                             <select name="items[{{ $index }}][product_id]" aria-label="Product" class="rounded border-gray-300 text-sm"><option value="">Choose product</option>@foreach ($products as $product)<option value="{{ $product->id }}" data-price="{{ (int) $product->price }}" @selected((int) ($row['product_id'] ?? 0) === $product->id)>{{ $product->name }} ({{ $product->sku }})</option>@endforeach</select>
                             <input name="items[{{ $index }}][quantity]" type="number" min="1" value="{{ $row['quantity'] ?? 1 }}" aria-label="Quantity" class="rounded border-gray-300 text-sm">
-                            <input name="items[{{ $index }}][unit_price]" type="number" min="1" value="{{ $row['unit_price'] ?? '' }}" aria-label="Unit price in UGX" placeholder="Unit price" class="rounded border-gray-300 text-sm">
+                            <input name="items[{{ $index }}][unit_price]" type="text" inputmode="numeric" data-money-input value="{{ $row['unit_price'] ?? '' }}" aria-label="Unit price in UGX" placeholder="Unit price" class="rounded border-gray-300 text-sm">
                             <button type="button" data-remove-invoice-item class="rounded border border-red-200 px-3 text-xs font-bold text-red-700">Remove</button>
                         </div>
                     @endforeach
@@ -78,7 +78,7 @@
                         if (event.target.matches('select')) {
                             const price = event.target.selectedOptions[0]?.dataset.price;
                             const input = event.target.closest('[data-invoice-item-row]').querySelector('[name$="[unit_price]"]');
-                            if (price && !input.value) input.value = price;
+                            if (price && !input.value) input.value = Number(price).toLocaleString('en-US');
                         }
                     });
                 })();
@@ -87,7 +87,7 @@
 
         <div>
             <label class="text-sm font-medium text-gray-700" for="delivery_fee">Home delivery fee (UGX)</label>
-            <input id="delivery_fee" name="delivery_fee" type="number" min="0" step="1" value="{{ old('delivery_fee', $invoice->delivery_fee) }}" class="mt-1 w-full rounded border-gray-300 text-sm focus:border-red-600 focus:ring-red-600">
+            <input id="delivery_fee" name="delivery_fee" type="text" inputmode="numeric" data-money-input value="{{ old('delivery_fee', $invoice->delivery_fee) }}" class="mt-1 w-full rounded border-gray-300 text-sm focus:border-red-600 focus:ring-red-600">
             @error('delivery_fee') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
             <p class="mt-1 text-xs text-gray-500">The total includes this fee and the item subtotal.</p>
         </div>

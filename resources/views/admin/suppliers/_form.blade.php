@@ -36,11 +36,11 @@
     </div>
     <div>
         <label class="text-sm font-bold text-slate-700" for="{{ $prefix }}-local-fee">Same-district convenience fee</label>
-        <input id="{{ $prefix }}-local-fee" name="local_delivery_fee" type="number" min="0" value="{{ old('local_delivery_fee', $supplier->local_delivery_fee) }}" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+        <input id="{{ $prefix }}-local-fee" name="local_delivery_fee" type="text" inputmode="numeric" data-money-input value="{{ old('local_delivery_fee', $supplier->local_delivery_fee) }}" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
     </div>
     <div>
         <label class="text-sm font-bold text-slate-700" for="{{ $prefix }}-other-fee">Other-district convenience fee</label>
-        <input id="{{ $prefix }}-other-fee" name="other_district_delivery_fee" type="number" min="0" value="{{ old('other_district_delivery_fee', $supplier->other_district_delivery_fee) }}" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+        <input id="{{ $prefix }}-other-fee" name="other_district_delivery_fee" type="text" inputmode="numeric" data-money-input value="{{ old('other_district_delivery_fee', $supplier->other_district_delivery_fee) }}" class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
     </div>
     <div class="sm:col-span-2">
         <label class="text-sm font-bold text-slate-700" for="{{ $prefix }}-notes">Internal notes</label>

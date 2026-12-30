@@ -9,11 +9,11 @@
             </div>
             <div>
                 <label class="text-sm font-bold text-slate-700" for="opening-cost-{{ $product->id }}">Wholesale cost per unit</label>
-                <input id="opening-cost-{{ $product->id }}" name="unit_cost" type="number" min="0" step="1" value="{{ old('_modal') === 'opening-product-'.$product->id ? old('unit_cost') : (int) $product->cost_price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                <input id="opening-cost-{{ $product->id }}" name="unit_cost" type="text" inputmode="numeric" data-money-input value="{{ old('_modal') === 'opening-product-'.$product->id ? old('unit_cost') : (int) $product->cost_price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
             </div>
             <div>
                 <label class="text-sm font-bold text-slate-700" for="opening-price-{{ $product->id }}">Customer price per unit</label>
-                <input id="opening-price-{{ $product->id }}" name="unit_price" type="number" min="0" step="1" value="{{ old('_modal') === 'opening-product-'.$product->id ? old('unit_price') : (int) $product->price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                <input id="opening-price-{{ $product->id }}" name="unit_price" type="text" inputmode="numeric" data-money-input value="{{ old('_modal') === 'opening-product-'.$product->id ? old('unit_price') : (int) $product->price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
             </div>
             <div>
                 <label class="text-sm font-bold text-slate-700" for="opening-warehouse-{{ $product->id }}">Warehouse quantity</label>
@@ -48,11 +48,11 @@
             </div>
             <div>
                 <label class="text-sm font-bold text-slate-700" for="intake-cost-{{ $product->id }}">Wholesale cost per unit</label>
-                <input id="intake-cost-{{ $product->id }}" name="unit_cost" type="number" min="0" step="1" value="{{ old('_modal') === 'intake-product-'.$product->id ? old('unit_cost') : (int) $product->cost_price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                <input id="intake-cost-{{ $product->id }}" name="unit_cost" type="text" inputmode="numeric" data-money-input value="{{ old('_modal') === 'intake-product-'.$product->id ? old('unit_cost') : (int) $product->cost_price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
             </div>
             <div>
                 <label class="text-sm font-bold text-slate-700" for="intake-price-{{ $product->id }}">Customer price per unit</label>
-                <input id="intake-price-{{ $product->id }}" name="unit_price" type="number" min="0" step="1" value="{{ old('_modal') === 'intake-product-'.$product->id ? old('unit_price') : (int) $product->price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                <input id="intake-price-{{ $product->id }}" name="unit_price" type="text" inputmode="numeric" data-money-input value="{{ old('_modal') === 'intake-product-'.$product->id ? old('unit_price') : (int) $product->price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
             </div>
             <div>
                 <p class="text-sm font-bold text-slate-700">Current warehouse</p>
