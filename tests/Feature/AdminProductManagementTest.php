@@ -85,7 +85,9 @@ class AdminProductManagementTest extends TestCase
             ->assertOk()
             ->assertSee('P.7 Integrated Science Revision Book')
             ->assertSee('Blue and white')
-            ->assertSee('UGX 28,000');
+            ->assertSee('UGX 28,000')
+            ->assertSee('src="'.e($product->image_url).'"', false)
+            ->assertSee('alt="P.7 Integrated Science Revision Book"', false);
     }
 
     public function test_new_in_stock_product_is_announced_to_opted_in_customers(): void
