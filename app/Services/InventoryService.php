@@ -28,7 +28,7 @@ class InventoryService
             $displayQuantity = (int) ($data['display_quantity'] ?? 0);
             $quantity = $warehouseQuantity + $displayQuantity;
 
-            if ($quantity < 1) {
+            if ($quantity < 1 || $warehouseQuantity < 0 || $displayQuantity < 0) {
                 throw ValidationException::withMessages([
                     'opening_stock' => 'Enter warehouse stock, display stock, or both.',
                 ]);
@@ -67,7 +67,7 @@ class InventoryService
                 'display_quantity_delta' => $displayQuantity,
                 'unit_cost' => $unitCost,
                 'unit_price' => $unitPrice,
-                'total_cost' => $quantity * $unitCost,
+                'total_cost' => MoneyCalculator::multiply($unitCost, $quantity),
                 'total_revenue' => 0,
                 'profit' => 0,
                 'from_location' => 'opening_balance',
@@ -83,6 +83,9 @@ class InventoryService
         return DB::transaction(function () use ($product, $data, $userId): InventoryMovement {
             $lockedProduct = Product::whereKey($product->id)->lockForUpdate()->firstOrFail();
             $quantity = (int) $data['quantity'];
+            if ($quantity < 1) {
+                throw ValidationException::withMessages(['quantity' => 'Stock intake needs at least one unit.']);
+            }
             $unitCost = (float) $data['unit_cost'];
             $unitPrice = (float) ($data['unit_price'] ?? $lockedProduct->price);
             $occurredAt = $this->parseDate($data['occurred_at'] ?? null);
@@ -115,7 +118,7 @@ class InventoryService
                 'display_quantity_delta' => 0,
                 'unit_cost' => $unitCost,
                 'unit_price' => $unitPrice,
-                'total_cost' => $quantity * $unitCost,
+                'total_cost' => MoneyCalculator::multiply($unitCost, $quantity),
                 'total_revenue' => 0,
                 'profit' => 0,
                 'from_location' => 'supplier',
@@ -225,7 +228,7 @@ class InventoryService
 
                 $unitPrice = (float) ($item['unit_price'] ?? $product->price);
                 $costing = $this->consumeCostBatches($product, $quantity);
-                $totalRevenue = $quantity * $unitPrice;
+                $totalRevenue = MoneyCalculator::multiply($unitPrice, $quantity);
                 $averageUnitCost = $quantity > 0 ? $costing['total_cost'] / $quantity : 0;
                 $previousDisplayStock = (int) $product->stock_quantity;
                 $newDisplayStock = $previousDisplayStock - $quantity;
@@ -250,6 +253,8 @@ class InventoryService
                     [
                         'shopping_list_id' => $lockedInvoice->id,
                         'product_id' => $product->id,
+                        'fulfilment_source' => 'addsecurity',
+                        'supplier_offer_id' => null,
                     ],
                     [
                         'product_name' => $product->name,
@@ -259,7 +264,7 @@ class InventoryService
                         'unit_price' => $unitPrice,
                         'line_total' => $totalRevenue,
                         'cost_total' => $costing['total_cost'],
-                        'profit_total' => $totalRevenue - $costing['total_cost'],
+                        'profit_total' => MoneyCalculator::subtract($totalRevenue, $costing['total_cost']),
                         'cost_breakdown' => $costing['breakdown'],
                     ]
                 );
@@ -276,7 +281,7 @@ class InventoryService
                     'unit_price' => $unitPrice,
                     'total_cost' => $costing['total_cost'],
                     'total_revenue' => $totalRevenue,
-                    'profit' => $totalRevenue - $costing['total_cost'],
+                    'profit' => MoneyCalculator::subtract($totalRevenue, $costing['total_cost']),
                     'from_location' => 'website_display',
                     'to_location' => 'customer_order',
                     'notes' => 'Stock deducted after verified payment.',
@@ -430,6 +435,8 @@ class InventoryService
         $unitCost = (float) $data['unit_cost'];
         $unitPrice = (float) $data['unit_price'];
         $occurredAt = $this->parseDate($data['occurred_at'] ?? null);
+        $pricesChanged = MoneyCalculator::subtract($batch->unit_cost, $unitCost) !== 0.0
+            || MoneyCalculator::subtract($batch->unit_price, $unitPrice) !== 0.0;
 
         $this->updateBatch($batch, $warehouseDelta + $displayDelta, $warehouseDelta, $displayDelta, $unitCost, $unitPrice, $occurredAt, $data['notes'] ?? null);
 
@@ -440,12 +447,14 @@ class InventoryService
             'display_quantity_delta' => $displayQuantity,
             'unit_cost' => $unitCost,
             'unit_price' => $unitPrice,
-            'total_cost' => $quantity * $unitCost,
+            'total_cost' => MoneyCalculator::multiply($unitCost, $quantity),
             'notes' => $data['notes'] ?? null,
             'occurred_at' => $occurredAt,
         ])->save();
 
-        $this->refreshCurrentPrices($product, $batch);
+        if ($pricesChanged) {
+            $this->refreshCurrentPrices($product, $batch);
+        }
 
         return $movement->refresh();
     }
@@ -464,6 +473,8 @@ class InventoryService
         $unitCost = (float) $data['unit_cost'];
         $unitPrice = (float) $data['unit_price'];
         $occurredAt = $this->parseDate($data['occurred_at'] ?? null);
+        $pricesChanged = MoneyCalculator::subtract($batch->unit_cost, $unitCost) !== 0.0
+            || MoneyCalculator::subtract($batch->unit_price, $unitPrice) !== 0.0;
 
         $this->updateBatch($batch, $warehouseDelta, $warehouseDelta, 0, $unitCost, $unitPrice, $occurredAt, $data['notes'] ?? null);
 
@@ -474,12 +485,14 @@ class InventoryService
             'display_quantity_delta' => 0,
             'unit_cost' => $unitCost,
             'unit_price' => $unitPrice,
-            'total_cost' => $quantity * $unitCost,
+            'total_cost' => MoneyCalculator::multiply($unitCost, $quantity),
             'notes' => $data['notes'] ?? null,
             'occurred_at' => $occurredAt,
         ])->save();
 
-        $this->refreshCurrentPrices($product, $batch);
+        if ($pricesChanged) {
+            $this->refreshCurrentPrices($product, $batch);
+        }
 
         return $movement->refresh();
     }
@@ -575,6 +588,19 @@ class InventoryService
 
     private function updateBatch(InventoryBatch $batch, int $quantityDelta, int $warehouseDelta, int $displayDelta, float $unitCost, float $unitPrice, Carbon $occurredAt, ?string $notes): void
     {
+        $used = $batch->consumedQuantity() > 0 || InventoryMovement::where('product_id', $batch->product_id)
+            ->where('type', InventoryMovement::TYPE_TRANSFER_TO_DISPLAY)
+            ->get(['inventory_batch_id', 'meta'])
+            ->contains(fn (InventoryMovement $transfer): bool => (int) $transfer->inventory_batch_id === $batch->id
+                || collect(data_get($transfer->meta, 'transfer_breakdown', []))->contains('batch_id', $batch->id));
+
+        if ($used && ($quantityDelta !== 0 || $warehouseDelta !== 0 || $displayDelta !== 0
+            || MoneyCalculator::subtract($batch->unit_cost, $unitCost) !== 0.0)) {
+            throw ValidationException::withMessages([
+                'movement' => 'The received quantities and acquisition cost are locked after this batch has been transferred or sold. Reverse unused transfers first, or record new stock. Change the current selling price under Products.',
+            ]);
+        }
+
         if ($batch->quantity_received + $quantityDelta < 1) {
             throw ValidationException::withMessages([
                 'quantity' => 'Quantity must be at least one.',
@@ -626,7 +652,7 @@ class InventoryService
             }
 
             $take = min($remaining, $batch->warehouse_remaining_quantity);
-            $lineCost = $take * (float) $batch->unit_cost;
+            $lineCost = MoneyCalculator::multiply($batch->unit_cost, $take);
 
             $batch->forceFill([
                 'warehouse_remaining_quantity' => $batch->warehouse_remaining_quantity - $take,
@@ -717,7 +743,7 @@ class InventoryService
             }
 
             $take = min($remaining, $batch->display_remaining_quantity);
-            $lineCost = $take * (float) $batch->unit_cost;
+            $lineCost = MoneyCalculator::multiply($batch->unit_cost, $take);
 
             $batch->forceFill([
                 'display_remaining_quantity' => $batch->display_remaining_quantity - $take,
@@ -725,6 +751,7 @@ class InventoryService
             ])->save();
 
             $breakdown[] = [
+                'batch_id' => $batch->id,
                 'batch_reference' => $batch->batch_reference,
                 'quantity' => $take,
                 'unit_cost' => (float) $batch->unit_cost,
@@ -844,16 +871,13 @@ class InventoryService
 
     private function cartProducts(ShoppingList $shoppingList, bool $lockProducts = false): array
     {
-        $items = $shoppingList->fulfilmentItems()
-            ->filter(fn (array $item): bool => (int) ($item['quantity'] ?? 0) > 0)
-            ->filter(fn (array $item): bool => ($item['fulfilment_source'] ?? 'addsecurity') === 'addsecurity')
-            ->values();
+        $items = OrderStockLines::forSource($shoppingList, 'addsecurity');
 
         if ($items->isEmpty()) {
             return [];
         }
 
-        $query = Product::whereIn('id', $items->pluck('product_id')->all());
+        $query = Product::whereIn('id', $items->pluck('product_id')->all())->orderBy('id');
 
         if ($lockProducts) {
             $query->lockForUpdate();

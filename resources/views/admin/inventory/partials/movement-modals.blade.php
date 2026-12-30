@@ -16,7 +16,7 @@
             @if ($movement->type === \App\Models\InventoryMovement::TYPE_OPENING_STOCK)
                 <div>
                     <label class="text-sm font-bold text-slate-700" for="movement-cost-{{ $movement->id }}">Wholesale cost per unit</label>
-                    <input id="movement-cost-{{ $movement->id }}" name="unit_cost" type="text" inputmode="numeric" data-money-input value="{{ old('_modal') === $modalName ? old('unit_cost') : (int) $movement->unit_cost }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                    <input id="movement-cost-{{ $movement->id }}" name="unit_cost" type="text" inputmode="decimal" data-money-input value="{{ old('_modal') === $modalName ? old('unit_cost') : $movement->unit_cost }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                 </div>
                 <div>
                     <label class="text-sm font-bold text-slate-700" for="movement-price-{{ $movement->id }}">Customer price per unit</label>
@@ -37,7 +37,7 @@
                 </div>
                 <div>
                     <label class="text-sm font-bold text-slate-700" for="movement-cost-{{ $movement->id }}">Wholesale cost per unit</label>
-                    <input id="movement-cost-{{ $movement->id }}" name="unit_cost" type="text" inputmode="numeric" data-money-input value="{{ old('_modal') === $modalName ? old('unit_cost') : (int) $movement->unit_cost }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                    <input id="movement-cost-{{ $movement->id }}" name="unit_cost" type="text" inputmode="decimal" data-money-input value="{{ old('_modal') === $modalName ? old('unit_cost') : $movement->unit_cost }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
                 </div>
                 <div>
                     <label class="text-sm font-bold text-slate-700" for="movement-price-{{ $movement->id }}">Customer price per unit</label>

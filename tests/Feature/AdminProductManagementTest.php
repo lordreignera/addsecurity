@@ -34,8 +34,7 @@ class AdminProductManagementTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.products.create'))
             ->assertOk()
-            ->assertSee('data-inline-money', false)
-            ->assertSee('input.addEventListener', false);
+            ->assertSee('Wholesale / supplier cost (UGX)');
 
         $category = ProductCategory::create([
             'name' => 'Books',

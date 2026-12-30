@@ -12,7 +12,7 @@ class SupplierSaleService
 {
     public function ensureStock(ShoppingList $invoice): void
     {
-        foreach ($invoice->fulfilmentItems()->where('fulfilment_source', 'supplier') as $item) {
+        foreach (OrderStockLines::forSource($invoice, 'supplier') as $item) {
             $offer = SupplierOffer::find($item['supplier_offer_id']);
             if (! $offer || ! $offer->isApprovedAndAvailable() || $offer->quantity_available < $item['quantity']) {
                 throw ValidationException::withMessages(['cart' => ($item['name'] ?? 'A supplier product').' no longer has enough supplier stock.']);
@@ -23,21 +23,21 @@ class SupplierSaleService
     public function recordPaidSale(ShoppingList $invoice): void
     {
         DB::transaction(function () use ($invoice): void {
-            foreach ($invoice->fulfilmentItems()
-                ->where('fulfilment_source', 'supplier')
-                ->filter(fn (array $item): bool => (int) ($item['quantity'] ?? 0) > 0) as $item) {
+            $invoice = ShoppingList::whereKey($invoice->id)->lockForUpdate()->firstOrFail();
+            foreach (OrderStockLines::forSource($invoice, 'supplier') as $item) {
                 $offer = SupplierOffer::whereKey($item['supplier_offer_id'])->lockForUpdate()->first();
                 if (! $offer) {
                     throw ValidationException::withMessages(['payment' => ($item['name'] ?? 'A supplier product').' is no longer available.']);
                 }
                 $existing = ShoppingListItem::where('shopping_list_id', $invoice->id)->where('supplier_offer_id', $offer->id)->first();
-                if ($existing && (float) $existing->supplier_payable > 0) continue;
+                if ($existing && ((float) $existing->supplier_payable > 0
+                    || data_get($existing->cost_breakdown, '0.stock_allocated_quantity') !== null)) continue;
 
                 $quantity = (int) $item['quantity'];
                 if ($offer->quantity_available < $quantity) throw ValidationException::withMessages(['payment' => "{$offer->submitted_name} has insufficient supplier stock."]);
 
-                $supplierPayable = $quantity * (float) $offer->supplier_price;
-                $revenue = $quantity * (float) $item['unit_price'];
+                $supplierPayable = MoneyCalculator::multiply($offer->supplier_price, $quantity);
+                $revenue = MoneyCalculator::multiply($item['unit_price'], $quantity);
                 // Supplier stock is consumed on payment; the payable is reserved until customer receipt is confirmed.
                 $offer->decrement('quantity_available', $quantity);
                 $offer->increment('quantity_sold', $quantity);
@@ -49,7 +49,7 @@ class SupplierSaleService
                         'fulfilment_source' => 'supplier', 'product_name' => $item['name'], 'sku' => $item['sku'] ?? null,
                         'quantity' => $quantity, 'unit_cost' => $offer->supplier_price, 'unit_price' => $item['unit_price'],
                         'line_total' => $revenue, 'cost_total' => $supplierPayable,
-                        'supplier_payable' => $supplierPayable, 'profit_total' => $revenue - $supplierPayable,
+                        'supplier_payable' => $supplierPayable, 'profit_total' => MoneyCalculator::subtract($revenue, $supplierPayable),
                         'settlement_status' => 'reserved',
                         'cost_breakdown' => [[
                             'supplier_offer_id' => $offer->id,
@@ -62,4 +62,5 @@ class SupplierSaleService
             }
         });
     }
+
 }

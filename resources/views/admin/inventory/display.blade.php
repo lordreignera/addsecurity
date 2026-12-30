@@ -44,7 +44,7 @@
                             @forelse ($products as $product)
                                 @php($isLow = $product->stock_quantity <= $product->reorder_level)
                                 <tr>
-                                    <td class="px-5 py-4"><p class="font-bold text-slate-950">{{ $product->name }}</p><p class="mt-1 text-xs text-slate-500">{{ $product->category?->name ?? 'Uncategorised' }} · {{ $product->sku }}</p></td>
+                                    <td class="px-5 py-4"><p class="font-bold text-slate-950">{{ $product->name }}</p><p class="mt-1 text-xs text-slate-500">{{ $product->category?->name ?? 'Uncategorised' }} · {{ $product->sku }}</p><p class="mt-1 text-xs font-semibold text-slate-600">{{ number_format($product->received_quantity ?? 0) }} received in total; {{ number_format($product->total_stock_quantity) }} currently remaining</p></td>
                                     <td class="px-5 py-4">
                                         <span class="font-extrabold {{ $isLow ? 'text-red-700' : 'text-emerald-700' }}">{{ number_format($product->stock_quantity) }}</span>
                                         <span class="ml-1 text-xs text-slate-500">{{ $product->stock_quantity === 0 ? 'none' : ($isLow ? 'low' : 'on display') }}</span>

@@ -50,8 +50,9 @@
                         <dd class="mt-1 text-sm font-semibold text-slate-900">UGX {{ number_format($product->price) }}</dd>
                     </div>
                     <div class="bg-white p-5">
-                        <dt class="text-xs font-bold uppercase text-slate-500">Profit per unit</dt>
+                        <dt class="text-xs font-bold uppercase text-slate-500">Current catalogue margin per unit</dt>
                         <dd class="mt-1 text-sm font-semibold text-red-700">UGX {{ number_format($product->profit_per_unit) }} ({{ $product->gross_margin_percentage }}%)</dd>
+                        <p class="mt-1 text-xs text-slate-500">Indicative margin at current prices. Actual sale profit uses the acquisition costs of the FIFO batches sold.</p>
                     </div>
                     <div class="bg-white p-5">
                         <dt class="text-xs font-bold uppercase text-slate-500">Website/display stock</dt>

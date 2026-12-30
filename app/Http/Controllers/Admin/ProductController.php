@@ -175,7 +175,7 @@ class ProductController extends Controller
     {
         $data = $request->validate([
             'cost_price' => ['required', 'numeric', 'min:0'],
-            'price' => ['required', 'numeric', 'min:0'],
+            'price' => ['required', 'numeric', 'min:0', 'multiple_of:1'],
         ]);
 
         $product->update($data);
@@ -193,7 +193,7 @@ class ProductController extends Controller
             'color' => ['nullable', 'string', 'max:120'],
             'unit' => ['nullable', 'string', 'max:80'],
             'cost_price' => ['required', 'numeric', 'min:0'],
-            'price' => ['required', 'numeric', 'min:0'],
+            'price' => ['required', 'numeric', 'min:0', 'multiple_of:1'],
             'reorder_level' => ['required', 'integer', 'min:0'],
             'opening_stock_date' => ['nullable', 'date'],
             'opening_warehouse_quantity' => ['nullable', 'integer', 'min:0'],

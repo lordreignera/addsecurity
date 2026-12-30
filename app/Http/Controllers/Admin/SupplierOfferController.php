@@ -36,7 +36,7 @@ class SupplierOfferController extends Controller
     {
         $data = $request->validate([
             'product_id' => ['nullable', 'exists:products,id'],
-            'customer_price' => ['required', 'numeric', function (string $attribute, mixed $value, \Closure $fail) use ($offer): void {
+            'customer_price' => ['required', 'numeric', 'multiple_of:1', function (string $attribute, mixed $value, \Closure $fail) use ($offer): void {
                 if ((float) $value <= (float) $offer->supplier_price) {
                     $fail('The customer price must be greater than the supplier price.');
                 }

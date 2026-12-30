@@ -47,15 +47,16 @@ class DashboardController extends Controller
         $todayDate = $today->toDateString();
         $includeDemo = $request->boolean('include_demo');
 
-        $paidOrders = ShoppingList::query()
-            ->where('payment_status', ShoppingList::PAYMENT_PAID)
+        $financialOrders = ShoppingList::query()
+            ->whereIn('payment_status', ShoppingList::FINANCIAL_PAYMENT_STATUSES)
             ->whereBetween('paid_at', [$periodStart, $periodEnd])
             ->when(! $includeDemo, fn ($query) => $query->where(fn ($provider) => $provider
                 ->whereNull('payment_provider')
                 ->orWhere('payment_provider', '!=', 'demo')));
 
+        $paidOrders = (clone $financialOrders)->where('payment_status', ShoppingList::PAYMENT_PAID);
         $paidItems = ShoppingListItem::query()
-            ->whereIn('shopping_list_id', (clone $paidOrders)->select('id'));
+            ->whereIn('shopping_list_id', (clone $financialOrders)->select('id'));
 
         $performance = [
             'orders_received' => ShoppingList::query()
@@ -75,7 +76,7 @@ class DashboardController extends Controller
 
         $dailyRevenue = ShoppingListItem::query()
             ->join('shopping_lists', 'shopping_lists.id', '=', 'shopping_list_items.shopping_list_id')
-            ->where('shopping_lists.payment_status', ShoppingList::PAYMENT_PAID)
+            ->whereIn('shopping_lists.payment_status', ShoppingList::FINANCIAL_PAYMENT_STATUSES)
             ->whereBetween('shopping_lists.paid_at', [$periodStart, $periodEnd])
             ->when(! $includeDemo, fn ($query) => $query->where(fn ($provider) => $provider
                 ->whereNull('shopping_lists.payment_provider')

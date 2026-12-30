@@ -84,7 +84,7 @@ class InventoryImportService
                 'color' => ['nullable', 'string', 'max:120'],
                 'unit' => ['nullable', 'string', 'max:80'],
                 'unit_cost' => ['required', 'numeric', 'min:0'],
-                'customer_price' => ['required', 'numeric', 'min:0'],
+                'customer_price' => ['required', 'numeric', 'min:0', 'multiple_of:1'],
                 'warehouse_quantity' => ['nullable', 'integer', 'min:0'],
                 'display_quantity' => ['nullable', 'integer', 'min:0'],
                 'reorder_level' => ['nullable', 'integer', 'min:0'],

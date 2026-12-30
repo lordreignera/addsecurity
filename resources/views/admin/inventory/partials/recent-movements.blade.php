@@ -1,7 +1,7 @@
 <section class="overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm">
     <div class="border-b border-slate-100 px-5 py-4">
         <h2 class="text-sm font-extrabold text-slate-950">Inventory Movement History</h2>
-        <p class="mt-1 text-xs text-slate-500">Opening stock, intake, display transfers, paid sales and unavailable-stock write-offs for the selected period. Write-offs split the original paid stock deduction; they do not deduct stock twice.</p>
+        <p class="mt-1 text-xs text-slate-500">Opening stock and intake record units received. Transfers change location only; their value is not another purchase or profit. Sales consume display stock. Write-offs split the original paid stock deduction; they do not deduct stock twice.</p>
     </div>
     <div class="overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
@@ -52,9 +52,13 @@
                             <p class="mt-1 text-xs font-semibold text-slate-600">Display: <span class="{{ $movement->display_quantity_delta < 0 ? 'text-red-700' : 'text-red-700' }}">{{ $movement->display_quantity_delta > 0 ? '+' : '' }}{{ number_format($movement->display_quantity_delta) }}</span></p>
                         </td>
                         <td class="px-5 py-4">
-                            <p class="whitespace-nowrap text-xs font-semibold text-slate-600">Cost: <span class="text-slate-950">UGX {{ number_format($movement->total_cost) }}</span></p>
-                            <p class="mt-1 whitespace-nowrap text-xs font-semibold text-slate-600">Revenue: <span class="text-slate-950">UGX {{ number_format($movement->total_revenue) }}</span></p>
-                            <p class="mt-1 whitespace-nowrap text-xs font-bold text-red-700">Profit: UGX {{ number_format($movement->profit) }}</p>
+                            <p class="whitespace-nowrap text-xs font-semibold text-slate-600">{{ $movement->type === \App\Models\InventoryMovement::TYPE_TRANSFER_TO_DISPLAY ? 'Stock value moved' : 'Cost' }}: <span class="text-slate-950">UGX {{ number_format($movement->total_cost) }}</span></p>
+                            @if (in_array($movement->type, [\App\Models\InventoryMovement::TYPE_SALE_PAID, \App\Models\InventoryMovement::TYPE_UNAVAILABLE_STOCK_WRITEOFF], true))
+                                <p class="mt-1 whitespace-nowrap text-xs font-semibold text-slate-600">Revenue: <span class="text-slate-950">UGX {{ number_format($movement->total_revenue) }}</span></p>
+                                <p class="mt-1 whitespace-nowrap text-xs font-bold text-red-700">Profit: UGX {{ number_format($movement->profit) }}</p>
+                            @else
+                                <p class="mt-1 text-xs text-slate-500">No sale or profit recorded</p>
+                            @endif
                         </td>
                         <td class="px-5 py-4">
                             <div class="flex min-w-[120px] justify-end gap-2">

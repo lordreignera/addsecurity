@@ -178,7 +178,7 @@ class InvoiceWorkflow
                     || (int) $line->unavailable_quantity !== $unavailableQuantity
                     || $line->unavailable_reason !== $nextUnavailableReason
                     || $line->unavailable_note !== $nextUnavailableNote;
-                $lineTotal = $availableQuantity * (float) $line->unit_price;
+                $lineTotal = MoneyCalculator::multiply($line->unit_price, $availableQuantity);
                 $saleMovement = null;
                 $writeoff = null;
                 $stockAllocatedQuantity = 0;
@@ -220,7 +220,7 @@ class InvoiceWorkflow
                 }
 
                 $supplierCost = $line->fulfilment_source === 'supplier'
-                    ? ($order->payment_exception_type === 'stock' ? 0 : $availableQuantity * (float) $line->unit_cost)
+                    ? ($order->payment_exception_type === 'stock' ? 0 : MoneyCalculator::multiply($line->unit_cost, $availableQuantity))
                     : (float) $line->cost_total;
 
                 $line->forceFill([
@@ -236,7 +236,7 @@ class InvoiceWorkflow
                         'cost_total' => $supplierCost,
                         'supplier_payable' => $supplierCost,
                     ] : []),
-                    'profit_total' => $lineTotal - $supplierCost,
+                    'profit_total' => MoneyCalculator::subtract($lineTotal, $supplierCost),
                 ])->save();
 
                 if ($line->fulfilment_source !== 'supplier' && $line->product_id) {
@@ -265,7 +265,7 @@ class InvoiceWorkflow
                             'unit_price' => $line->unit_price,
                             'total_cost' => $deliveredCost,
                             'total_revenue' => $lineTotal,
-                            'profit' => $lineTotal - $deliveredCost,
+                            'profit' => MoneyCalculator::subtract($lineTotal, $deliveredCost),
                             'meta' => $saleMeta,
                         ])->save();
 

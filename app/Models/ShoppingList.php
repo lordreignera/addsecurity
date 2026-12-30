@@ -43,6 +43,9 @@ class ShoppingList extends Model
 
     public const PAYMENT_REFUNDED = 'refunded';
 
+    // Refunding unavailable goods does not erase acquisition costs already consumed.
+    public const FINANCIAL_PAYMENT_STATUSES = [self::PAYMENT_PAID, self::PAYMENT_REFUNDED];
+
     protected $fillable = [
         'parent_name',
         'customer_user_id',

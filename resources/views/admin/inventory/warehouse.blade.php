@@ -51,9 +51,9 @@
                         <thead class="bg-slate-50 text-left text-[11px] font-bold uppercase text-slate-500"><tr><th class="px-5 py-3">Product</th><th class="px-5 py-3">Warehouse quantity</th><th class="px-5 py-3">Display quantity</th><th class="px-5 py-3">Average warehouse batch cost</th><th class="px-5 py-3">Actions</th></tr></thead>
                         <tbody class="divide-y divide-slate-100">
                             @forelse ($products as $product)
-                                @php($averageWarehouseCost = $product->warehouse_batch_quantity > 0 ? $product->warehouse_batch_cost_value / $product->warehouse_batch_quantity : null)
+                                @php($averageWarehouseCost = $product->average_warehouse_unit_cost)
                                 <tr>
-                                    <td class="px-5 py-4"><p class="font-bold text-slate-950">{{ $product->name }}</p><p class="mt-1 text-xs text-slate-500">{{ $product->category?->name ?? 'Uncategorised' }} · {{ $product->sku }}</p></td>
+                                    <td class="px-5 py-4"><p class="font-bold text-slate-950">{{ $product->name }}</p><p class="mt-1 text-xs text-slate-500">{{ $product->category?->name ?? 'Uncategorised' }} · {{ $product->sku }}</p><p class="mt-1 text-xs font-semibold text-slate-600">{{ number_format($product->received_quantity ?? 0) }} received in total; {{ number_format($product->total_stock_quantity) }} currently remaining</p></td>
                                     <td class="px-5 py-4"><span class="font-extrabold {{ $product->warehouse_stock_quantity > 0 ? 'text-emerald-700' : 'text-red-700' }}">{{ number_format($product->warehouse_stock_quantity) }}</span><span class="ml-1 text-xs text-slate-500">units</span></td>
                                     <td class="px-5 py-4 font-semibold text-slate-700">{{ number_format($product->stock_quantity) }}</td>
                                     <td class="whitespace-nowrap px-5 py-4">{{ $averageWarehouseCost === null ? 'Uncosted' : 'UGX '.number_format($averageWarehouseCost) }}</td>

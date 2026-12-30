@@ -48,7 +48,7 @@
                                 <th scope="col" class="px-4 py-3">Quick price edit <span class="block normal-case tracking-normal text-slate-500">Default markup {{ rtrim(rtrim(number_format($markupPercentage, 2, '.', ''), '0'), '.') }}%</span></th>
                                 <th scope="col" class="px-4 py-3 text-right">Display</th>
                                 <th scope="col" class="px-4 py-3 text-right">Warehouse</th>
-                                <th scope="col" class="px-4 py-3 text-right">Profit/unit</th>
+                                <th scope="col" class="px-4 py-3 text-right" title="Current selling price less current supplier cost. Realized sale profit uses FIFO batch costs.">Catalogue margin/unit</th>
                                 <th scope="col" class="px-4 py-3">Status</th>
                                 <th scope="col" class="px-4 py-3 text-right">Actions</th>
                             </tr>
@@ -72,7 +72,7 @@
                                             @csrf
                                             @method('PATCH')
                                             <label class="min-w-0 flex-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">Wholesale UGX
-                                                <input name="cost_price" type="text" inputmode="numeric" data-money-input value="{{ (int) $product->cost_price }}" data-wholesale-price required class="mt-1 h-9 w-full rounded border-slate-300 px-2 text-xs font-semibold text-slate-900 focus:border-red-600 focus:ring-red-600" aria-label="{{ $product->name }} wholesale cost">
+                                                <input name="cost_price" type="text" inputmode="decimal" data-money-input value="{{ $product->cost_price }}" data-wholesale-price required class="mt-1 h-9 w-full rounded border-slate-300 px-2 text-xs font-semibold text-slate-900 focus:border-red-600 focus:ring-red-600" aria-label="{{ $product->name }} wholesale cost">
                                             </label>
                                             <label class="min-w-0 flex-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">Customer UGX
                                                 <input name="price" type="text" inputmode="numeric" data-money-input value="{{ (int) $product->price }}" data-customer-price required class="mt-1 h-9 w-full rounded border-slate-300 px-2 text-xs font-semibold text-slate-900 focus:border-red-600 focus:ring-red-600" aria-label="{{ $product->name }} customer price">

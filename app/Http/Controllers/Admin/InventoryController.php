@@ -55,9 +55,7 @@ class InventoryController extends Controller
 
         $products = Product::query()
             ->with('category')
-            ->withExists(['inventoryBatches as has_opening_stock' => fn ($query) => $query->where('source', InventoryBatch::SOURCE_OPENING_STOCK)])
-            ->withSum('inventoryBatches as costed_stock_remaining', 'remaining_quantity')
-            ->withSum('inventoryBatches as warehouse_batch_quantity', 'warehouse_remaining_quantity')
+            ->withInventoryBalances()
             ->withSum(['inventoryMovements as sold_units' => fn ($query) => $paidSalesInPeriod($query)], 'quantity')
             ->withSum(['inventoryMovements as gross_profit' => fn ($query) => $paidSalesAndWriteoffsInPeriod($query)], 'profit')
             ->when($search !== '', function ($query) use ($search) {
@@ -83,10 +81,6 @@ class InventoryController extends Controller
             $metrics = $invoiceMetrics[$product->id] ?? ['ordered' => 0, 'paid_pending' => 0, 'in_transit' => 0];
 
             $product->warehouse_batch_quantity = (int) ($product->warehouse_batch_quantity ?? 0);
-            $product->transferable_warehouse_quantity = min(
-                (int) $product->warehouse_stock_quantity,
-                $product->warehouse_batch_quantity,
-            );
             $product->ordered_units = $metrics['ordered'];
             $product->paid_pending_units = $metrics['paid_pending'];
             $product->in_transit_units = $metrics['in_transit'];
@@ -227,14 +221,7 @@ class InventoryController extends Controller
 
         $products = Product::query()
             ->with('category')
-            ->withExists(['inventoryBatches as has_opening_stock' => fn ($query) => $query->where('source', InventoryBatch::SOURCE_OPENING_STOCK)])
-            ->withSum('inventoryBatches as warehouse_batch_quantity', 'warehouse_remaining_quantity')
-            ->withSum('inventoryBatches as display_batch_quantity', 'display_remaining_quantity')
-            ->addSelect([
-                'warehouse_batch_cost_value' => InventoryBatch::query()
-                    ->selectRaw('COALESCE(SUM(warehouse_remaining_quantity * unit_cost), 0)')
-                    ->whereColumn('product_id', 'products.id'),
-            ])
+            ->withInventoryBalances()
             ->when($search !== '', fn ($query) => $query->where(function ($productQuery) use ($search) {
                 $productQuery->where('name', 'like', "%{$search}%")
                     ->orWhere('sku', 'like', "%{$search}%")
@@ -249,10 +236,6 @@ class InventoryController extends Controller
         $products->getCollection()->transform(function (Product $product): Product {
             $product->warehouse_batch_quantity = (int) ($product->warehouse_batch_quantity ?? 0);
             $product->display_batch_quantity = (int) ($product->display_batch_quantity ?? 0);
-            $product->transferable_warehouse_quantity = min(
-                (int) $product->warehouse_stock_quantity,
-                $product->warehouse_batch_quantity,
-            );
 
             return $product;
         });
@@ -273,7 +256,7 @@ class InventoryController extends Controller
             'warehouse_quantity' => ['required', 'integer', 'min:0'],
             'display_quantity' => ['required', 'integer', 'min:0'],
             'unit_cost' => ['required', 'numeric', 'min:0'],
-            'unit_price' => ['required', 'numeric', 'min:0'],
+            'unit_price' => ['required', 'numeric', 'min:0', 'multiple_of:1'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
@@ -289,7 +272,7 @@ class InventoryController extends Controller
             'occurred_at' => ['required', 'date'],
             'quantity' => ['required', 'integer', 'min:1'],
             'unit_cost' => ['required', 'numeric', 'min:0'],
-            'unit_price' => ['required', 'numeric', 'min:0'],
+            'unit_price' => ['required', 'numeric', 'min:0', 'multiple_of:1'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
@@ -325,13 +308,13 @@ class InventoryController extends Controller
                 'warehouse_quantity' => ['required', 'integer', 'min:0'],
                 'display_quantity' => ['required', 'integer', 'min:0'],
                 'unit_cost' => ['required', 'numeric', 'min:0'],
-                'unit_price' => ['required', 'numeric', 'min:0'],
+                'unit_price' => ['required', 'numeric', 'min:0', 'multiple_of:1'],
             ];
         } elseif ($inventoryMovement->type === InventoryMovement::TYPE_STOCK_INTAKE) {
             $rules += [
                 'quantity' => ['required', 'integer', 'min:1'],
                 'unit_cost' => ['required', 'numeric', 'min:0'],
-                'unit_price' => ['required', 'numeric', 'min:0'],
+                'unit_price' => ['required', 'numeric', 'min:0', 'multiple_of:1'],
             ];
         } else {
             $rules += [
@@ -390,7 +373,7 @@ class InventoryController extends Controller
                             $product->brand,
                             $product->color,
                             $product->unit,
-                            (int) $product->cost_price,
+                            $product->cost_price,
                             (int) $product->price,
                             (int) $product->warehouse_stock_quantity,
                             (int) $product->stock_quantity,

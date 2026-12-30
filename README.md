@@ -48,6 +48,33 @@ Payment is never inferred from a customer selecting a method or sending a messag
 - AddTech product advice and after-sales help are available through the AddTech support link. Customers use the separate AddSecurity Systems assessment form for CCTV, access control, perimeter, gate, alarm, automation, maintenance and other security project enquiries.
 - Suppliers manage submitted offers and stock through their supplier workspace; authorised AddSecurity Limited staff approve offers before they can appear for sale. Drivers use their dedicated delivery workspace.
 
+### Inventory quantities and profit
+
+- **Received quantity** is the sum of opening stock and later intake batches. Transfers and sales never increase or overwrite this received total.
+- On product creation, **warehouse** and **display** are two separate starting allocations. Entering warehouse `10` and display `5` records **15 units received**. For **10 total**, with 5 initially on display, enter warehouse `5` and display `5`.
+- **Active on website** controls catalogue visibility. It does not transfer warehouse units. Initial display quantities are allocated directly to display; later use **Move to display** from any inventory page to transfer more.
+- Each transfer subtracts from warehouse and adds the same quantity to display. Receiving 10 into warehouse, transferring 5 twice, then selling 3 leaves **10 received, 0 warehouse, 7 display**. A third transfer fails when warehouse is empty. Transfer value is the value of existing goods being relocated, not a second acquisition expense or sales revenue.
+- `InventoryService` owns stock mutations, transactions, row locks, batch allocation and payment retry protection. `Product::withInventoryBalances()` supplies the shared balance queries used by inventory pages. `MoneyCalculator` supplies monetary multiplication and signed margins to owned sales, supplier sales, packing adjustments and product margin displays.
+- Paid sales consume the oldest available display batches first (FIFO). Gross profit is the actual item revenue less the acquisition cost of those batches. Current catalogue cost and markup are indicative; changing them does not recalculate previous sale profit. Delivery charges, supplier settlement and driver payouts are recorded separately from item margin. Gross profit is not net business profit after operating expenses.
+- Received quantities and acquisition cost cannot be rewritten after a batch is transferred or sold. Unused receipts remain editable; notes can still be corrected. Reverse eligible unused transfers first when correcting a receipt, or record a new intake. Packing write-offs split the original paid deduction and do not deduct stock twice. Retained acquisition losses remain in profit reports after an unavailable order is fully refunded.
+- Admin money fields preserve numeric values when displaying separators, including database values such as `280000.00`. Selling prices and payment amounts use whole UGX, matching checkout totals; fractional selling prices are rejected instead of silently truncated. Acquisition cost snapshots retain two decimal places.
+
+After deployment, run this **read-only** check against the live database, preferably while staff are not changing stock:
+
+```bash
+php artisan addsecurity:audit-inventory
+```
+
+The command compares product warehouse/display balances with costed batches and movement totals, checks each batch's received and remaining quantities, and checks recorded sale/write-off margins. It reports discrepancies and exits with code 1 when found; it never resets quantities, rewrites prices or infers missing receipts. Staff must reconcile reported discrepancies with actual supplier invoices and physical stock. These checks cannot establish whether a manually entered supplier price or opening count was correct.
+
+Run the relevant stock-flow and money-format regressions with:
+
+```bash
+php artisan test --filter='InventoryIntegrityTest|AdminProductManagementTest|InventorySectionsTest|SupplierMarketplaceFlowTest|ReportingIntegrityTest|OrderFulfilmentWorkflowTest'
+node --test tests/js/admin-money-inputs.test.cjs
+npm run build
+```
+
 ### WhatsApp support
 
 The public footer and order pages link to [WhatsApp +256 780 735606](https://wa.me/256780735606). Checkout choice and order reference are included in contextual links where useful. WhatsApp messages are customer-initiated; the application does not claim a payment is verified because a message was sent.

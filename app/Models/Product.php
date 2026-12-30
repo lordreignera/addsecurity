@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
+use App\Services\MoneyCalculator;
 
 class Product extends Model
 {
@@ -43,6 +44,10 @@ class Product extends Model
             'reorder_level' => 'integer',
             'is_active' => 'boolean',
             'is_featured' => 'boolean',
+            'received_quantity' => 'integer',
+            'costed_stock_remaining' => 'integer',
+            'warehouse_batch_quantity' => 'integer',
+            'display_batch_quantity' => 'integer',
         ];
     }
 
@@ -148,18 +153,12 @@ class Product extends Model
 
     protected function profitPerUnit(): Attribute
     {
-        return Attribute::get(fn (): float => max(0, (float) $this->price - (float) $this->cost_price));
+        return Attribute::get(fn (): float => MoneyCalculator::subtract($this->price, $this->cost_price));
     }
 
     protected function grossMarginPercentage(): Attribute
     {
-        return Attribute::get(function (): float {
-            if ((float) $this->price <= 0) {
-                return 0;
-            }
-
-            return round(($this->profit_per_unit / (float) $this->price) * 100, 1);
-        });
+        return Attribute::get(fn (): float => MoneyCalculator::marginPercentage($this->price, $this->cost_price));
     }
 
     protected function totalStockQuantity(): Attribute
@@ -170,6 +169,36 @@ class Product extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+
+    public function scopeWithInventoryBalances(Builder $query): Builder
+    {
+        return $query
+            ->withExists(['inventoryBatches as has_opening_stock' => fn ($batch) => $batch->where('source', InventoryBatch::SOURCE_OPENING_STOCK)])
+            ->withSum('inventoryBatches as received_quantity', 'quantity_received')
+            ->withSum('inventoryBatches as costed_stock_remaining', 'remaining_quantity')
+            ->withSum('inventoryBatches as warehouse_batch_quantity', 'warehouse_remaining_quantity')
+            ->withSum('inventoryBatches as display_batch_quantity', 'display_remaining_quantity')
+            ->addSelect([
+                'warehouse_batch_cost_value' => InventoryBatch::query()
+                    ->selectRaw('COALESCE(SUM(warehouse_remaining_quantity * unit_cost), 0)')
+                    ->whereColumn('product_id', 'products.id'),
+            ]);
+    }
+
+    protected function transferableWarehouseQuantity(): Attribute
+    {
+        return Attribute::get(fn (): int => max(0, min(
+            (int) $this->warehouse_stock_quantity,
+            (int) ($this->attributes['warehouse_batch_quantity'] ?? $this->inventoryBatches()->sum('warehouse_remaining_quantity')),
+        )));
+    }
+
+    protected function averageWarehouseUnitCost(): Attribute
+    {
+        return Attribute::get(fn (): ?float => (int) ($this->warehouse_batch_quantity ?? 0) > 0
+            ? (float) $this->warehouse_batch_cost_value / (int) $this->warehouse_batch_quantity
+            : null);
     }
 
     public function scopeLowDisplayStock(Builder $query): Builder

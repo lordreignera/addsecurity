@@ -125,7 +125,7 @@ class ProfitReportController extends Controller
     {
         return ShoppingListItem::query()
             ->whereHas('shoppingList', fn ($query) => $query
-                ->where('payment_status', ShoppingList::PAYMENT_PAID)
+                ->whereIn('payment_status', ShoppingList::FINANCIAL_PAYMENT_STATUSES)
                 ->when(! $filters['includeDemo'], fn ($provider) => $provider->where(fn ($normal) => $normal
                     ->whereNull('payment_provider')
                     ->orWhere('payment_provider', '!=', 'demo')))

@@ -35,10 +35,12 @@
                         <td class="px-5 py-4">
                             <p class="whitespace-nowrap text-xs font-bold text-slate-500">Cost: <span class="text-slate-900">UGX {{ number_format($product->cost_price) }}</span></p>
                             <p class="mt-1 whitespace-nowrap text-xs font-bold text-slate-500">Customer: <span class="text-slate-900">UGX {{ number_format($product->price) }}</span></p>
-                            <p class="mt-1 whitespace-nowrap text-xs font-bold text-red-700">Margin: UGX {{ number_format($product->profit_per_unit) }}</p>
+                            <p class="mt-1 whitespace-nowrap text-xs font-bold text-red-700">Catalogue margin: UGX {{ number_format($product->profit_per_unit) }}</p>
                         </td>
                         <td class="px-5 py-4">
-                            <p class="font-extrabold {{ $product->stock_quantity <= $product->reorder_level ? 'text-red-700' : 'text-emerald-700' }}">{{ number_format($product->stock_quantity) }} display</p>
+                            <p class="text-xs font-bold text-slate-700">{{ number_format($product->received_quantity ?? 0) }} received in total</p>
+                            <p class="mt-1 text-xs text-slate-500">{{ number_format($product->total_stock_quantity) }} currently remaining</p>
+                            <p class="mt-1 font-extrabold {{ $product->stock_quantity <= $product->reorder_level ? 'text-red-700' : 'text-emerald-700' }}">{{ number_format($product->stock_quantity) }} display</p>
                             <p class="mt-1 text-xs font-semibold text-slate-500">{{ number_format($product->warehouse_stock_quantity) }} warehouse</p>
                             <p class="mt-1 text-xs font-semibold text-slate-500">{{ number_format($product->costed_stock_remaining ?? 0) }} costed remaining</p>
                             @if ($product->warehouse_batch_quantity !== (int) $product->warehouse_stock_quantity)

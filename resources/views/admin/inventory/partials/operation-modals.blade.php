@@ -9,7 +9,7 @@
             </div>
             <div>
                 <label class="text-sm font-bold text-slate-700" for="opening-cost-{{ $product->id }}">Wholesale cost per unit</label>
-                <input id="opening-cost-{{ $product->id }}" name="unit_cost" type="text" inputmode="numeric" data-money-input value="{{ old('_modal') === 'opening-product-'.$product->id ? old('unit_cost') : (int) $product->cost_price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                <input id="opening-cost-{{ $product->id }}" name="unit_cost" type="text" inputmode="decimal" data-money-input value="{{ old('_modal') === 'opening-product-'.$product->id ? old('unit_cost') : $product->cost_price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
             </div>
             <div>
                 <label class="text-sm font-bold text-slate-700" for="opening-price-{{ $product->id }}">Customer price per unit</label>
@@ -48,7 +48,7 @@
             </div>
             <div>
                 <label class="text-sm font-bold text-slate-700" for="intake-cost-{{ $product->id }}">Wholesale cost per unit</label>
-                <input id="intake-cost-{{ $product->id }}" name="unit_cost" type="text" inputmode="numeric" data-money-input value="{{ old('_modal') === 'intake-product-'.$product->id ? old('unit_cost') : (int) $product->cost_price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
+                <input id="intake-cost-{{ $product->id }}" name="unit_cost" type="text" inputmode="decimal" data-money-input value="{{ old('_modal') === 'intake-product-'.$product->id ? old('unit_cost') : $product->cost_price }}" required class="mt-1 w-full rounded border-slate-300 text-sm focus:border-red-600 focus:ring-red-600">
             </div>
             <div>
                 <label class="text-sm font-bold text-slate-700" for="intake-price-{{ $product->id }}">Customer price per unit</label>
@@ -69,7 +69,7 @@
         </form>
     </x-admin-modal>
 
-    <x-admin-modal name="transfer-product-{{ $product->id }}" title="Move stock to website/display" description="Make warehouse stock available for parents to add to cart.">
+    <x-admin-modal name="transfer-product-{{ $product->id }}" title="Move stock to website/display" description="Each transfer subtracts from warehouse and adds the same quantity to display. Total received stays unchanged. Hidden listings remain hidden until activated under Products.">
         <form method="POST" action="{{ route('admin.inventory.transfer', $product) }}" class="grid gap-4 sm:grid-cols-2">
             @csrf
             <input type="hidden" name="_modal" value="transfer-product-{{ $product->id }}">
