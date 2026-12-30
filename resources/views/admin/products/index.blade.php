@@ -58,8 +58,19 @@
                             @forelse ($products as $product)
                                 <tr>
                                     <td class="px-5 py-4">
-                                        <p class="font-semibold text-gray-950">{{ $product->name }}</p>
-                                        <p class="text-xs text-gray-500">{{ $product->category?->name ?? 'Uncategorised' }}</p>
+                                        <div class="flex min-w-56 items-center gap-3">
+                                            <div class="size-14 shrink-0 overflow-hidden rounded border border-slate-200 bg-slate-50">
+                                                @if ($product->image_url)
+                                                    <img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy" class="h-full w-full object-contain p-1">
+                                                @else
+                                                    <span class="grid h-full place-items-center text-[10px] font-bold text-slate-400">No image</span>
+                                                @endif
+                                            </div>
+                                            <div>
+                                                <p class="font-semibold text-gray-950">{{ $product->name }}</p>
+                                                <p class="text-xs text-gray-500">{{ $product->category?->name ?? 'Uncategorised' }}</p>
+                                            </div>
+                                        </div>
                                     </td>
                                     <td class="px-5 py-4 text-gray-600">{{ $product->sku }}</td>
                                     <td colspan="2" class="px-5 py-3">

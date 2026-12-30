@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\StorefrontBanner;
+use App\Support\UploadedFileStorage;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -34,8 +35,10 @@ class StorefrontBannerController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validatedData($request);
-        $data['desktop_image_path'] = $request->file('desktop_image')->store('banners', Product::imageDisk());
-        $data['mobile_image_path'] = $request->file('mobile_image')?->store('banners', Product::imageDisk());
+        $data['desktop_image_path'] = UploadedFileStorage::store($request->file('desktop_image'), 'banners', Product::imageDisk(), 'desktop_image');
+        $data['mobile_image_path'] = $request->file('mobile_image')
+            ? UploadedFileStorage::store($request->file('mobile_image'), 'banners', Product::imageDisk(), 'mobile_image')
+            : null;
         $data['is_active'] = $request->boolean('is_active');
         $data = $this->normaliseSchedule($data);
 
@@ -58,7 +61,7 @@ class StorefrontBannerController extends Controller
             if ($request->hasFile($field)) {
                 $pathField = $field.'_path';
                 $oldPaths[] = $storefrontBanner->{$pathField};
-                $data[$pathField] = $request->file($field)->store('banners', Product::imageDisk());
+                $data[$pathField] = UploadedFileStorage::store($request->file($field), 'banners', Product::imageDisk(), $field);
             }
         }
 

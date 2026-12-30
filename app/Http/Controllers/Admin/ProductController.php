@@ -9,11 +9,13 @@ use App\Services\InventoryService;
 use App\Services\OrderNotificationService;
 use App\Services\PricingSettings;
 use App\Services\ProductCodeGenerator;
+use App\Support\UploadedFileStorage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class ProductController extends Controller
 {
@@ -82,22 +84,27 @@ class ProductController extends Controller
         $data['warehouse_stock_quantity'] = 0;
         $data['stock_quantity'] = 0;
 
-        $product = DB::transaction(function () use ($data, $openingStock, $inventory): Product {
-            $product = Product::create($data);
+        try {
+            $product = DB::transaction(function () use ($data, $openingStock, $inventory): Product {
+                $product = Product::create($data);
 
-            if ($openingStock['warehouse_quantity'] + $openingStock['display_quantity'] > 0) {
-                $inventory->recordOpeningStock($product, [
-                    'warehouse_quantity' => $openingStock['warehouse_quantity'],
-                    'display_quantity' => $openingStock['display_quantity'],
-                    'unit_cost' => $data['cost_price'],
-                    'unit_price' => $data['price'],
-                    'occurred_at' => $openingStock['occurred_at'],
-                    'notes' => 'Opening stock recorded during product setup.',
-                ], auth()->id());
-            }
+                if ($openingStock['warehouse_quantity'] + $openingStock['display_quantity'] > 0) {
+                    $inventory->recordOpeningStock($product, [
+                        'warehouse_quantity' => $openingStock['warehouse_quantity'],
+                        'display_quantity' => $openingStock['display_quantity'],
+                        'unit_cost' => $data['cost_price'],
+                        'unit_price' => $data['price'],
+                        'occurred_at' => $openingStock['occurred_at'],
+                        'notes' => 'Opening stock recorded during product setup.',
+                    ], auth()->id());
+                }
 
-            return $product;
-        });
+                return $product;
+            });
+        } catch (Throwable $exception) {
+            $this->deleteImagePath($data['image_path']);
+            throw $exception;
+        }
 
         // Product announcements happen after opening stock commits and recheck storefront availability.
         $notifications->productAvailable($product->fresh());
@@ -130,12 +137,23 @@ class ProductController extends Controller
         $data['is_active'] = $request->boolean('is_active');
         $data['is_featured'] = $request->boolean('is_featured');
 
+        $previousImagePath = $product->image_path;
+        $newImagePath = null;
         if ($request->hasFile('image')) {
-            $this->deleteStoredImage($product);
-            $data['image_path'] = $this->storeImage($request);
+            $newImagePath = $this->storeImage($request);
+            $data['image_path'] = $newImagePath;
         }
 
-        $product->update($data);
+        try {
+            $product->update($data);
+        } catch (Throwable $exception) {
+            $this->deleteImagePath($newImagePath);
+            throw $exception;
+        }
+
+        if ($newImagePath) {
+            $this->deleteImagePath($previousImagePath);
+        }
 
         $product->refresh();
         if (! $wasAvailableOnStore && $product->is_active && $product->marketplace_stock_quantity > 0) {
@@ -195,13 +213,15 @@ class ProductController extends Controller
 
     private function storeImage(Request $request): ?string
     {
-        return $request->file('image')?->store('products', Product::imageDisk());
+        $file = $request->file('image');
+
+        return $file ? UploadedFileStorage::store($file, 'products', Product::imageDisk(), 'image') : null;
     }
 
-    private function deleteStoredImage(Product $product): void
+    private function deleteImagePath(?string $path): void
     {
-        if ($product->image_path && Storage::disk(Product::imageDisk())->exists($product->image_path)) {
-            Storage::disk(Product::imageDisk())->delete($product->image_path);
+        if ($path && Storage::disk(Product::imageDisk())->exists($path)) {
+            Storage::disk(Product::imageDisk())->delete($path);
         }
     }
 

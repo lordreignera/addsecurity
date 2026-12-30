@@ -9,6 +9,7 @@ use App\Models\District;
 use App\Services\AccountProvisioner;
 use App\Services\OrderNotificationService;
 use App\Support\DocumentStorage;
+use App\Support\UploadedFileStorage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,7 +48,7 @@ class SupplierOnboardingController extends Controller
         if ($request->hasFile('verification_document')) {
             $file = $request->file('verification_document');
 
-            $data['verification_document_path'] = $file->store('supplier-documents', DocumentStorage::disk());
+            $data['verification_document_path'] = UploadedFileStorage::store($file, 'supplier-documents', DocumentStorage::disk(), 'verification_document');
             $data['verification_document_name'] = $file->getClientOriginalName();
         }
 

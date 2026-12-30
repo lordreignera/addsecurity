@@ -10,10 +10,12 @@ use App\Models\PushSubscription;
 use App\Models\User;
 use App\Notifications\ProductAvailableNotification;
 use App\Services\PushNotificationService;
+use App\Support\UploadedFileStorage;
 use Database\Seeders\AddSecurityProductSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
@@ -140,15 +142,18 @@ class AdminProductManagementTest extends TestCase
 
     public function test_admin_product_index_links_to_view_edit_and_delete_actions(): void
     {
+        Storage::fake('public');
         Role::findOrCreate('super-admin');
         $admin = User::factory()->create();
         $admin->assignRole('super-admin');
+        Storage::disk('public')->put('products/admin-product.jpg', 'image-bytes');
 
         $product = Product::create([
             'name' => 'Oxford Mathematical Set',
             'slug' => 'oxford-mathematical-set',
             'sku' => 'EDK260900001',
             'price' => 18000,
+            'image_path' => 'products/admin-product.jpg',
             'stock_quantity' => 30,
             'is_active' => true,
         ]);
@@ -158,7 +163,9 @@ class AdminProductManagementTest extends TestCase
             ->assertOk()
             ->assertSee(route('admin.products.show', $product), false)
             ->assertSee(route('admin.products.edit', $product), false)
-            ->assertSee(route('admin.products.destroy', $product), false);
+            ->assertSee(route('admin.products.destroy', $product), false)
+            ->assertSee(e($product->image_url), false)
+            ->assertSee('alt="Oxford Mathematical Set"', false);
 
         $this->actingAs($admin)
             ->get(route('admin.products.show', $product))
@@ -172,6 +179,18 @@ class AdminProductManagementTest extends TestCase
 
         $this->assertDatabaseHas('products', ['sku' => 'EDK260900001', 'is_active' => false, 'stock_quantity' => 30]);
         $this->get(route('website.products.show', $product))->assertNotFound();
+    }
+
+    public function test_upload_failure_is_reported_as_validation_instead_of_a_successful_save(): void
+    {
+        $this->expectException(ValidationException::class);
+
+        UploadedFileStorage::store(
+            UploadedFile::fake()->image('camera.jpg'),
+            'products',
+            'unconfigured-disk',
+            'image',
+        );
     }
 
     public function test_archiving_product_preserves_costed_stock_and_order_lines(): void
