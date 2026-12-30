@@ -16,9 +16,9 @@ const formatMoneyInput = (input) => {
     input.setSelectionRange(nextCaret, nextCaret);
 };
 
-document.querySelectorAll('[data-money-input]').forEach((input) => formatMoneyInput(input));
+document.querySelectorAll('[data-money-input]:not([data-inline-money])').forEach((input) => formatMoneyInput(input));
 document.addEventListener('input', (event) => {
-    if (event.target instanceof HTMLInputElement && event.target.matches('[data-money-input]')) {
+    if (event.target instanceof HTMLInputElement && event.target.matches('[data-money-input]:not([data-inline-money])')) {
         formatMoneyInput(event.target);
     }
 });

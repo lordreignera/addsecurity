@@ -27,14 +27,14 @@
 
     <div>
         <label class="text-sm font-medium text-gray-700" for="{{ $prefix }}-cost-price">Wholesale / supplier cost (UGX)</label>
-        <input id="{{ $prefix }}-cost-price" name="cost_price" type="text" inputmode="numeric" data-money-input value="{{ old('cost_price', $product->cost_price ?? 0) }}" required class="mt-1 w-full rounded border-gray-300 text-sm focus:border-red-600 focus:ring-red-600">
+        <input id="{{ $prefix }}-cost-price" name="cost_price" type="text" inputmode="numeric" data-money-input data-inline-money value="{{ old('cost_price', $product->cost_price ?? 0) }}" required class="mt-1 w-full rounded border-gray-300 text-sm focus:border-red-600 focus:ring-red-600">
         @error('cost_price') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
 
     <div>
         <label class="text-sm font-medium text-gray-700" for="{{ $prefix }}-price">Customer selling price (UGX)</label>
         <p class="mt-1 text-xs text-gray-500">Suggested from wholesale cost using the current {{ rtrim(rtrim(number_format($markupPercentage ?? 12, 2, '.', ''), '0'), '.') }}% markup. You can edit this customer-facing price.</p>
-        <input id="{{ $prefix }}-price" name="price" type="text" inputmode="numeric" data-money-input value="{{ old('price', $product->price > 0 ? $product->price : (int) round((float) $product->cost_price * (1 + (($markupPercentage ?? 12) / 100)))) }}" required class="mt-1 w-full rounded border-gray-300 text-sm focus:border-red-600 focus:ring-red-600">
+        <input id="{{ $prefix }}-price" name="price" type="text" inputmode="numeric" data-money-input data-inline-money value="{{ old('price', $product->price > 0 ? $product->price : (int) round((float) $product->cost_price * (1 + (($markupPercentage ?? 12) / 100)))) }}" required class="mt-1 w-full rounded border-gray-300 text-sm focus:border-red-600 focus:ring-red-600">
         @error('price') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
 
@@ -128,6 +128,27 @@
         const price = document.getElementById(@json($prefix.'-price'));
         const markup = Number(@json($markupPercentage ?? 12));
         if (!cost || !price) return;
+        const formatAmount = (input) => {
+            const caret = input.selectionStart ?? input.value.length;
+            const digitsBeforeCaret = input.value.slice(0, caret).replace(/\D/g, '').length;
+            const formatted = input.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            input.value = formatted;
+            let nextCaret = 0;
+            let digitsSeen = 0;
+            while (nextCaret < formatted.length && digitsSeen < digitsBeforeCaret) {
+                if (/\d/.test(formatted[nextCaret])) digitsSeen += 1;
+                nextCaret += 1;
+            }
+            input.setSelectionRange(nextCaret, nextCaret);
+        };
+        [cost, price].forEach((input) => {
+            formatAmount(input);
+            input.addEventListener('input', () => formatAmount(input));
+        });
+        cost.form?.addEventListener('submit', () => {
+            cost.value = cost.value.replace(/,/g, '');
+            price.value = price.value.replace(/,/g, '');
+        });
         let customerPriceEdited = false;
         price.addEventListener('input', () => { customerPriceEdited = true; });
         cost.addEventListener('input', () => {

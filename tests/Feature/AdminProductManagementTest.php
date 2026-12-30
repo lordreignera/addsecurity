@@ -31,6 +31,12 @@ class AdminProductManagementTest extends TestCase
         $admin = User::factory()->create();
         $admin->assignRole('super-admin');
 
+        $this->actingAs($admin)
+            ->get(route('admin.products.create'))
+            ->assertOk()
+            ->assertSee('data-inline-money', false)
+            ->assertSee('input.addEventListener', false);
+
         $category = ProductCategory::create([
             'name' => 'Books',
             'slug' => 'books',
