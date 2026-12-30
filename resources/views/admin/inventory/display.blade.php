@@ -58,7 +58,7 @@
                                     <td class="px-5 py-4"><span class="inline-flex rounded border px-2 py-1 text-xs font-bold {{ $product->is_active ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-slate-100 text-slate-600' }}">{{ $product->is_active ? 'Active listing' : 'Hidden listing' }}</span></td>
                                     <td class="px-5 py-4"><div class="flex min-w-[180px] flex-wrap gap-2">
                                         @can('inventory.manage')
-                                            <button type="button" @click="$dispatch('open-admin-modal', 'transfer-product-{{ $product->id }}')" @disabled($product->transferable_warehouse_quantity < 1) class="rounded border border-red-300 px-3 py-2 text-xs font-bold text-red-800 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50">Move to display</button>
+                                            <a href="{{ route('admin.inventory.warehouse', ['q' => $product->sku]) }}" class="rounded border border-red-300 px-3 py-2 text-xs font-bold text-red-800 hover:bg-red-50">Manage warehouse</a>
                                         @endcan
                                         @can('products.view')<a href="{{ route('admin.products.show', $product) }}" class="rounded border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Product details</a>@endcan
                                     </div></td>
@@ -74,8 +74,4 @@
         </div>
     </div>
 
-    @push('modals')
-        @include('admin.inventory.partials.operation-modals')
-        @if ($errors->any() && old('_modal'))<div x-data x-init="$nextTick(() => $dispatch('open-admin-modal', '{{ old('_modal') }}'))"></div>@endif
-    @endpush
 </x-admin-layout>

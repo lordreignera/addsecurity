@@ -140,6 +140,12 @@ class InventoryService
                 ]);
             }
 
+            if ($lockedProduct->warehouse_stock_quantity < 1) {
+                throw ValidationException::withMessages([
+                    'quantity' => 'The warehouse is empty. Receive stock into the warehouse before moving any units to display.',
+                ]);
+            }
+
             if ($lockedProduct->warehouse_stock_quantity < $quantity) {
                 throw ValidationException::withMessages([
                     'quantity' => 'The warehouse does not have enough stock to move this product to the website.',

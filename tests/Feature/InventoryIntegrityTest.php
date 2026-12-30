@@ -38,10 +38,10 @@ class InventoryIntegrityTest extends TestCase
         $this->assertSame(0, $product->stock_quantity); // Activating a listing does not transfer stock.
         $this->get(route('website.products.show', $product))->assertOk()->assertSee('Out of stock');
 
-        foreach (['admin.inventory.warehouse', 'admin.inventory.display'] as $page) {
-            $this->from(route($page))->post(route('admin.inventory.transfer', $product), [
-                'quantity' => 5, 'occurred_at' => today()->toDateString(),
-            ])->assertRedirect(route($page))->assertSessionHasNoErrors();
+        foreach ([5, 5] as $quantity) {
+            $this->from(route('admin.inventory.warehouse'))->post(route('admin.inventory.transfer', $product), [
+                'quantity' => $quantity, 'occurred_at' => today()->toDateString(),
+            ])->assertRedirect(route('admin.inventory.warehouse'))->assertSessionHasNoErrors();
         }
         $product->refresh();
         $this->assertSame(0, $product->warehouse_stock_quantity);
@@ -71,6 +71,54 @@ class InventoryIntegrityTest extends TestCase
         $this->get(route('admin.inventory.index'))->assertOk()
             ->assertViewHas('stats', fn ($stats) => (float) $stats['gross_profit'] === 126000.0
                 && (float) $stats['stock_value'] === 1960000.0);
+    }
+
+    public function test_transfers_are_only_offered_in_the_warehouse_and_stale_forms_cannot_reuse_display_stock(): void
+    {
+        $this->actingAs($this->admin());
+        $product = $this->product();
+        $inventory = app(InventoryService::class);
+        $inventory->recordOpeningStock($product, [
+            'warehouse_quantity' => 5, 'display_quantity' => 10, 'unit_cost' => 1000, 'unit_price' => 1500,
+        ]);
+        $warehouseUrl = route('admin.inventory.warehouse', ['q' => $product->sku]);
+        $transferUrl = route('admin.inventory.transfer', $product);
+
+        $this->get($warehouseUrl)->assertOk()->assertSee($transferUrl, false);
+        foreach (['admin.inventory.index', 'admin.inventory.display'] as $page) {
+            $this->get(route($page))->assertOk()
+                ->assertSee($warehouseUrl, false)
+                ->assertDontSee($transferUrl, false)
+                ->assertDontSee('transfer-product-'.$product->id, false);
+        }
+
+        $this->from($warehouseUrl)->post($transferUrl, [
+            'quantity' => 6, 'occurred_at' => today()->toDateString(),
+        ])->assertRedirect($warehouseUrl)->assertSessionHasErrors('quantity');
+        $this->assertSame(5, $product->fresh()->warehouse_stock_quantity);
+        $this->assertSame(10, $product->fresh()->stock_quantity);
+
+        $product->refresh();
+        $inventory->transferToDisplay($product, 5); // Another session consumes the warehouse stock.
+        $this->assertSame(5, $product->warehouse_stock_quantity); // Caller still holds a stale object.
+        try {
+            $inventory->transferToDisplay($product, 1);
+            $this->fail('Display stock must never satisfy a warehouse transfer.');
+        } catch (ValidationException $exception) {
+            $this->assertSame('The warehouse is empty. Receive stock into the warehouse before moving any units to display.', $exception->errors()['quantity'][0]);
+        }
+        $this->from($warehouseUrl)->post($transferUrl, [
+            'quantity' => 1, 'occurred_at' => today()->toDateString(),
+        ])->assertRedirect($warehouseUrl)->assertSessionHasErrors('quantity');
+
+        $response = $this->get($warehouseUrl)->assertOk()->assertDontSee($transferUrl, false);
+        $this->assertMatchesRegularExpression('/<button[^>]*transfer-product-'.$product->id.'[^>]*\sdisabled(?:\s|>)/', $response->getContent());
+        $product = Product::withInventoryBalances()->findOrFail($product->id);
+        $this->assertSame(0, $product->warehouse_stock_quantity);
+        $this->assertSame(15, $product->stock_quantity);
+        $this->assertSame(15, $product->received_quantity);
+        $this->assertSame(1, $product->inventoryMovements()->where('type', InventoryMovement::TYPE_TRANSFER_TO_DISPLAY)->count());
+        $this->assertSame([], app(InventoryAuditService::class)->issues());
     }
 
     public function test_initial_warehouse_and_display_are_added_and_used_receipts_cannot_be_rewritten(): void

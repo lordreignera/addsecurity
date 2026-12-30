@@ -69,7 +69,7 @@
                                                 <button type="button" @click="$dispatch('open-admin-modal', 'opening-product-{{ $product->id }}')">Opening stock</button>
                                             @endif
                                             <button type="button" @click="$dispatch('open-admin-modal', 'intake-product-{{ $product->id }}')">Stock intake</button>
-                                            <button type="button" @click="$dispatch('open-admin-modal', 'transfer-product-{{ $product->id }}')" @disabled($product->transferable_warehouse_quantity < 1)>Move to display</button>
+                                            <a href="{{ route('admin.inventory.warehouse', ['q' => $product->sku]) }}">Manage warehouse</a>
                                         @endcan
                                         @can('products.view')
                                             <a href="{{ route('admin.products.show', $product) }}">View product</a>

@@ -4,7 +4,7 @@
             <div>
                 <p class="text-sm font-bold uppercase tracking-wide text-red-700">Inventory / Warehouse</p>
                 <h1 class="mt-1 text-2xl font-extrabold text-[#111111]">Warehouse Stock</h1>
-                <p class="mt-1 text-sm text-slate-500">Stock in storage. It is not available to customers until moved to display stock.</p>
+                <p class="mt-1 text-sm text-slate-500">Receive stock and move it to display here. Only available warehouse units can be moved; existing display stock cannot be transferred again.</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <a href="{{ route('admin.inventory.index') }}" class="inline-flex min-h-10 items-center gap-2 rounded-md border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">Stock overview</a>
@@ -85,6 +85,9 @@
             @include('admin.inventory.partials.import-modal')
         @endcan
         @include('admin.inventory.partials.operation-modals')
+        @can('inventory.manage')
+            @include('admin.inventory.partials.transfer-modals')
+        @endcan
         @if ($errors->any() && old('_modal'))<div x-data x-init="$nextTick(() => $dispatch('open-admin-modal', '{{ old('_modal') }}'))"></div>@endif
     @endpush
 </x-admin-layout>
