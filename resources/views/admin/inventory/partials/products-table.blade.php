@@ -12,7 +12,7 @@
                     <th class="px-5 py-3">Stock</th>
                     <th class="px-5 py-3">Order flow</th>
                     <th class="px-5 py-3">Profit</th>
-                    <th class="px-5 py-3"></th>
+                    <th class="px-5 py-3 text-right">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -20,15 +20,7 @@
                     <tr class="align-top">
                         <td class="px-5 py-4">
                             <div class="flex min-w-[280px] gap-3">
-                                <div class="size-16 shrink-0 overflow-hidden rounded border border-slate-200 bg-slate-50">
-                                    <x-ui.responsive-image
-                                        :src="$product->image_url"
-                                        :alt="$product->name"
-                                        label="EK"
-                                        image-class="h-full w-full object-contain p-1"
-                                        fallback-class="grid h-full w-full place-items-center text-[10px] font-black text-slate-400"
-                                    />
-                                </div>
+                                <x-product-thumbnail :product="$product" :size="64" />
                                 <div>
                                     <p class="font-black text-slate-950">{{ $product->name }}</p>
                                     <p class="mt-1 text-xs text-slate-500">{{ $product->category?->name ?? 'Uncategorised' }} | {{ $product->sku }}</p>
@@ -65,21 +57,35 @@
                             <p class="mt-1 text-xs text-slate-500">{{ $product->gross_margin_percentage }}% current margin</p>
                         </td>
                         <td class="px-5 py-4">
-                            <div class="flex min-w-[260px] flex-wrap justify-end gap-2">
-                                @if ($product->has_opening_stock)
-                                    <span class="rounded border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-500">Opening set</span>
+                            <div class="text-right">
+                                @canany(['inventory.manage', 'products.view', 'products.update', 'products.delete'])
+                                    <x-admin-options :id="'inventory-options-'.$product->id" :label="'Options for '.$product->name">
+                                        @can('inventory.manage')
+                                            @if ($product->has_opening_stock)
+                                                <button type="button" disabled>Opening stock recorded</button>
+                                            @else
+                                                <button type="button" @click="$dispatch('open-admin-modal', 'opening-product-{{ $product->id }}')">Opening stock</button>
+                                            @endif
+                                            <button type="button" @click="$dispatch('open-admin-modal', 'intake-product-{{ $product->id }}')">Stock intake</button>
+                                            <button type="button" @click="$dispatch('open-admin-modal', 'transfer-product-{{ $product->id }}')" @disabled($product->transferable_warehouse_quantity < 1)>Move to display</button>
+                                        @endcan
+                                        @can('products.view')
+                                            <a href="{{ route('admin.products.show', $product) }}">View product</a>
+                                        @endcan
+                                        @can('products.update')
+                                            <a href="{{ route('admin.products.edit', $product) }}">Edit product</a>
+                                        @endcan
+                                        @can('products.delete')
+                                            <form method="POST" action="{{ route('admin.products.destroy', $product) }}" onsubmit="return confirm('Archive this product from the public catalogue?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="admin-options-danger">Archive product</button>
+                                            </form>
+                                        @endcan
+                                    </x-admin-options>
                                 @else
-                                    <button type="button" @click="$dispatch('open-admin-modal', 'opening-product-{{ $product->id }}')" class="rounded border border-red-300 bg-red-50 px-3 py-2 text-xs font-bold text-red-800 hover:bg-red-100">Opening stock</button>
-                                @endif
-                                <button type="button" @click="$dispatch('open-admin-modal', 'intake-product-{{ $product->id }}')" class="rounded bg-red-700 px-3 py-2 text-xs font-bold text-white hover:bg-red-800">Stock intake</button>
-                                <button type="button" @click="$dispatch('open-admin-modal', 'transfer-product-{{ $product->id }}')" @disabled($product->transferable_warehouse_quantity < 1) class="rounded border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50">Move to display</button>
-                                <a href="{{ route('admin.products.show', $product) }}" class="rounded border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">View</a>
-                                <a href="{{ route('admin.products.edit', $product) }}" class="rounded border border-red-200 px-3 py-2 text-xs font-bold text-red-800 hover:bg-red-50">Edit</a>
-                                <form method="POST" action="{{ route('admin.products.destroy', $product) }}" onsubmit="return confirm('Archive this product from the public catalogue?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button class="rounded border border-red-200 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-50">Archive</button>
-                                </form>
+                                    <span class="text-xs text-slate-500">No actions available</span>
+                                @endcanany
                             </div>
                         </td>
                     </tr>
@@ -95,3 +101,7 @@
         {{ $products->links() }}
     </div>
 </section>
+
+@push('modals')
+    <x-product-image-viewer />
+@endpush

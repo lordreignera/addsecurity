@@ -58,13 +58,7 @@
                                 <tr class="align-middle hover:bg-slate-50">
                                     <td class="px-4 py-4">
                                         <div class="flex min-w-[240px] items-center gap-3">
-                                            @if ($product->image_url)
-                                                <button type="button" data-product-image="{{ $product->image_url }}" data-product-name="{{ $product->name }}" aria-label="Enlarge image of {{ $product->name }}" aria-haspopup="dialog" title="Enlarge product image" class="shrink-0 overflow-hidden rounded border border-slate-200 bg-slate-50 hover:border-red-500 focus:ring-2 focus:ring-red-600" style="display:block;width:56px;height:56px;flex:0 0 56px;">
-                                                    <img src="{{ $product->image_url }}" alt="{{ $product->name }}" width="56" height="56" loading="lazy" style="display:block;width:56px;height:56px;object-fit:contain;padding:4px;box-sizing:border-box;">
-                                                </button>
-                                            @else
-                                                <span class="grid shrink-0 place-items-center rounded border border-slate-200 bg-slate-50 text-[10px] font-bold text-slate-400" style="width:56px;height:56px;flex:0 0 56px;">No image</span>
-                                            @endif
+                                            <x-product-thumbnail :product="$product" />
                                             <div class="min-w-0 max-w-[260px]">
                                                 <a href="{{ route('admin.products.show', $product) }}" class="block break-words font-semibold text-gray-950 hover:text-red-700">{{ $product->name }}</a>
                                                 <p class="text-xs text-gray-500">{{ $product->category?->name ?? 'Uncategorised' }}</p>
